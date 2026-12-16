@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -60,6 +61,7 @@
       overflow-x: hidden;
     }
 
+    /* Top App Bar */
     .top-app-bar {
       position: sticky;
       top: 0;
@@ -71,7 +73,6 @@
       flex-direction: column;
       gap: 8px;
     }
-
     .app-bar-row {
       display: flex;
       align-items: center;
@@ -79,7 +80,6 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .brand-title {
       display: flex;
       align-items: center;
@@ -89,7 +89,6 @@
       letter-spacing: -0.01em;
       color: var(--md-sys-color-on-surface);
     }
-
     .brand-badge {
       background: var(--md-sys-color-primary);
       color: var(--md-sys-color-on-primary);
@@ -102,14 +101,12 @@
       font-weight: 800;
       font-size: 0.9rem;
     }
-
     .top-chips {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
     }
-
     .chip-btn {
       border: 1px solid var(--md-sys-color-outline-variant);
       background: var(--md-sys-color-surface);
@@ -124,25 +121,19 @@
       gap: 5px;
       transition: background 0.15s;
     }
-
-    .chip-btn.active {
-      background: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
-      border-color: var(--md-sys-color-primary);
-    }
-
+    .chip-btn:active { background: var(--md-sys-color-surface-container-high); }
     .chip-btn.cloud-connected {
       background: var(--md-sys-color-success-container);
       color: var(--md-sys-color-on-success-container);
       border-color: transparent;
     }
-
     .chip-btn.cloud-syncing {
       background: var(--md-sys-color-warning-container);
       color: var(--md-sys-color-on-warning-container);
       border-color: transparent;
     }
 
+    /* Segmented Track Selector */
     .segmented-control {
       display: inline-flex;
       background: var(--md-sys-color-surface-container-high);
@@ -150,7 +141,6 @@
       padding: 3px;
       border: 1px solid var(--md-sys-color-outline-variant);
     }
-
     .seg-btn {
       border: none;
       background: transparent;
@@ -162,22 +152,18 @@
       cursor: pointer;
       transition: all 0.15s;
     }
-
     .seg-btn.active {
       background: var(--md-sys-color-primary);
       color: var(--md-sys-color-on-primary);
       box-shadow: var(--elevation-1);
     }
 
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
+    /* Container & Views */
+    .container { max-width: 780px; margin: 0 auto; padding: 14px; }
     .view-section { display: none; }
     .view-section.active { display: block; }
 
+    /* Cards */
     .card {
       background: var(--md-sys-color-surface-container-low);
       border: 1px solid var(--md-sys-color-outline-variant);
@@ -186,7 +172,6 @@
       margin-bottom: 12px;
       box-shadow: var(--elevation-1);
     }
-
     .card-elevated {
       background: var(--md-sys-color-surface);
       border: 1px solid var(--md-sys-color-outline-variant);
@@ -195,7 +180,6 @@
       margin-bottom: 12px;
       box-shadow: var(--elevation-2);
     }
-
     .card-header {
       display: flex;
       align-items: center;
@@ -204,18 +188,10 @@
       margin-bottom: 8px;
       flex-wrap: wrap;
     }
+    .card-title { font-size: 1rem; font-weight: 700; color: var(--md-sys-color-on-surface); }
+    .card-subtitle { font-size: 0.82rem; color: var(--md-sys-color-on-surface-variant); }
 
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--md-sys-color-on-surface);
-    }
-
-    .card-subtitle {
-      font-size: 0.82rem;
-      color: var(--md-sys-color-on-surface-variant);
-    }
-
+    /* Date Nav Bar */
     .date-nav {
       display: flex;
       align-items: center;
@@ -226,7 +202,6 @@
       border-radius: var(--radius-lg);
       margin-bottom: 12px;
     }
-
     .icon-btn {
       width: 36px;
       height: 36px;
@@ -241,23 +216,11 @@
       align-items: center;
       justify-content: center;
     }
+    .date-center { text-align: center; flex: 1; }
+    .date-main { font-weight: 700; font-size: 0.96rem; text-transform: capitalize; }
+    .date-sub { font-size: 0.76rem; color: var(--md-sys-color-on-surface-variant); }
 
-    .date-center {
-      text-align: center;
-      flex: 1;
-    }
-
-    .date-main {
-      font-weight: 700;
-      font-size: 0.96rem;
-      text-transform: capitalize;
-    }
-
-    .date-sub {
-      font-size: 0.76rem;
-      color: var(--md-sys-color-on-surface-variant);
-    }
-
+    /* Macrocycle Pill */
     .macro-pill {
       display: inline-flex;
       align-items: center;
@@ -273,6 +236,7 @@
       margin-bottom: 10px;
     }
 
+    /* Status Banners */
     .shift-badge {
       display: inline-flex;
       align-items: center;
@@ -282,12 +246,12 @@
       font-size: 0.76rem;
       font-weight: 700;
     }
-
     .shift-guard { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
     .shift-post { background: var(--md-sys-color-warning-container); color: var(--md-sys-color-on-warning-container); }
     .shift-train { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
     .shift-pause { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 
+    /* Buttons */
     .btn {
       border: none;
       border-radius: var(--radius-full);
@@ -301,7 +265,6 @@
       gap: 6px;
       transition: opacity 0.15s, transform 0.1s;
     }
-
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
     .btn-secondary { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
@@ -311,14 +274,9 @@
     .btn-success { background: var(--md-sys-color-success); color: #FFFFFF; }
     .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
     .btn-block { width: 100%; }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-    .action-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
+    /* Workout Blocks */
     .w-block {
       background: var(--md-sys-color-surface);
       border-left: 4px solid var(--md-sys-color-primary);
@@ -329,58 +287,19 @@
       border-right: 1px solid var(--md-sys-color-outline-variant);
       border-bottom: 1px solid var(--md-sys-color-outline-variant);
     }
-
     .w-block.block-hy { border-left-color: var(--md-sys-color-tertiary); }
     .w-block.block-rec { border-left-color: var(--md-sys-color-success); }
-
-    .w-block-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-      gap: 8px;
-    }
-
-    .w-block-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--md-sys-color-primary);
-    }
-
+    .w-block-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; }
+    .w-block-tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--md-sys-color-primary); }
     .w-block.block-hy .w-block-tag { color: var(--md-sys-color-tertiary); }
     .w-block.block-rec .w-block-tag { color: var(--md-sys-color-success); }
+    .w-block-load { font-size: 0.78rem; font-weight: 700; background: var(--md-sys-color-surface-container-high); padding: 2px 8px; border-radius: var(--radius-full); }
+    .w-block-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 4px; }
+    .w-block-desc { font-size: 0.84rem; color: var(--md-sys-color-on-surface-variant); white-space: pre-line; }
 
-    .w-block-load {
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--md-sys-color-surface-container-high);
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-    }
-
-    .w-block-title {
-      font-weight: 700;
-      font-size: 0.94rem;
-      margin-bottom: 4px;
-    }
-
-    .w-block-desc {
-      font-size: 0.84rem;
-      color: var(--md-sys-color-on-surface-variant);
-      white-space: pre-line;
-    }
-
+    /* Forms & Inputs */
     .form-group { margin-bottom: 11px; }
-    .form-label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--md-sys-color-on-surface-variant);
-      margin-bottom: 4px;
-    }
-
+    .form-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--md-sys-color-on-surface-variant); margin-bottom: 4px; }
     .form-control {
       width: 100%;
       padding: 9px 12px;
@@ -391,34 +310,12 @@
       font-size: 0.88rem;
       font-family: inherit;
     }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-    }
-
-    .cal-dow {
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--md-sys-color-on-surface-variant);
-      padding: 4px 0;
-    }
-
+    /* Calendar Grid */
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-dow { text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--md-sys-color-on-surface-variant); padding: 4px 0; }
     .cal-cell {
       aspect-ratio: 1 / 1.08;
       border-radius: var(--radius-md);
@@ -432,14 +329,12 @@
       font-size: 0.76rem;
       position: relative;
     }
-
     .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
     .cal-cell.today { border: 2px solid var(--md-sys-color-primary); font-weight: 800; }
     .cal-cell.selected { background: var(--md-sys-color-primary-container); }
     .cal-cell.is-guard { background: #FFF0EE; }
     .cal-cell.is-post { background: #FFF8EB; }
     .cal-cell.is-paused { background: #EEF3FA; }
-
     .cal-num { font-weight: 700; font-size: 0.78rem; }
     .cal-dots { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
     .dot { width: 6px; height: 6px; border-radius: 50%; }
@@ -449,6 +344,7 @@
     .dot-hy { background: var(--md-sys-color-tertiary); }
     .dot-pause { background: var(--md-sys-color-secondary); }
 
+    /* PR Cards & Bars */
     .pr-item {
       background: var(--md-sys-color-surface);
       border: 1px solid var(--md-sys-color-outline-variant);
@@ -456,50 +352,19 @@
       padding: 11px 13px;
       margin-bottom: 8px;
     }
-
-    .pr-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .pr-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .pr-name { font-weight: 700; font-size: 0.92rem; }
     .pr-val { font-weight: 800; font-size: 1rem; color: var(--md-sys-color-primary); }
     .pr-meta { font-size: 0.76rem; color: var(--md-sys-color-on-surface-variant); margin-top: 3px; }
-
-    .pct-bar-bg {
-      height: 6px;
-      background: var(--md-sys-color-surface-container-highest);
-      border-radius: var(--radius-full);
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .pct-bar-fill {
-      height: 100%;
-      background: var(--md-sys-color-primary);
-      border-radius: var(--radius-full);
-    }
-
-    .ratio-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .ratio-box {
-      background: var(--md-sys-color-surface);
-      border: 1px solid var(--md-sys-color-outline-variant);
-      border-radius: var(--radius-md);
-      padding: 8px 10px;
-    }
-
+    .pct-bar-bg { height: 6px; background: var(--md-sys-color-surface-container-highest); border-radius: var(--radius-full); overflow: hidden; margin-top: 6px; }
+    .pct-bar-fill { height: 100%; background: var(--md-sys-color-primary); border-radius: var(--radius-full); }
+    .ratio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 8px; }
+    .ratio-box { background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--radius-md); padding: 8px 10px; }
     .ratio-lbl { font-size: 0.72rem; color: var(--md-sys-color-on-surface-variant); }
     .ratio-num { font-size: 0.95rem; font-weight: 800; margin: 2px 0; }
     .ratio-ref { font-size: 0.7rem; color: var(--md-sys-color-success); font-weight: 600; }
 
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -512,7 +377,6 @@
       grid-template-columns: repeat(4, 1fr);
       padding: 6px 4px 10px;
     }
-
     .nav-item {
       border: none;
       background: transparent;
@@ -525,20 +389,16 @@
       font-weight: 600;
       cursor: pointer;
     }
-
     .nav-icon {
       padding: 3px 16px;
       border-radius: var(--radius-full);
       font-size: 1.05rem;
       transition: background 0.15s;
     }
-
     .nav-item.active { color: var(--md-sys-color-on-surface); font-weight: 700; }
-    .nav-item.active .nav-icon {
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
-    }
+    .nav-item.active .nav-icon { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -548,7 +408,6 @@
       justify-content: center;
       padding: 16px;
     }
-
     .modal-card {
       background: var(--md-sys-color-surface);
       color: var(--md-sys-color-on-surface);
@@ -560,7 +419,6 @@
       padding: 18px;
       box-shadow: var(--elevation-2);
     }
-
     .modal-head {
       display: flex;
       justify-content: space-between;
@@ -569,9 +427,9 @@
       padding-bottom: 8px;
       border-bottom: 1px solid var(--md-sys-color-outline-variant);
     }
-
     .modal-title { font-size: 1.05rem; font-weight: 800; }
 
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 82px;
@@ -589,7 +447,6 @@
       text-align: center;
       box-shadow: var(--elevation-2);
     }
-
     .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
     .small-note { font-size: 0.76rem; color: var(--md-sys-color-on-surface-variant); }
     .divider { height: 1px; background: var(--md-sys-color-outline-variant); margin: 12px 0; }
@@ -597,6 +454,7 @@
 </head>
 <body>
 
+  <!-- Top App Bar -->
   <header class="top-app-bar">
     <div class="app-bar-row">
       <div class="brand-title">
@@ -613,12 +471,12 @@
         <button type="button" class="seg-btn active" id="globalTrackCF" onclick="setGlobalTrack('crossfit')">🏋️ CrossFit</button>
         <button type="button" class="seg-btn" id="globalTrackHY" onclick="setGlobalTrack('hybrid')">⚡ Híbrid</button>
       </div>
-      <span class="small-note" id="profileSummaryBadge">83 kg · 44 anys</span>
+      <span class="small-note" id="profileSummaryBadge">83 kg · Màster 40-44</span>
     </div>
   </header>
 
   <main class="container">
-
+    <!-- VIEW: AVUI -->
     <section id="view-today" class="view-section active">
       <div class="date-nav">
         <button type="button" class="icon-btn" onclick="changeDay(-1)" aria-label="Dia anterior">‹</button>
@@ -648,6 +506,7 @@
           <button type="button" class="chip-btn" style="margin-left:6px; padding:2px 8px;" onclick="clearDayTrack()">↩ Tornar al defecte</button>
         </div>
 
+        <!-- Post-guard fatigue selector -->
         <div id="postGuardPanel" style="display:none; background:var(--md-sys-color-surface-container); padding:10px; border-radius:12px; margin-bottom:10px;">
           <div class="form-label">Protocol Post-Guàrdia (estat de recuperació):</div>
           <div class="pill-row">
@@ -656,6 +515,7 @@
           </div>
         </div>
 
+        <!-- Pause status banner -->
         <div id="activePauseBanner" style="display:none; background:var(--md-sys-color-secondary-container); color:var(--md-sys-color-on-secondary-container); padding:12px; border-radius:12px; margin-bottom:10px;">
           <div style="font-weight:800; font-size:0.9rem;" id="pauseBannerTitle">⏸ Programa en pausa</div>
           <div style="font-size:0.82rem; margin:4px 0 8px;" id="pauseBannerDesc"></div>
@@ -664,17 +524,18 @@
 
         <div id="workoutBlocksContainer"></div>
 
+        <!-- Action controls -->
         <div class="action-row" id="workoutActionButtons">
           <button type="button" class="btn btn-outlined btn-sm" onclick="openAdjustModal()">⏸ No puc entrenar</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="openPauseModal()">⏸ Pausar programa</button>
         </div>
-
         <div id="undoAdjustWrap" style="display:none; margin-top:8px;">
           <button type="button" class="btn btn-danger btn-sm" onclick="undoAdjustmentForDate()">↩ Desfer reajustament d'aquest dia</button>
         </div>
 
         <div class="divider"></div>
 
+        <!-- Session Log -->
         <div class="form-group">
           <label class="form-label" for="sessionNotes">Notes de la sessió, pesos utilitzats o temps:</label>
           <textarea id="sessionNotes" class="form-control" rows="2" placeholder="Ex: Back Squat 4x5 @ 132 kg, Metcon 11:45 RX..."></textarea>
@@ -685,6 +546,7 @@
       </div>
     </section>
 
+    <!-- VIEW: CALENDARI -->
     <section id="view-calendar" class="view-section">
       <div class="card">
         <div class="cal-header">
@@ -712,6 +574,7 @@
       </div>
     </section>
 
+    <!-- VIEW: MARQUES I PRS -->
     <section id="view-prs" class="view-section">
       <div class="card">
         <div class="card-header">
@@ -740,12 +603,14 @@
       </div>
     </section>
 
+    <!-- VIEW: BACKUP I NÚVOL -->
     <section id="view-backup" class="view-section">
       <div class="card-elevated">
         <div class="card-header">
           <div>
             <div class="card-title">☁ Sincronització Firebase Cloud</div>
             <div class="card-subtitle" id="cloudStatusText">Mode local actiu (sense sessió iniciada)</div>
+            <div class="small-note" id="cloudPersistenceStatus" style="margin-top:2px;">Persistència: LOCAL (es manté entre recàrregues)</div>
           </div>
         </div>
 
@@ -794,9 +659,9 @@
         </div>
       </div>
     </section>
-
   </main>
 
+  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <button type="button" class="nav-item active" id="nav-today" onclick="switchTab('today')">
       <span class="nav-icon">🏋️</span>
@@ -816,6 +681,7 @@
     </button>
   </nav>
 
+  <!-- MODAL: MACROCYCLES -->
   <div class="modal-backdrop" id="modalMacro" style="display:none;" onclick="backdropClose(event, 'modalMacro')">
     <div class="modal-card">
       <div class="modal-head">
@@ -823,31 +689,32 @@
         <button type="button" class="icon-btn" onclick="closeModal('modalMacro')">✕</button>
       </div>
       <p class="small-note" style="margin-bottom:10px;">
-        Motor perpetu multi-any dividit en 4 cicles trimestrals de 12 setmanes (48 setmanes/any), sincronitzat amb els torns de guàrdia 24h:
+        El programa funciona com un motor perpetu multi-any dividit en 4 cicles trimestrals de 12 setmanes (48 setmanes/any), sincronitzat amb els teus torns de guàrdia 24h:
       </p>
       <div class="w-block">
         <div class="w-block-tag">Cicle 1 · Setmanes 1–12</div>
         <div class="w-block-title">Base Estructural i Capacitat Aeròbica</div>
-        <div class="w-block-desc">Volum moderat-alt (70–80% 1RM), control excèntric, base Zona 2 post-guàrdia i tècnica eficient. Setmanes 6 i 11 de descàrrega; Setmana 12 de test.</div>
+        <div class="w-block-desc">Volum moderat-alt (70–80% 1RM), control excèntric, construcció de base Zona 2 post-guàrdia i tècnica eficient. Setmanes 6 i 11 de descàrrega; Setmana 12 de test.</div>
       </div>
       <div class="w-block">
         <div class="w-block-tag">Cicle 2 · Setmanes 13–24</div>
         <div class="w-block-title">Força Màxima i Potència Específica</div>
-        <div class="w-block-desc">Progressió en onades (80–90% 1RM), transferència a potència i intervals llargs al llindar.</div>
+        <div class="w-block-desc">Progressió en onades (80–90% 1RM), transferència a potència (Olímpics en CrossFit / Sled & Carries en Híbrid) i intervals llargs al llindar.</div>
       </div>
       <div class="w-block block-hy">
         <div class="w-block-tag">Cicle 3 · Setmanes 25–36</div>
         <div class="w-block-title">Tolerància Lactàtica i Ritme de Competició</div>
-        <div class="w-block-desc">Intensificació metabòlica, treball sota fatiga i manteniment de força sub-màxima.</div>
+        <div class="w-block-desc">Intensificació metabòlica, treball sota fatiga (Compromised Running / Metcons densos) i manteniment de força sub-màxima.</div>
       </div>
       <div class="w-block block-rec">
         <div class="w-block-tag">Cicle 4 · Setmanes 37–48</div>
         <div class="w-block-title">Pic de Rendiment, Simulacres i Consolidació</div>
-        <div class="w-block-desc">Pics de força (90–95% 1RM), simulacres complets i descàrrega final de consolidació anual.</div>
+        <div class="w-block-desc">Realització de pics de força (90–95% 1RM), simulacres complets de competició/oposició i descàrrega final de consolidació anual.</div>
       </div>
     </div>
   </div>
 
+  <!-- MODAL: SHIFT CADENCE -->
   <div class="modal-backdrop" id="modalShift" style="display:none;" onclick="backdropClose(event, 'modalShift')">
     <div class="modal-card">
       <div class="modal-head">
@@ -879,6 +746,7 @@
     </div>
   </div>
 
+  <!-- MODAL: NO PUC ENTRENAR -->
   <div class="modal-backdrop" id="modalAdjust" style="display:none;" onclick="backdropClose(event, 'modalAdjust')">
     <div class="modal-card">
       <div class="modal-head">
@@ -905,6 +773,7 @@
     </div>
   </div>
 
+  <!-- MODAL: PAUSAR PROGRAMA -->
   <div class="modal-backdrop" id="modalPauseProgram" style="display:none;" onclick="backdropClose(event, 'modalPauseProgram')">
     <div class="modal-card">
       <div class="modal-head">
@@ -943,6 +812,7 @@
     </div>
   </div>
 
+  <!-- MODAL: PROFILE -->
   <div class="modal-backdrop" id="modalProfile" style="display:none;" onclick="backdropClose(event, 'modalProfile')">
     <div class="modal-card">
       <div class="modal-head">
@@ -967,6 +837,7 @@
     </div>
   </div>
 
+  <!-- MODAL: UPDATE PR -->
   <div class="modal-backdrop" id="modalPrDetail" style="display:none;" onclick="backdropClose(event, 'modalPrDetail')">
     <div class="modal-card">
       <div class="modal-head">
@@ -991,6 +862,7 @@
     </div>
   </div>
 
+  <!-- MODAL: ADD MOVEMENT -->
   <div class="modal-backdrop" id="modalAddMovement" style="display:none;" onclick="backdropClose(event, 'modalAddMovement')">
     <div class="modal-card">
       <div class="modal-head">
@@ -1031,6 +903,9 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
+    /* =========================================================
+       CONSTANTS & DEFAULT FIREBASE CONFIG (flama-7f1f2)
+    ========================================================= */
     const STORAGE_KEY = 'flama_hibrid_v4';
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCZebdg0v4fRLEr93PmlswXUWQo7ZhZJPw",
@@ -1057,6 +932,9 @@
       { id: 'wall_balls_100', name: '100 Wall Balls 9kg (segons)', category: 'Híbrid', unit: 'sec', value: 255, stdRef: 240, lowerBetter: true, history: [{ date: '2026-01-10', value: 255 }] }
     ];
 
+    /* =========================================================
+       DATE HELPERS (LOCAL TIMEZONE SAFE)
+    ========================================================= */
     function toYMD(dateObj) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -1065,9 +943,8 @@
     }
 
     function parseYMD(ymd) {
-      const parts = String(ymd || '').split('-').map(Number);
-      if (parts.length !== 3 || parts.some(isNaN)) return new Date(2026, 0, 5, 12, 0, 0);
-      return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+      const [y, m, d] = ymd.split('-').map(Number);
+      return new Date(y, m - 1, d, 12, 0, 0);
     }
 
     function addDaysYMD(ymd, delta) {
@@ -1088,21 +965,21 @@
     }
 
     function formatSeconds(sec) {
-      const s = Math.max(0, Math.round(Number(sec) || 0));
+      const s = Math.round(sec);
       const mins = Math.floor(s / 60);
       const rem = String(s % 60).padStart(2, '0');
       return `${mins}:${rem}`;
     }
 
+    /* =========================================================
+       STATE MANAGEMENT & SANITIZATION
+    ========================================================= */
     function sanitizeState(raw) {
+      const today = toYMD(new Date());
       const base = {
         updatedAt: Date.now(),
         globalTrack: 'crossfit',
-        profile: {
-          weight: 83,
-          birthYear: 1982,
-          programStart: '2026-01-05'
-        },
+        profile: { weight: 83, birthYear: 1982, programStart: '2026-01-05' },
         shiftHistory: [
           { effectiveDate: '2026-01-01', pattern: '1-3' }
         ],
@@ -1115,28 +992,23 @@
       };
 
       if (!raw || typeof raw !== 'object') return base;
-
-      base.updatedAt = Number(raw.updatedAt) || Date.now();
+      base.updatedAt = raw.updatedAt || Date.now();
       base.globalTrack = (raw.globalTrack === 'hybrid') ? 'hybrid' : 'crossfit';
-      if (raw.profile && typeof raw.profile === 'object') {
+      if (raw.profile) {
         base.profile.weight = Number(raw.profile.weight) || 83;
         base.profile.birthYear = Number(raw.profile.birthYear) || 1982;
         base.profile.programStart = raw.profile.programStart || '2026-01-05';
       }
       if (Array.isArray(raw.shiftHistory) && raw.shiftHistory.length > 0) {
-        base.shiftHistory = raw.shiftHistory
-          .filter(r => r && r.effectiveDate && r.pattern)
-          .slice()
-          .sort((a, b) => String(a.effectiveDate).localeCompare(String(b.effectiveDate)));
-        if (base.shiftHistory.length === 0) base.shiftHistory = [{ effectiveDate: '2026-01-01', pattern: '1-3' }];
+        base.shiftHistory = raw.shiftHistory.slice().sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
       }
       if (raw.logs && typeof raw.logs === 'object') base.logs = raw.logs;
       if (raw.fatigue && typeof raw.fatigue === 'object') base.fatigue = raw.fatigue;
       if (raw.dayTracks && typeof raw.dayTracks === 'object') base.dayTracks = raw.dayTracks;
       if (raw.adjustments && typeof raw.adjustments === 'object') base.adjustments = raw.adjustments;
-      if (Array.isArray(raw.pauses)) base.pauses = raw.pauses.filter(p => p && p.startDate && p.resumeDate);
+      if (Array.isArray(raw.pauses)) base.pauses = raw.pauses;
       if (Array.isArray(raw.movements) && raw.movements.length > 0) {
-        base.movements = raw.movements.filter(m => m && m.id && m.name);
+        base.movements = raw.movements;
       }
       return base;
     }
@@ -1157,17 +1029,9 @@
     let currentPrFilter = 'all';
     let activePrModalId = null;
 
-    let fbApp = null;
-    let fbAuth = null;
-    let fbDb = null;
-    let fbUser = null;
-    let fbSdkLoaded = false;
-
     function saveState(skipCloud) {
       appState.updatedAt = Date.now();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       if (!skipCloud && fbUser && fbDb) {
         pushToCloud();
       }
@@ -1182,15 +1046,18 @@
       window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
     }
 
+    /* =========================================================
+       SHIFT & PAUSE ENGINE
+    ========================================================= */
     function getShiftInfo(ymd) {
-      const rules = appState.shiftHistory.slice().sort((a, b) => String(a.effectiveDate).localeCompare(String(b.effectiveDate)));
+      const rules = appState.shiftHistory.slice().sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
       let activeRule = rules[0];
       for (const r of rules) {
         if (r.effectiveDate <= ymd) activeRule = r;
         else break;
       }
-      const parts = String(activeRule.pattern || '1-3').split('-').map(Number);
-      const cycleLen = Math.max(2, (parts[0] || 1) + (parts[1] || 3));
+      const parts = activeRule.pattern.split('-').map(Number);
+      const cycleLen = (parts[0] || 1) + (parts[1] || 3);
       const diff = diffDaysYMD(activeRule.effectiveDate, ymd);
       const mod = ((diff % cycleLen) + cycleLen) % cycleLen;
 
@@ -1209,14 +1076,14 @@
     function getCumulativeOffset(ymd) {
       let offset = 0;
       for (const [d, adj] of Object.entries(appState.adjustments)) {
-        if (d < ymd && adj && adj.strategy === 'cascade') offset -= 1;
+        if (d < ymd && adj.strategy === 'cascade') offset -= 1;
       }
       for (const p of appState.pauses) {
         if (p.strategy === 'shift') {
           if (ymd >= p.resumeDate) {
-            offset -= Math.max(0, diffDaysYMD(p.startDate, p.resumeDate));
+            offset -= diffDaysYMD(p.startDate, p.resumeDate);
           } else if (ymd > p.startDate) {
-            offset -= Math.max(0, diffDaysYMD(p.startDate, ymd));
+            offset -= diffDaysYMD(p.startDate, ymd);
           }
         }
       }
@@ -1233,15 +1100,19 @@
       return false;
     }
 
+    /* =========================================================
+       PERIODIZATION & DUAL WORKOUT GENERATOR
+    ========================================================= */
     function getProgramContext(ymd) {
       const offsetDays = getCumulativeOffset(ymd);
       const effectiveYmd = addDaysYMD(ymd, offsetDays);
       const totalDays = Math.max(0, diffDaysYMD(appState.profile.programStart, effectiveYmd));
       const totalWeeks = Math.floor(totalDays / 7);
+
       const yearNum = Math.floor(totalWeeks / 48) + 1;
-      const weekOfYear = (totalWeeks % 48) + 1;
-      const cycleNum = Math.floor((weekOfYear - 1) / 12) + 1;
-      const weekInCycle = ((weekOfYear - 1) % 12) + 1;
+      const weekOfYear = (totalWeeks % 48) + 1; // 1..48
+      const cycleNum = Math.floor((weekOfYear - 1) / 12) + 1; // 1..4
+      const weekInCycle = ((weekOfYear - 1) % 12) + 1; // 1..12
 
       const cycleNames = [
         'Base Estructural i Aeròbica',
@@ -1293,11 +1164,11 @@
 
     function getPrVal(id, fallback) {
       const m = appState.movements.find(x => x.id === id);
-      return m ? Number(m.value) || fallback : fallback;
+      return m ? Number(m.value) : fallback;
     }
 
     function round25(kg) {
-      return Math.round(Number(kg || 0) / 2.5) * 2.5;
+      return Math.round(kg / 2.5) * 2.5;
     }
 
     function buildWorkoutBlocks(ymd, track, shift, ctx) {
@@ -1329,6 +1200,7 @@
       const pu = getPrVal('weighted_pullup', 64);
       const pct = ctx.intensityPct / 100;
 
+      // POST-GUARDIA (Day 1 after guard)
       if (shift.type === 'post') {
         const fatigue = appState.fatigue[ymd] || 'normal';
         if (fatigue === 'hard') {
@@ -1340,22 +1212,27 @@
           }];
         }
         if (track === 'hybrid') {
-          return [{
-            tag: 'Motor Aeròbic · Zona 2',
-            load: '40 min · RPE 6',
-            title: 'Base Aeròbica + Estabilitat de Core',
-            desc: '• 35 min carrera suau o SkiErg/Rem @ 135-145 bpm.\n• 3 rondes sense pressa: 40m Farmer Carry (2x24 kg) + 45s Plank + 15 Band Pull-Aparts.'
-          }];
+          return [
+            {
+              tag: 'Motor Aeròbic · Zona 2',
+              load: '40 min · RPE 6',
+              title: 'Base Aeròbica + Estabilitat de Core',
+              desc: '• 35 min carrera suau o SkiErg/Rem @ 135-145 bpm.\n• 3 rondes sense pressa: 40m Farmer Carry (2x24 kg) + 45s Plank + 15 Band Pull-Aparts.'
+            }
+          ];
         }
-        return [{
-          tag: 'Aeròbic + Tècnica Lleugera',
-          load: '35-40 min · RPE 6',
-          title: 'Post-Guàrdia: Flux Aeròbic i Gimnàstics',
-          desc: '• 25 min Rem / BikeErg @ Zona 2 (135-145 bpm).\n• 12 min EMOM tècnic: Min 1: 3-4 Strict Pull-Ups controlats · Min 2: 20s Handstand Hold · Min 3: 10 Cossack Squats.'
-        }];
+        return [
+          {
+            tag: 'Aeròbic + Tècnica Lleugera',
+            load: '35-40 min · RPE 6',
+            title: 'Post-Guàrdia: Flux Aeròbic i Gimnàstics',
+            desc: '• 25 min Rem / BikeErg @ Zona 2 (135-145 bpm).\n• 12 min EMOM tècnic: Min 1: 3-4 Strict Pull-Ups controlats · Min 2: 20s Handstand Hold · Min 3: 10 Cossack Squats.'
+          }
+        ];
       }
 
-      const dayIdx = shift.dayIndex;
+      // TRAINING DAYS (Descans 2, 3, 4)
+      const dayIdx = shift.dayIndex; // 2, 3, 4...
 
       if (track === 'crossfit') {
         if (dayIdx === 2) {
@@ -1367,7 +1244,7 @@
               tag: 'Bloc A · Força Tren Inferior',
               load: `${setsReps} @ ${sqLoad} kg (${ctx.intensityPct}%)`,
               title: 'Back Squat',
-              desc: 'Descans 2:30-3 min entre sèries. Baixada controlada (2s) i pujada explosiva.'
+              desc: `Descans 2:30-3 min entre sèries. Baixada controlada (2s) i pujada explosiva.`
             },
             {
               tag: 'Bloc B · Empenta i Tracció',
@@ -1402,7 +1279,7 @@
               tag: 'Bloc B · Cadena Posterior',
               load: `3x5 @ ${dlLoad} kg`,
               title: 'Deadlift (Pes Mort)',
-              desc: 'Reset complet a cada repetició. Mantenir tensió dorsal.'
+              desc: `Reset complet a cada repetició. Mantenir tensió dorsal.`
             },
             {
               tag: 'Bloc C · Metcon Alta Intensitat',
@@ -1413,6 +1290,7 @@
           ];
         }
 
+        // Descans 4 (per a cadències 1-4 o 1-5)
         return [
           {
             tag: 'Bloc A · Gimnàstics i Core',
@@ -1429,6 +1307,7 @@
         ];
       }
 
+      // TRACK HÍBRID (Sense moviments complexos, estil Hyrox)
       if (dayIdx === 2) {
         const sqLoad = round25(sq * pct);
         const spLoad = round25(sp * (pct - 0.02));
@@ -1466,6 +1345,7 @@
         ];
       }
 
+      // Descans 4 Híbrid
       return [
         {
           tag: 'Bloc A · Llindar Ergòmetres',
@@ -1476,6 +1356,9 @@
       ];
     }
 
+    /* =========================================================
+       RENDERING: TODAY VIEW
+    ========================================================= */
     function renderToday() {
       const todayYmd = toYMD(new Date());
       const dateLabel = document.getElementById('todayDateLabel');
@@ -1495,6 +1378,7 @@
         macroPill.textContent = `✦ Any ${ctx.yearNum} · Cicle ${ctx.cycleNum} · ${ctx.cycleName} ⓘ`;
       }
 
+      // Shift badge
       const badgeWrap = document.getElementById('todayShiftBadgeWrap');
       const activePause = getActivePauseForDate(selectedDate);
       if (badgeWrap) {
@@ -1506,6 +1390,7 @@
         }
       }
 
+      // Day track segmented buttons
       const btnCF = document.getElementById('dayTrackCF');
       const btnHY = document.getElementById('dayTrackHY');
       if (btnCF) btnCF.classList.toggle('active', activeTrack === 'crossfit');
@@ -1516,6 +1401,7 @@
         overrideNotice.style.display = appState.dayTracks[selectedDate] ? 'block' : 'none';
       }
 
+      // Post-guard panel
       const postPanel = document.getElementById('postGuardPanel');
       if (postPanel) {
         postPanel.style.display = (!activePause && shift.type === 'post') ? 'block' : 'none';
@@ -1526,6 +1412,7 @@
         if (bHard) bHard.className = fat === 'hard' ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-outlined';
       }
 
+      // Pause banner
       const pauseBanner = document.getElementById('activePauseBanner');
       if (pauseBanner) {
         if (activePause) {
@@ -1537,6 +1424,7 @@
         }
       }
 
+      // Workout blocks
       const blocksWrap = document.getElementById('workoutBlocksContainer');
       if (blocksWrap) {
         if (activePause) {
@@ -1559,11 +1447,13 @@
         }
       }
 
+      // Undo adjustment button
       const undoWrap = document.getElementById('undoAdjustWrap');
       if (undoWrap) {
         undoWrap.style.display = appState.adjustments[selectedDate] ? 'block' : 'none';
       }
 
+      // Session logs
       const log = appState.logs[selectedDate] || { completed: false, notes: '' };
       const notesEl = document.getElementById('sessionNotes');
       if (notesEl) notesEl.value = log.notes || '';
@@ -1580,6 +1470,9 @@
       }
     }
 
+    /* =========================================================
+       RENDERING: CALENDAR VIEW
+    ========================================================= */
     function renderCalendar() {
       const titleEl = document.getElementById('calMonthTitle');
       const gridEl = document.getElementById('calDaysGrid');
@@ -1595,7 +1488,7 @@
         macroPill.textContent = `✦ Any ${ctx.yearNum} · Cicle ${ctx.cycleNum} · ${ctx.cycleName} ⓘ`;
       }
 
-      const startDow = (firstDay.getDay() + 6) % 7;
+      const startDow = (firstDay.getDay() + 6) % 7; // Monday = 0
       const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
       const todayYmd = toYMD(new Date());
 
@@ -1647,6 +1540,9 @@
       renderCalendar();
     }
 
+    /* =========================================================
+       RENDERING: PRS & MASTER PERCENTILES
+    ========================================================= */
     function computeMasterPercentile(mov) {
       const bw = appState.profile.weight || 83;
       const age = new Date().getFullYear() - (appState.profile.birthYear || 1982);
@@ -1694,7 +1590,6 @@
 
       const listEl = document.getElementById('prListContainer');
       if (!listEl) return;
-
       const filtered = currentPrFilter === 'all'
         ? appState.movements
         : appState.movements.filter(m => m.category === currentPrFilter);
@@ -1766,7 +1661,6 @@
       const val = Number(document.getElementById('prNewValue').value);
       const dt = document.getElementById('prNewDate').value || toYMD(new Date());
       if (!val || val <= 0) { showToast('Introdueix un valor vàlid'); return; }
-
       m.value = val;
       if (!Array.isArray(m.history)) m.history = [];
       m.history.push({ date: dt, value: val });
@@ -1789,7 +1683,6 @@
       const unit = document.getElementById('newMovUnit').value;
       const val = Number(document.getElementById('newMovVal').value);
       if (!name || !val) { showToast('Completa nom i marca inicial'); return; }
-
       appState.movements.push({
         id: 'mov_' + Date.now(),
         name,
@@ -1805,6 +1698,9 @@
       showToast('Exercici afegit al catàleg');
     }
 
+    /* =========================================================
+       INTERACTIONS & CONTROLS
+    ========================================================= */
     function switchTab(tabName) {
       document.querySelectorAll('.view-section').forEach(s => {
         s.classList.remove('active');
@@ -1815,7 +1711,6 @@
         target.classList.add('active');
         target.style.display = 'block';
       }
-
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       const navBtn = document.getElementById('nav-' + tabName);
       if (navBtn) navBtn.classList.add('active');
@@ -1909,6 +1804,9 @@
       }
     });
 
+    /* =========================================================
+       SHIFT RULES, ADJUSTMENTS & PROGRAM PAUSE
+    ========================================================= */
     function renderShiftHistory() {
       document.getElementById('shiftEffectiveDate').value = selectedDate;
       const list = document.getElementById('shiftHistoryList');
@@ -1978,12 +1876,10 @@
       const resumeDate = document.getElementById('pauseResumeDate').value;
       const radio = document.querySelector('input[name="pauseStrategy"]:checked');
       const strategy = radio ? radio.value : 'shift';
-
       if (!resumeDate || resumeDate <= selectedDate) {
         showToast('La data de represa ha de ser posterior a la data actual');
         return;
       }
-
       appState.pauses.push({
         id: 'pause_' + Date.now(),
         startDate: selectedDate,
@@ -2035,6 +1931,9 @@
       if (profBadge) profBadge.textContent = `${appState.profile.weight} kg · ${age} anys`;
     }
 
+    /* =========================================================
+       JSON BACKUP & RESTORE
+    ========================================================= */
     function downloadJsonBackup() {
       const dataStr = JSON.stringify(appState, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
@@ -2095,6 +1994,17 @@
       }
     }
 
+    /* =========================================================
+       FIREBASE CLOUD SYNC (LAZY & NON-BLOCKING)
+    ========================================================= */
+    const SESSION_HINT_KEY = 'flama_google_session_hint';
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let fbUser = null;
+    let fbSdkLoaded = false;
+    let activePersistenceMode = 'LOCAL';
+
     function getActiveFirebaseConfig() {
       try {
         const saved = localStorage.getItem('flama_firebase_custom_cfg');
@@ -2119,8 +2029,11 @@
       showToast('Configuració flama-7f1f2 restaurada');
     }
 
-    function loadFirebaseScripts(callback) {
-      if (fbSdkLoaded && window.firebase) { callback(); return; }
+    function loadFirebaseScripts(callback, silent) {
+      if (fbSdkLoaded && window.firebase) {
+        callback();
+        return;
+      }
       const scripts = [
         'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
         'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
@@ -2137,13 +2050,33 @@
         s.src = scripts[idx++];
         s.async = true;
         s.onload = next;
-        s.onerror = () => showAuthError('No s’ha pogut carregar Firebase SDK (sense connexió).');
+        s.onerror = () => {
+          if (!silent) showAuthError('No s’ha pogut carregar Firebase SDK (sense connexió).');
+        };
         document.head.appendChild(s);
       }
       next();
     }
 
-    function initFirebaseClient(onReady) {
+    async function applyAuthPersistence(authInstance) {
+      if (!authInstance || !window.firebase || !firebase.auth || !firebase.auth.Auth) return;
+      const P = firebase.auth.Auth.Persistence;
+      try {
+        await authInstance.setPersistence(P.LOCAL);
+        activePersistenceMode = 'LOCAL';
+      } catch (errLocal) {
+        try {
+          await authInstance.setPersistence(P.SESSION);
+          activePersistenceMode = 'SESSION';
+        } catch (errSession) {
+          activePersistenceMode = 'NONE';
+        }
+      }
+      updateCloudUI();
+    }
+
+    function initFirebaseClient(onReady, options) {
+      const silent = !!(options && options.silent);
       loadFirebaseScripts(() => {
         try {
           const cfg = getActiveFirebaseConfig();
@@ -2155,23 +2088,28 @@
           fbAuth = firebase.auth();
           fbDb = firebase.firestore();
 
-          fbAuth.getRedirectResult().catch((err) => {
-            if (err && err.code) showAuthError(`Error retorn Google: ${err.code}`);
-          });
+          applyAuthPersistence(fbAuth).finally(() => {
+            fbAuth.getRedirectResult().catch((err) => {
+              if (err && err.code && !silent) showAuthError(`Error retorn Google: ${err.code}`);
+            });
 
-          fbAuth.onAuthStateChanged((user) => {
-            fbUser = user;
-            updateCloudUI();
-            if (user) {
-              pullFromCloud();
-            }
-          });
+            fbAuth.onAuthStateChanged((user) => {
+              fbUser = user;
+              if (user) {
+                try { localStorage.setItem(SESSION_HINT_KEY, '1'); } catch (e) {}
+              }
+              updateCloudUI();
+              if (user) {
+                pullFromCloud();
+              }
+            });
 
-          if (onReady) onReady();
+            if (onReady) onReady();
+          });
         } catch (e) {
-          showAuthError('Error inicialitzant Firebase: ' + e.message);
+          if (!silent) showAuthError('Error inicialitzant Firebase: ' + e.message);
         }
-      });
+      }, silent);
     }
 
     function showAuthError(msg) {
@@ -2185,8 +2123,8 @@
     function signInWithGoogle() {
       const box = document.getElementById('firebaseAuthErrorBox');
       if (box) box.style.display = 'none';
-
-      initFirebaseClient(() => {
+      initFirebaseClient(async () => {
+        await applyAuthPersistence(fbAuth);
         const provider = new firebase.auth.GoogleAuthProvider();
         provider.setCustomParameters({ prompt: 'select_account' });
         fbAuth.signInWithPopup(provider).catch((err) => {
@@ -2196,25 +2134,42 @@
             showAuthError(`Error Google: ${err.code || err.message}`);
           }
         });
-      });
+      }, { silent: false });
     }
 
     function signOutGoogle() {
+      try { localStorage.removeItem(SESSION_HINT_KEY); } catch (e) {}
       if (fbAuth) {
         fbAuth.signOut().then(() => {
           fbUser = null;
           updateCloudUI();
           showToast('Sessió tancada');
         });
+      } else {
+        fbUser = null;
+        updateCloudUI();
       }
     }
 
     function updateCloudUI() {
       const chip = document.getElementById('btnCloudChip');
       const statusTxt = document.getElementById('cloudStatusText');
+      const persTxt = document.getElementById('cloudPersistenceStatus');
       const outBox = document.getElementById('cloudLoggedOutBox');
       const inBox = document.getElementById('cloudLoggedInBox');
       const emailEl = document.getElementById('cloudUserEmail');
+      let hasHint = false;
+      try { hasHint = localStorage.getItem(SESSION_HINT_KEY) === '1'; } catch (e) {}
+
+      if (persTxt) {
+        if (activePersistenceMode === 'LOCAL') {
+          persTxt.textContent = 'Persistència: LOCAL (es manté entre recàrregues)';
+        } else if (activePersistenceMode === 'SESSION') {
+          persTxt.textContent = 'Persistència: SESSION (només pestanya actual)';
+        } else {
+          persTxt.textContent = 'Persistència: restringida pel navegador';
+        }
+      }
 
       if (fbUser) {
         if (chip) { chip.textContent = '☁ Núvol OK'; chip.className = 'chip-btn cloud-connected'; }
@@ -2224,7 +2179,11 @@
         if (emailEl) emailEl.textContent = `Compte: ${fbUser.email || fbUser.displayName}`;
       } else {
         if (chip) { chip.textContent = '☁ Local'; chip.className = 'chip-btn'; }
-        if (statusTxt) statusTxt.textContent = 'Mode local actiu (sense sessió iniciada)';
+        if (statusTxt) {
+          statusTxt.textContent = hasHint
+            ? 'Mode local actiu (restauració de sessió pendent o sense connexió)'
+            : 'Mode local actiu (sense sessió iniciada)';
+        }
         if (outBox) outBox.style.display = 'block';
         if (inBox) inBox.style.display = 'none';
       }
@@ -2273,13 +2232,18 @@
       showToast('Sincronització executada');
     }
 
+    /* =========================================================
+       INIT
+    ========================================================= */
     document.addEventListener('DOMContentLoaded', () => {
-      const cfgInput = document.getElementById('firebaseConfigInput');
-      if (cfgInput) cfgInput.value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
+      document.getElementById('firebaseConfigInput').value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
       updateHeaderUI();
+      updateCloudUI();
       renderToday();
       renderPRs();
+      initFirebaseClient(null, { silent: true });
     });
   </script>
 </body>
 </html>
+```
