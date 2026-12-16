@@ -56,6 +56,9 @@
     .top-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chip-btn { border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border-radius: var(--radius-full); padding: 5px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .chip-btn.active { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-color: var(--md-sys-color-primary); }
+    .chip-btn.cloud-connected { background: var(--md-sys-color-success-container); color: var(--md-sys-color-on-success-container); border-color: transparent; }
+    .chip-btn.cloud-syncing { background: var(--md-sys-color-warning-container); color: var(--md-sys-color-on-warning-container); border-color: transparent; }
+    .chip-btn.cloud-error { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); border-color: transparent; }
     .segmented-control { display: inline-flex; background: var(--md-sys-color-surface-container-high); border-radius: var(--radius-full); padding: 3px; border: 1px solid var(--md-sys-color-outline-variant); }
     .seg-btn { border: none; background: transparent; color: var(--md-sys-color-on-surface-variant); padding: 5px 12px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .seg-btn.active { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); box-shadow: var(--elevation-1); }
@@ -332,13 +335,38 @@
         <div class="card-header">
           <div>
             <div class="card-title">☁ Sincronització Firebase Cloud</div>
-            <div class="card-subtitle">Mode local actiu (sense sessió iniciada)</div>
+            <div class="card-subtitle" id="cloudStatusText">Mode local actiu (sense sessió iniciada)</div>
           </div>
         </div>
+
         <div id="cloudLoggedOutBox">
-          <p class="small-note" style="margin-bottom:10px;">Inicia sessió amb Google per sincronitzar. Si no inicies sessió, l'app funciona 100% en local.</p>
+          <p class="small-note" style="margin-bottom:10px;">
+            Inicia sessió amb el teu compte de Google per sincronitzar entrenaments, guàrdies i marques PR entre dispositius. Si no inicies sessió, l'app funciona 100% en local.
+          </p>
           <button type="button" class="btn btn-primary btn-block" onclick="signInWithGoogle()">🔑 Iniciar sessió amb Google</button>
+          <div id="firebaseAuthErrorBox" style="display:none; margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--md-sys-color-error-container); color:var(--md-sys-color-on-error-container); font-size:0.78rem;"></div>
         </div>
+
+        <div id="cloudLoggedInBox" style="display:none;">
+          <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;" id="cloudUserEmail">—</div>
+          <div class="action-row">
+            <button type="button" class="btn btn-tonal btn-sm" onclick="syncNowWithCloud()">🔄 Sincronitzar ara</button>
+            <button type="button" class="btn btn-outlined btn-sm" onclick="signOutGoogle()">Tancar sessió</button>
+          </div>
+          <div class="small-note" style="margin-top:8px;" id="cloudSyncStatus">—</div>
+        </div>
+
+        <details style="margin-top:12px;">
+          <summary class="small-note" style="cursor:pointer; font-weight:700;">⚙ Configuració avançada (Projecte flama-7f1f2)</summary>
+          <div style="margin-top:8px;">
+            <textarea id="firebaseConfigInput" class="form-control" rows="5" style="font-family:monospace; font-size:0.75rem;"></textarea>
+            <div class="action-row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="saveCustomFirebaseConfig()">Desar config</button>
+              <button type="button" class="btn btn-outlined btn-sm" onclick="resetDefaultFirebaseConfig()">Restaurar flama-7f1f2</button>
+            </div>
+            <div class="small-note" style="margin-top:6px;">Canviar la config requereix recarregar la pàgina.</div>
+          </div>
+        </details>
       </div>
 
       <div class="card">
@@ -585,19 +613,50 @@
 
   <div class="toast" id="toastMsg"></div>
 
-  <script>
+  <script type="module">
+    /* =========================================================
+       FIREBASE SDK (CDN ES modules)
+       ========================================================= */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      enableIndexedDbPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
     /* =========================================================
        CONSTANTS
        ========================================================= */
     const STORAGE_KEY = 'flama_hibrid_v8';
+    const CUSTOM_FB_CONFIG_KEY = 'flama_fb_config_custom';
     const MACRO_BONUS_CAP = 15;
     const BLOCKS_CACHE_LIMIT = 200;
+    const CLOUD_DEBOUNCE_MS = 1500;
     const METCON_KG_PER_MIN = { sprint: 150, short: 200, medium: 250, long: 300, 'strength-endurance': 400, benchmark: 250 };
     const BENCHMARK_RANGES = {
       benchmark_fran:   { min: 90,   max: 900,  unit: 'sec' },
       benchmark_grace:  { min: 60,   max: 600,  unit: 'sec' },
       benchmark_cindy:  { min: 5,    max: 40,   unit: 'reps' },
       benchmark_murph:  { min: 1200, max: 5400, unit: 'sec' }
+    };
+
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCZebdg0v4fRLEr93PmlswXUWQo7ZhZJPw",
+      authDomain: "flama-7f1f2.firebaseapp.com",
+      projectId: "flama-7f1f2",
+      storageBucket: "flama-7f1f2.firebasestorage.app",
+      messagingSenderId: "159018077686",
+      appId: "1:159018077686:web:c953c31b5bcc37c5bc0bd7",
+      measurementId: "G-LR7TY0J8V1"
     };
 
     const DEFAULT_MOVEMENTS = [
@@ -804,10 +863,276 @@
     let activePrModalId = null;
     let activeBenchmarkId = null;
 
-    function saveState() {
+    /* =========================================================
+       FIREBASE INITIALIZATION
+       ========================================================= */
+    function loadCustomFirebaseConfig() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_FB_CONFIG_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function getEffectiveFirebaseConfig() {
+      return loadCustomFirebaseConfig() || DEFAULT_FIREBASE_CONFIG;
+    }
+
+    let fbApp = null, fbAuth = null, fbDb = null;
+    let fbUser = null;
+    let fbReady = false;
+    let fbPersistenceEnabled = false;
+    let fbSyncTimer = null;
+    let fbSyncInProgress = false;
+
+    async function initFirebase() {
+      try {
+        const cfg = getEffectiveFirebaseConfig();
+        fbApp = initializeApp(cfg);
+        fbAuth = getAuth(fbApp);
+        fbDb = getFirestore(fbApp);
+
+        // Mode offline (cua de canvis)
+        try {
+          await enableIndexedDbPersistence(fbDb);
+          fbPersistenceEnabled = true;
+          console.log('[Flama] Firestore persistence enabled');
+        } catch (e) {
+          if (e.code === 'failed-precondition') {
+            console.warn('[Flama] Persistence failed (multiple tabs). Falling back to online-only.');
+          } else if (e.code === 'unimplemented') {
+            console.warn('[Flama] Persistence not supported in this browser.');
+          } else {
+            console.warn('[Flama] Persistence error:', e);
+          }
+        }
+
+        // Auth listener
+        onAuthStateChanged(fbAuth, async (user) => {
+          fbUser = user;
+          fbReady = true;
+          updateCloudUI();
+          if (user) {
+            await pullFromCloud();
+          }
+        });
+
+        console.log('[Flama] Firebase init OK');
+      } catch (e) {
+        console.error('[Flama] Firebase init error:', e);
+        fbReady = true;
+        updateCloudUI();
+        showFirebaseError('Error inicialitzant Firebase: ' + e.message);
+      }
+    }
+
+    function userDocRef() {
+      if (!fbUser || !fbDb) return null;
+      return doc(fbDb, 'users', fbUser.uid, 'data', 'flama');
+    }
+
+    /* =========================================================
+       CLOUD SYNC
+       ========================================================= */
+    async function pushToCloud() {
+      if (!fbUser || !fbDb) return;
+      const ref = userDocRef();
+      if (!ref) return;
+      fbSyncInProgress = true;
+      updateCloudUI();
+      try {
+        const payload = {
+          ...appState,
+          _meta: {
+            lastSync: Date.now(),
+            appVersion: 'v8',
+            userEmail: fbUser.email || null
+          }
+        };
+        await setDoc(ref, payload, { merge: false });
+        console.log('[Flama] Push to cloud OK');
+      } catch (e) {
+        console.error('[Flama] Push to cloud error:', e);
+        showFirebaseError('Error pujant al núvol: ' + e.message);
+      } finally {
+        fbSyncInProgress = false;
+        updateCloudUI();
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!fbUser || !fbDb) return;
+      const ref = userDocRef();
+      if (!ref) return;
+      fbSyncInProgress = true;
+      updateCloudUI();
+      try {
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const cloudData = snap.data();
+          const cloudUpdatedAt = Number(cloudData.updatedAt) || 0;
+          const localUpdatedAt = Number(appState.updatedAt) || 0;
+          if (cloudUpdatedAt > localUpdatedAt) {
+            // Cloud és més nou → carreguem
+            const { _meta, ...rest } = cloudData;
+            appState = sanitizeState(rest);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+            invalidateCaches();
+            renderAll();
+            showToast('Dades recuperades del núvol');
+            console.log('[Flama] Pull from cloud OK (cloud wins)');
+          } else if (localUpdatedAt > cloudUpdatedAt) {
+            // Local és més nou → pugem
+            console.log('[Flama] Local és més nou, pujant al núvol...');
+            await pushToCloud();
+          } else {
+            console.log('[Flama] Cloud i local sincronitzats');
+          }
+        } else {
+          // No hi ha res al núvol → pugem local
+          console.log('[Flama] No hi ha dades al núvol, pujant local...');
+          await pushToCloud();
+        }
+      } catch (e) {
+        console.error('[Flama] Pull from cloud error:', e);
+        showFirebaseError('Error recuperant del núvol: ' + e.message);
+      } finally {
+        fbSyncInProgress = false;
+        updateCloudUI();
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!fbUser || !fbDb) return;
+      clearTimeout(fbSyncTimer);
+      fbSyncTimer = setTimeout(() => { pushToCloud(); }, CLOUD_DEBOUNCE_MS);
+    }
+
+    async function signInWithGoogle() {
+      if (!fbAuth) { showToast('Firebase no inicialitzat'); return; }
+      try {
+        hideFirebaseError();
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(fbAuth, provider);
+        // onAuthStateChanged farà la resta
+      } catch (e) {
+        console.error('[Flama] Sign in error:', e);
+        let msg = e.message || 'Error desconegut';
+        if (e.code === 'auth/popup-closed-by-user') msg = 'Finestra tancada per l\'usuari';
+        if (e.code === 'auth/popup-blocked') msg = 'El navegador ha bloquejat la finestra. Permet popups i torna-ho a provar.';
+        if (e.code === 'auth/unauthorized-domain') msg = 'Aquest domini no està autoritzat a Firebase Console → Authentication → Settings → Authorized domains.';
+        if (e.code === 'auth/operation-not-allowed') msg = 'El mètode Google no està habilitat. Activa\'l a Firebase Console → Authentication → Sign-in method.';
+        showFirebaseError(msg);
+      }
+    }
+
+    async function signOutGoogle() {
+      if (!fbAuth) return;
+      try {
+        await signOut(fbAuth);
+        showToast('Sessió tancada');
+      } catch (e) {
+        showFirebaseError('Error tancant sessió: ' + e.message);
+      }
+    }
+
+    async function syncNowWithCloud() {
+      if (!fbUser) { showToast('Cal iniciar sessió'); return; }
+      await pushToCloud();
+      showToast('Sincronització completada');
+    }
+
+    function updateCloudUI() {
+      const statusText = document.getElementById('cloudStatusText');
+      const loggedOutBox = document.getElementById('cloudLoggedOutBox');
+      const loggedInBox = document.getElementById('cloudLoggedInBox');
+      const userEmail = document.getElementById('cloudUserEmail');
+      const syncStatus = document.getElementById('cloudSyncStatus');
+      const chip = document.getElementById('btnCloudChip');
+
+      if (!fbReady) {
+        if (statusText) statusText.textContent = 'Inicialitzant Firebase...';
+        return;
+      }
+
+      if (fbUser) {
+        if (loggedOutBox) loggedOutBox.style.display = 'none';
+        if (loggedInBox) loggedInBox.style.display = 'block';
+        if (userEmail) userEmail.textContent = fbUser.email || fbUser.uid;
+        if (statusText) statusText.textContent = fbPersistenceEnabled
+          ? 'Connectat · Mode offline actiu'
+          : 'Connectat al núvol';
+
+        if (chip) {
+          chip.classList.remove('cloud-connected', 'cloud-syncing', 'cloud-error');
+          if (fbSyncInProgress) {
+            chip.classList.add('cloud-syncing');
+            chip.textContent = '☁ Sincronitzant...';
+            if (syncStatus) syncStatus.textContent = 'Sincronitzant...';
+          } else {
+            chip.classList.add('cloud-connected');
+            chip.textContent = '☁ Connectat';
+            if (syncStatus) syncStatus.textContent = `Última sincronització: ${new Date().toLocaleTimeString('ca-ES')}`;
+          }
+        }
+      } else {
+        if (loggedOutBox) loggedOutBox.style.display = 'block';
+        if (loggedInBox) loggedInBox.style.display = 'none';
+        if (statusText) statusText.textContent = 'Mode local actiu (sense sessió iniciada)';
+        if (chip) {
+          chip.classList.remove('cloud-connected', 'cloud-syncing', 'cloud-error');
+          chip.textContent = '☁ Local';
+        }
+      }
+    }
+
+    function showFirebaseError(msg) {
+      const box = document.getElementById('firebaseAuthErrorBox');
+      if (box) {
+        box.textContent = msg;
+        box.style.display = 'block';
+        setTimeout(() => { box.style.display = 'none'; }, 8000);
+      }
+      const chip = document.getElementById('btnCloudChip');
+      if (chip) {
+        chip.classList.remove('cloud-connected', 'cloud-syncing');
+        chip.classList.add('cloud-error');
+        chip.textContent = '☁ Error';
+      }
+    }
+
+    function hideFirebaseError() {
+      const box = document.getElementById('firebaseAuthErrorBox');
+      if (box) box.style.display = 'none';
+    }
+
+    function saveCustomFirebaseConfig() {
+      const ta = document.getElementById('firebaseConfigInput');
+      if (!ta) return;
+      try {
+        const cfg = JSON.parse(ta.value);
+        if (!cfg.apiKey || !cfg.projectId) throw new Error('Falten camps (apiKey, projectId)');
+        localStorage.setItem(CUSTOM_FB_CONFIG_KEY, JSON.stringify(cfg));
+        showToast('Config desada · Recarrega la pàgina per aplicar-la');
+      } catch (e) {
+        showToast('JSON invàlid: ' + e.message);
+      }
+    }
+
+    function resetDefaultFirebaseConfig() {
+      try { localStorage.removeItem(CUSTOM_FB_CONFIG_KEY); } catch (e) {}
+      const ta = document.getElementById('firebaseConfigInput');
+      if (ta) ta.value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+      showToast('Config restaurada · Recarrega la pàgina');
+    }
+
+    /* =========================================================
+       SAVE STATE (amb auto-sync)
+       ========================================================= */
+    function saveState(skipCloud) {
       appState.updatedAt = Date.now();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
       invalidateCaches();
+      if (!skipCloud && fbUser && fbDb) scheduleCloudPush();
     }
 
     function showToast(msg) {
@@ -820,7 +1145,7 @@
     }
 
     /* =========================================================
-       SHIFT ENGINE (amb cache)
+       SHIFT ENGINE
        ========================================================= */
     function getShiftInfo(ymd) {
       if (_shiftCache.has(ymd)) return _shiftCache.get(ymd);
@@ -876,7 +1201,7 @@
     }
 
     /* =========================================================
-       PROGRAM CONTEXT (amb cache)
+       PROGRAM CONTEXT
        ========================================================= */
     function getProgramContext(ymd) {
       if (_ctxCache.has(ymd)) return _ctxCache.get(ymd);
@@ -920,10 +1245,7 @@
       const shift = getShiftInfo(ymd);
       if (shift.type !== 'train') return;
       const pending = Object.entries(appState.adjustments).filter(([d,a]) => a.strategy === 'cascade' && !a.resolved && a.pendingSlot !== null && d <= ymd).sort(([d1],[d2]) => d1.localeCompare(d2))[0];
-      if (pending) {
-        pending[1].resolved = true;
-        saveState();
-      }
+      if (pending) { pending[1].resolved = true; saveState(); }
     }
 
     /* =========================================================
@@ -1067,7 +1389,7 @@
     }
 
     /* =========================================================
-       WORKOUT BUILDER (amb cache + límit)
+       WORKOUT BUILDER
        ========================================================= */
     function buildWorkoutBlocks(ymd, track, shift, ctx) {
       const cacheKey = `${ymd}|${track}`;
@@ -1109,7 +1431,6 @@
         return result;
       }
 
-      // Train day
       const slotInSix = ctx.slotInSix;
       const ws = ctx.weekScheme;
       const effPct = Math.min(95, Math.round(ctx.intensityPct * cyc.strFactor));
@@ -1733,7 +2054,6 @@
     function copyJsonBackup() { navigator.clipboard.writeText(JSON.stringify(appState)).then(() => showToast('JSON copiat')); }
     function importJsonFile(ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (e) => { try { appState = sanitizeState(JSON.parse(e.target.result)); saveState(); renderAll(); showToast('Backup importat'); } catch (err) { showToast('Error important'); } }; r.readAsText(f); }
     function importJsonText() { const txt = document.getElementById('jsonPasteInput').value; try { appState = sanitizeState(JSON.parse(txt)); saveState(); renderAll(); showToast('Backup importat'); } catch (err) { showToast('JSON invàlid'); } }
-    function signInWithGoogle() { showToast('Firebase no configurat'); }
 
     /* =========================================================
        RENDER ALL & INIT
@@ -1744,6 +2064,7 @@
       renderCalendar();
       renderPRs();
       renderVolume();
+      updateCloudUI();
     }
 
     /* =========================================================
@@ -1754,6 +2075,7 @@
       blocksToday: (track) => buildWorkoutBlocks(toYMD(new Date()), track || 'crossfit', getShiftInfo(toYMD(new Date())), getProgramContext(toYMD(new Date()))),
       volumeToday: (track) => estimateSessionVolume(buildWorkoutBlocks(toYMD(new Date()), track || 'crossfit', getShiftInfo(toYMD(new Date())), getProgramContext(toYMD(new Date())))),
       acrToday: () => computeAcuteChronicRatio(toYMD(new Date())),
+      fbState: () => ({ ready: fbReady, user: fbUser ? { email: fbUser.email, uid: fbUser.uid } : null, persistence: fbPersistenceEnabled }),
       assertions: {
         volumeNonZeroForTrainDay: () => {
           const ymd = toYMD(new Date());
@@ -1785,18 +2107,12 @@
         },
         parseRepsWorks: () => {
           const cases = ['5x4', '4x4 · 1x3 · 1x2', '3x(1x2@75%,1x2@80%,1x2@85%)', '6x2 + salts/medball', '5x5'];
-          for (const c of cases) {
-            const v = parseRepsString(c);
-            if (v <= 0) throw new Error(`parseRepsString('${c}') retornà ${v}`);
-          }
+          for (const c of cases) { const v = parseRepsString(c); if (v <= 0) throw new Error(`parseRepsString('${c}') retornà ${v}`); }
           return { ok: true, count: cases.length };
         },
         olyRepsWork: () => {
           const cases = ['EMOM 10 min · 2 reps @ 70-75%', 'Every 75s x 10 min · 1 rep @ 65-88%', 'Every 90s x 12 min · 8x2 @ 75-80%'];
-          for (const c of cases) {
-            const v = estimateOlyReps(c);
-            if (v <= 0) throw new Error(`estimateOlyReps('${c}') retornà ${v}`);
-          }
+          for (const c of cases) { const v = estimateOlyReps(c); if (v <= 0) throw new Error(`estimateOlyReps('${c}') retornà ${v}`); }
           return { ok: true, count: cases.length };
         },
         cacheInvalidates: () => {
@@ -1808,12 +2124,17 @@
           const ctx3 = getProgramContext(ymd);
           if (ctx3 === ctx1) throw new Error('invalidateCaches no ha netejat');
           return { ok: true };
+        },
+        firebaseReady: () => {
+          if (!fbReady) throw new Error('Firebase no ha acabat la inicialització');
+          return { ok: true, user: fbUser ? fbUser.email : 'no-user' };
         }
       },
       runAll: () => {
         console.log('=== FLAMA HÍBRID · TESTS ===');
         console.log('Data:', toYMD(new Date()));
         console.log('Storage key:', STORAGE_KEY);
+        console.log('Firebase:', window._test.fbState());
         console.log('Total sessions:', Object.values(appState.logs).filter(l => l && l.completed).length);
         const tests = window._test.assertions;
         let passed = 0, failed = 0, skipped = 0;
@@ -1830,7 +2151,7 @@
     };
 
     /* =========================================================
-       STORAGE EVENT (cache entre pestanyes)
+       STORAGE EVENT
        ========================================================= */
     window.addEventListener('storage', (ev) => {
       if (ev.key !== STORAGE_KEY) return;
@@ -1846,10 +2167,35 @@
       } catch (e) { console.warn('[Flama] Error recarregant estat:', e); }
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
+    /* =========================================================
+       EXPOSE FUNCTIONS TO GLOBAL SCOPE (per onclick handlers)
+       ========================================================= */
+    Object.assign(window, {
+      openModal, closeModal, backdropClose, switchTab, changeDay, goToday, changeCalMonth,
+      selectCalDay, setGlobalTrack, setDayTrack, clearDayTrack, setDayFatigue, setRpe,
+      openAdjustModal, applyAdjustment, undoAdjustmentForDate, openPauseModal,
+      saveProgramPause, resumeProgramNow, openProfileModal, saveProfile,
+      openPrDetail, savePrEntry, setPrFilter, openAddMovementModal, createMovement,
+      openBenchmarkModal, validateBenchmarkInput, saveBenchmarkResult,
+      toggleSessionComplete, downloadJsonBackup, copyJsonBackup, importJsonFile,
+      importJsonText, signInWithGoogle, signOutGoogle, syncNowWithCloud,
+      saveCustomFirebaseConfig, resetDefaultFirebaseConfig,
+      renderShiftModal, saveProgramStartFromShiftModal, saveShiftRule
+    });
+
+    /* =========================================================
+       BOOT
+       ========================================================= */
+    window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('globalTrackCF').classList.toggle('active', appState.globalTrack === 'crossfit');
       document.getElementById('globalTrackHY').classList.toggle('active', appState.globalTrack === 'hybrid');
       renderAll();
+      // Carregar config al textarea
+      const ta = document.getElementById('firebaseConfigInput');
+      if (ta) ta.value = JSON.stringify(getEffectiveFirebaseConfig(), null, 2);
+      // Inicialitzar Firebase
+      await initFirebase();
+      updateCloudUI();
     });
   </script>
 </body>
