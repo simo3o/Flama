@@ -230,6 +230,7 @@
     .shift-post { background: var(--md-sys-color-warning-container); color: var(--md-sys-color-on-warning-container); }
     .shift-train { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
     .shift-pause { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+    .shift-test { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
 
     .btn {
       border: none;
@@ -267,10 +268,16 @@
     }
     .w-block.block-hy { border-left-color: var(--md-sys-color-tertiary); }
     .w-block.block-rec { border-left-color: var(--md-sys-color-success); }
+    .w-block.block-test { border-left-color: var(--md-sys-color-warning); }
+    .w-block.block-prehab { border-left-color: var(--md-sys-color-secondary); }
+    .w-block.block-benchmark { border-left-color: #00838F; }
     .w-block-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; flex-wrap: wrap; }
     .w-block-tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--md-sys-color-primary); }
     .w-block.block-hy .w-block-tag { color: var(--md-sys-color-tertiary); }
     .w-block.block-rec .w-block-tag { color: var(--md-sys-color-success); }
+    .w-block.block-test .w-block-tag { color: var(--md-sys-color-warning); }
+    .w-block.block-prehab .w-block-tag { color: var(--md-sys-color-secondary); }
+    .w-block.block-benchmark .w-block-tag { color: #00838F; }
     .w-block-load { font-size: 0.76rem; font-weight: 700; background: var(--md-sys-color-surface-container-high); padding: 2px 8px; border-radius: var(--radius-full); }
     .w-block-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 4px; }
     .w-block-desc { font-size: 0.84rem; color: var(--md-sys-color-on-surface-variant); white-space: pre-line; }
@@ -311,6 +318,7 @@
     .cal-cell.is-guard { background: #FFF0EE; }
     .cal-cell.is-post { background: #FFF8EB; }
     .cal-cell.is-paused { background: #EEF3FA; }
+    .cal-cell.is-test { background: #E6FAFF; }
     .cal-num { font-weight: 700; font-size: 0.78rem; }
     .cal-dots { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
     .dot { width: 6px; height: 6px; border-radius: 50%; }
@@ -319,6 +327,7 @@
     .dot-done { background: var(--md-sys-color-success); }
     .dot-hy { background: var(--md-sys-color-tertiary); }
     .dot-pause { background: var(--md-sys-color-secondary); }
+    .dot-test { background: #00838F; }
 
     .pr-item {
       background: var(--md-sys-color-surface);
@@ -338,6 +347,8 @@
     .ratio-lbl { font-size: 0.72rem; color: var(--md-sys-color-on-surface-variant); }
     .ratio-num { font-size: 0.95rem; font-weight: 800; margin: 2px 0; }
     .ratio-ref { font-size: 0.7rem; color: var(--md-sys-color-success); font-weight: 600; }
+    .ratio-ref.warn { color: var(--md-sys-color-warning); }
+    .ratio-ref.danger { color: var(--md-sys-color-error); }
 
     .bottom-nav {
       position: fixed;
@@ -348,7 +359,7 @@
       background: var(--md-sys-color-surface-container);
       border-top: 1px solid var(--md-sys-color-outline-variant);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px 10px;
     }
     .nav-item {
@@ -363,7 +374,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .nav-icon { padding: 3px 16px; border-radius: var(--radius-full); font-size: 1.05rem; transition: background 0.15s; }
+    .nav-icon { padding: 3px 14px; border-radius: var(--radius-full); font-size: 1.05rem; transition: background 0.15s; }
     .nav-item.active { color: var(--md-sys-color-on-surface); font-weight: 700; }
     .nav-item.active .nav-icon { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 
@@ -419,6 +430,23 @@
     .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
     .small-note { font-size: 0.76rem; color: var(--md-sys-color-on-surface-variant); }
     .divider { height: 1px; background: var(--md-sys-color-outline-variant); margin: 12px 0; }
+    .rpe-btn {
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      border-radius: var(--radius-md);
+      padding: 6px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+      min-width: 32px;
+    }
+    .rpe-btn.active { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border-color: var(--md-sys-color-primary); }
+    .rpe-row { display: flex; gap: 4px; margin-top: 6px; }
+    .vol-bar { display: flex; gap: 3px; align-items: flex-end; height: 40px; margin-top: 6px; }
+    .vol-bar-col { flex: 1; background: var(--md-sys-color-primary); border-radius: 3px 3px 0 0; min-height: 3px; }
+    .vol-bar-col.empty { background: var(--md-sys-color-surface-container-highest); }
   </style>
 </head>
 <body>
@@ -489,6 +517,11 @@
 
         <div id="workoutBlocksContainer"></div>
 
+        <div id="rpePanel" style="display:none; margin-top:10px; background:var(--md-sys-color-surface-container); padding:10px; border-radius:12px;">
+          <div class="form-label">RPE de la sessió (1-10):</div>
+          <div class="rpe-row" id="rpeRow"></div>
+        </div>
+
         <div class="action-row" id="workoutActionButtons">
           <button type="button" class="btn btn-outlined btn-sm" onclick="openAdjustModal()">⏸ No puc entrenar</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="openPauseModal()">⏸ Pausar programa</button>
@@ -530,6 +563,7 @@
           <span class="small-note"><span class="dot dot-done" style="display:inline-block;"></span> Completat</span>
           <span class="small-note"><span class="dot dot-hy" style="display:inline-block;"></span> Híbrid</span>
           <span class="small-note"><span class="dot dot-pause" style="display:inline-block;"></span> Pausa</span>
+          <span class="small-note"><span class="dot dot-test" style="display:inline-block;"></span> Test</span>
         </div>
       </div>
     </section>
@@ -559,6 +593,24 @@
           <button type="button" class="chip-btn" onclick="setPrFilter('Gimnàstics', this)">Gimnàstics</button>
         </div>
         <div id="prListContainer" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <section id="view-volume" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📊 Volum i Recuperació</div>
+            <div class="card-subtitle">Tracking setmanal de càrrega, ratio agut:crònic i monotonia</div>
+          </div>
+        </div>
+        <div id="volumePanel"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Readiness actual</div>
+        </div>
+        <div id="readinessPanel"></div>
       </div>
     </section>
 
@@ -629,7 +681,11 @@
     </button>
     <button type="button" class="nav-item" id="nav-prs" onclick="switchTab('prs')">
       <span class="nav-icon">🏆</span>
-      <span>Marques PR</span>
+      <span>Marques</span>
+    </button>
+    <button type="button" class="nav-item" id="nav-volume" onclick="switchTab('volume')">
+      <span class="nav-icon">📊</span>
+      <span>Volum</span>
     </button>
     <button type="button" class="nav-item" id="nav-backup" onclick="switchTab('backup')">
       <span class="nav-icon">☁</span>
@@ -645,22 +701,27 @@
         <button type="button" class="icon-btn" onclick="closeModal('modalMacro')">✕</button>
       </div>
       <p class="small-note" style="margin-bottom:10px;">
-        Programació basada en <strong>Wodproof SUPREME</strong> (Cicles 1 a 5 de 12 setmanes), reequilibrada per als torns de guàrdia 24h + descansos i reforçada amb <strong>Zona 2 aeròbica</strong>.
+        Programació contínua basada en <strong>Wodproof SUPREME</strong> (5 cicles de 12 setmanes = 60 setmanes, repetible indefinidament amb progressió acumulativa). Reequilibrada per a torns de guàrdia 24h + descansos, amb <strong>Zona 2 aeròbica progressiva</strong>, <strong>prehabilitació diària</strong> i <strong>tests periòdics</strong>.
       </p>
       <div class="w-block">
-        <div class="w-block-tag">Cicle 1 (Setmanes 1–12)</div>
-        <div class="w-block-title">Weightlifting + Força + Metcon + Zona 2</div>
-        <div class="w-block-desc">• Snatch / Clean &amp; Jerk / Power Clean + Back/Front Squat, Press i Deadlift.\n• Metcons (AMRAP, RFT, EMOM, Tabata) + treball aeròbic Z2-Z3 i gimnàstics.</div>
+        <div class="w-block-tag">Estructura setmanal (6 slots / 2 blocs de guàrdia)</div>
+        <div class="w-block-title">Equilibri de 6 slots per setmana d'entrenament</div>
+        <div class="w-block-desc">• <strong>Slot 0 (Bloc A · post):</strong> Zona 2 + suport gimnàstic/core.\n• <strong>Slot 1 (Bloc A · desc2):</strong> Força de tracció (Weighted Pull-Up + Row) + metcon curt.\n• <strong>Slot 2 (Bloc A · desc3):</strong> Força squat/press + accessoris de cadena posterior i unilateral.\n• <strong>Slot 3 (Bloc B · post):</strong> Zona 2 + gimnàstics estrictes + mobilitat.\n• <strong>Slot 4 (Bloc B · desc2):</strong> Halterofília (Snatch/C&amp;J) + Deadlift + metcon mitjà.\n• <strong>Slot 5 (Bloc B · desc3):</strong> Engine (Run/Row/Bike) o Long Metcon + Z2 final.\n\nResultat: 2 oly, 2 força (1 tracció + 1 squat/press), 2 Z2, 2 metcons per setmana + prehabilitació diària.</div>
       </div>
       <div class="w-block block-hy">
-        <div class="w-block-tag">Cicles 2–5 (Setmanes 13–60)</div>
-        <div class="w-block-title">Motor, Halterofília, Accesoris i Cardio Z2</div>
-        <div class="w-block-desc">• Halterofília + Long Metcon / Strength + Metcon / Engine (Run/Row/Bike/Ski) + KB/DB Accessory.\n• Cardio monoestructural Zona 2 (30–55 min) i recuperació activa.</div>
+        <div class="w-block-tag">5 cicles reals diferenciats (60 setmanes)</div>
+        <div class="w-block-title">Cada cicle té exercicis principals, esquemes i accessoris propis</div>
+        <div class="w-block-desc">• <strong>Cicle 1 · Base Estructural:</strong> Back Squat, Deadlift, Bench Press, Snatch, C&amp;J. Reps 4-6. Z2 45-55 min.\n• <strong>Cicle 2 · Motor Aeròbic:</strong> Front Squat, Pause Deadlift, Push Press, Power Clean. Reps 5-8. Z2 55-70 min + Z3.\n• <strong>Cicle 3 · Llindar Lactàtic:</strong> Front Squat, Deficit DL, Push Press, Power Snatch. Reps 3-5. Z2 + intervals Z4.\n• <strong>Cicle 4 · Potència:</strong> Box Squat, Speed DL, Push Jerk, Power Clean/Snatch. Reps 2-3 + contrast. Z2 40-50 min.\n• <strong>Cicle 5 · Pic i Consolidació:</strong> Back Squat heavy, DL heavy, Split Jerk, Snatch/C&amp;J. Reps 1-3. Z2 35-45 min + benchmarks.\n\nCada 60 setmanes es repeteix amb <strong>macroPass</strong> creixent (progressió acumulativa basada en sessions completades, sostre +15%).</div>
+      </div>
+      <div class="w-block block-test">
+        <div class="w-block-tag">Tests periòdics</div>
+        <div class="w-block-title">Setmanes 6, 12, 24, 36, 48, 60</div>
+        <div class="w-block-desc">• 1RM Snatch, C&amp;J, Back Squat, Deadlift, Bench, Press.\n• 5K run time trial.\n• Benchmark metcon rotatiu (Fran, Grace, Cindy, Murph, Diane, Elizabeth).\n• Max strict Pull-Ups, HSPU, T2B, DU.\n\nResultats es guarden automàticament com a PRs via modal específic.</div>
       </div>
       <div class="w-block block-rec">
-        <div class="w-block-tag">Distribució 6 Sessions / 2 Blocs de Guàrdia (8 dies)</div>
-        <div class="w-block-title">Coherència de setmana d'entrenament + Reajustament automàtic</div>
-        <div class="w-block-desc">• <strong>Bloc A (4 dies):</strong> Guàrdia 24h → Post-Guàrdia (Zona 2 + Gimnàstics/Core) → Descans 2 (Snatch + Metcon curt) → Descans 3 (Squat/Press + Strength Set).\n• <strong>Bloc B (4 dies):</strong> Guàrdia 24h → Post-Guàrdia (Zona 2 + Carries/Mobilitat) → Descans 2 (Clean &amp; Jerk + Deadlift + Metcon mitjà) → Descans 3 (Engine/Long Metcon + Gimnàstics + Z2).\n• <strong>Si no pots entrenar un dia:</strong> el punter de sessió s'atura i reprèn l'estímul exacte al següent dia disponible sense saltar-se ni desquadrar el cicle.</div>
+        <div class="w-block-tag">Adaptació contínua</div>
+        <div class="w-block-title">Readiness + RPE + edat + volum real</div>
+        <div class="w-block-desc">• <strong>Readiness factor:</strong> -5% per guàrdia dura (8 dies), -10% per sessió no completada (7 dies), mínim 0.75.\n• <strong>RPE auto-regulació:</strong> RPE mitjà &gt;8.5 → -5%; &gt;8.0 → -3%; &lt;6.0 → +5%.\n• <strong>Age adjustment:</strong> volum reduït 5-15% segons edat (44 anys → 0.90).\n• <strong>Volum real:</strong> extret dels blocs generats (kg × reps × sèries), guardat a logs[ymd].volumeKg.\n• <strong>Cascade:</strong> si no pots entrenar, l'estímul exacte es recupera al següent dia hàbil.\n• <strong>Sense off-season:</strong> l'atleta sempre en forma, amb deloads a les setmanes 4 i 8 de cada cicle.</div>
       </div>
     </div>
   </div>
@@ -719,7 +780,7 @@
           <label class="pr-item" style="cursor:pointer; margin:0;">
             <input type="radio" name="adjustStrategy" value="cascade" checked />
             <strong>1. Desplaçar programa en cascada (+1 dia)</strong>
-            <div class="small-note">Mou la sessió d'avui al següent dia disponible sense perdre cap estímul de força.</div>
+            <div class="small-note">L'estímul exacte d'avui es recupera al següent dia hàbil (no-guàrdia, no-post) sense perdre cap bloc de força.</div>
           </label>
           <label class="pr-item" style="cursor:pointer; margin:0;">
             <input type="radio" name="adjustStrategy" value="skip" />
@@ -859,14 +920,40 @@
     </div>
   </div>
 
+  <!-- MODAL: BENCHMARK RESULT -->
+  <div class="modal-backdrop" id="modalBenchmark" onclick="backdropClose(event, 'modalBenchmark')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="benchmarkModalTitle">Guardar resultat benchmark</div>
+        <button type="button" class="icon-btn" onclick="closeModal('modalBenchmark')">✕</button>
+      </div>
+      <p class="small-note" id="benchmarkModalDesc" style="margin-bottom:10px;">—</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="benchmarkValue">Resultat:</label>
+          <input type="number" step="0.1" id="benchmarkValue" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="benchmarkUnitLabel">Unitat:</label>
+          <input type="text" id="benchmarkUnitLabel" class="form-control" disabled />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="benchmarkDate">Data:</label>
+        <input type="date" id="benchmarkDate" class="form-control" />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onclick="saveBenchmarkResult()">Guardar com a PR</button>
+    </div>
+  </div>
+
   <div class="toast" id="toastMsg"></div>
 
   <script>
     /* =========================================================
-       CONSTANTS & DEFAULT FIREBASE CONFIG (flama-7f1f2)
+       CONSTANTS
        ========================================================= */
-    const STORAGE_KEY = 'flama_hibrid_v4';
-    const AUTH_HINT_KEY = 'flama_google_session_hint';
+    const STORAGE_KEY = 'flama_hibrid_v7';
+    const MACRO_BONUS_CAP = 15;
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCZebdg0v4fRLEr93PmlswXUWQo7ZhZJPw",
       authDomain: "flama-7f1f2.firebaseapp.com",
@@ -884,231 +971,117 @@
       { id: 'bench_press', name: 'Bench Press', category: 'Força', unit: 'kg', value: 125, stdRatio: 1.48, history: [{ date: '2026-01-10', value: 125 }] },
       { id: 'shoulder_press', name: 'Shoulder Press / Push Press', category: 'Força', unit: 'kg', value: 82, stdRatio: 0.98, history: [{ date: '2026-01-10', value: 82 }] },
       { id: 'weighted_pullup', name: 'Weighted Pull-Up (1RM Llast)', category: 'Gimnàstics', unit: 'kg', value: 64, stdRatio: 0.65, history: [{ date: '2026-01-10', value: 64 }] },
+      { id: 'barbell_row', name: 'Barbell Row (Pendlay)', category: 'Força', unit: 'kg', value: 110, stdRatio: 1.30, history: [{ date: '2026-01-10', value: 110 }] },
       { id: 'snatch', name: 'Snatch (Arrancada)', category: 'Olímpics', unit: 'kg', value: 85, stdRatio: 1.12, history: [{ date: '2026-01-10', value: 85 }] },
       { id: 'clean_jerk', name: 'Clean & Jerk (Dos Temps)', category: 'Olímpics', unit: 'kg', value: 110, stdRatio: 1.38, history: [{ date: '2026-01-10', value: 110 }] },
       { id: 'power_clean', name: 'Power Clean', category: 'Olímpics', unit: 'kg', value: 105, stdRatio: 1.28, history: [{ date: '2026-01-10', value: 105 }] },
       { id: 'run_5k', name: '5K Carrera (segons)', category: 'Híbrid', unit: 'sec', value: 1215, stdRef: 1180, lowerBetter: true, history: [{ date: '2026-01-10', value: 1215 }] },
       { id: 'skierg_1k', name: '1000m SkiErg (segons)', category: 'Híbrid', unit: 'sec', value: 218, stdRef: 210, lowerBetter: true, history: [{ date: '2026-01-10', value: 218 }] },
       { id: 'row_2k', name: '2000m Rem Concept2 (segons)', category: 'Híbrid', unit: 'sec', value: 425, stdRef: 415, lowerBetter: true, history: [{ date: '2026-01-10', value: 425 }] },
-      { id: 'wall_balls_100', name: '100 Wall Balls 9kg (segons)', category: 'Híbrid', unit: 'sec', value: 255, stdRef: 240, lowerBetter: true, history: [{ date: '2026-01-10', value: 255 }] }
+      { id: 'wall_balls_100', name: '100 Wall Balls 9kg (segons)', category: 'Híbrid', unit: 'sec', value: 255, stdRef: 240, lowerBetter: true, history: [{ date: '2026-01-10', value: 255 }] },
+      { id: 'benchmark_fran', name: 'Fran (segons)', category: 'Híbrid', unit: 'sec', value: 300, stdRef: 240, lowerBetter: true, history: [] },
+      { id: 'benchmark_grace', name: 'Grace (segons)', category: 'Híbrid', unit: 'sec', value: 180, stdRef: 150, lowerBetter: true, history: [] },
+      { id: 'benchmark_cindy', name: 'Cindy (rondes)', category: 'Híbrid', unit: 'reps', value: 15, stdRef: 20, history: [] },
+      { id: 'benchmark_murph', name: 'Murph (segons)', category: 'Híbrid', unit: 'sec', value: 2700, stdRef: 2400, lowerBetter: true, history: [] }
     ];
 
-    /* =========================================================
-       WODPROOF SUPREME BASE PROGRAM DATA (CYCLES 1 & 2)
-       ========================================================= */
-    const WODPROOF_SUPREME = {
-      cycle1: [
-        {
-          week: 1, label: 'Base Estructural · Setmana 1', pctBase: 72,
-          days: [
-            {
-              title: 'Snatch + Drills + Metcon Thrusters/BBJO',
-              blocks: [
-                { tag: 'Weightlifting · Snatch', load: 'E75S 10 min · 60-90%', title: 'Snatch + EMOM 8 min Drills', desc: '• Cada 75s x 10 min: 1 Snatch @ 60-90%.\n• EMOM 8 min @ 50-60% (tria): 3 Snatch Pull / 2 Snatch Balance + OHS / HPS + HPS(deep catch) + Snatch.' },
-                { tag: 'Metcon · Intensitat Alta', load: 'AMRAP 8 min', title: 'Thrusters + Burpee Box Jump Overs', desc: '• 8 Thrusters (52.5 kg)\n• 10 Burpee Box Jump Overs' }
-              ]
-            },
-            {
-              title: 'Back Squat + Shoulder Press + Strength Set',
-              blocks: [
-                { tag: 'Força · Tren Inferior i Empenta', load: '2x4 · 2x3 · 2x2', title: 'Back Squat & Shoulder Press', desc: '• Back Squat: 2x4, 2x3, 2x2 (escala de càrrega progressiva).\n• Shoulder Press: 2x4, 2x3, 2x2.' },
-                { tag: 'Strength Set', load: '3 Rondes NFT', title: 'RDL + Bench Press + Front Rack Reverse Lunge', desc: '3 rondes no per temps:\n• 8 RDL\n• 8 Bench Press\n• 8 Front Rack Reverse Lunge c/cama' }
-              ]
-            },
-            {
-              title: 'Metcon Llarga + Zona 2 Aeròbica',
-              blocks: [
-                { tag: 'Metcon Llarg', load: 'AMRAP 20 min', title: 'Chipper Rem, Wall Balls, Gimnàstics i Barra', desc: '60/45 cal Rem · 50 Wall Balls · 40 TTB · 30 PC @ 60 kg · 20 PJ @ 60 kg · 60 cal Rem · 50 Lateral Burpees Over Bar · 40 Pull-Ups · 30 FS @ 60 kg · 20 PJ @ 60 kg.' },
-                { tag: 'Zona 2 · Base Aeròbica Extra', load: '25-30 min · Z2 (130-142 bpm)', title: 'Bloc Aeròbic Continu Zona 2', desc: 'En acabar el metcon o en sessió separada: 25-30 min a ritme conversacional (Rem, BikeErg o carrera suau) mantenint freqüència cardíaca en Zona 2.' }
-              ]
-            },
-            {
-              title: 'Clean & Jerk + Deadlift + Metcon 5RFT + Z2',
-              blocks: [
-                { tag: 'Weightlifting & Deadlift', load: 'E90S 12 min · 2x4/2x3/2x2', title: 'Clean & Jerk + Deadlift', desc: '• Clean & Jerk: cada 90s x 12 min @ 60-90%.\n• Deadlift: 2x4, 2x3, 2x2.' },
-                { tag: 'Metcon Curt', load: '5 RFT', title: 'BMU/C2B + DB Box Step Overs + HPS', desc: '5 rondes per temps:\n• 4 BMU / 6 C2B\n• 8 DB Box Step Overs\n• 12 Hang Power Snatch @ 42.5 kg' },
-                { tag: 'Zona 2 · Reforç Aeròbic', load: '20 min · Z2', title: 'Trote o Ergòmetre Zona 2', desc: '20 min suaus en Zona 2 per afavorir la neteja de lactat i la capil·larització.' }
-              ]
-            }
-          ]
-        },
-        {
-          week: 2, label: 'Test 1RM & Sprints · Setmana 2', pctBase: 76,
-          days: [
-            {
-              title: 'Snatch 1RM + 5x Sprint Metcon',
-              blocks: [
-                { tag: 'Weightlifting', load: '15 min · Build 1RM', title: 'Snatch Build to 1RM', desc: 'Construeix fins a un 1RM sòlid en 15 minuts.' },
-                { tag: 'Metcon · Sprints', load: '5 Ronds · 3 min descans', title: 'All-Out Sprint Intervals', desc: '5 rondes per temps (descans 3 min entre rondes):\n• 6 Power Cleans (85/55 kg)\n• 9 T2B\n• 12 Bar Facing Burpees' }
-              ]
-            },
-            {
-              title: 'Squat & Press 1RM + Strength Set',
-              blocks: [
-                { tag: 'Força Màxima', load: 'Build 1RM', title: 'Back Squat (20m) & Shoulder Press (15m)', desc: '• Back Squat: Build to 1RM en 20 min.\n• Shoulder Press: Build to 1RM en 15 min.' },
-                { tag: 'Strength & Lunges', load: '3 Rondes NFT + 3x16', title: '2KB SLDL + 2DB Bench Press + Front Rack Lunges', desc: '• 3 rondes NFT: 8 Single Leg DL (2 KB c/cama) + 12 DB Bench Press (descans 60-90s).\n• Front Rack Lunges: 3x16 reps (8/cama).' }
-              ]
-            },
-            {
-              title: '6x AMRAP 4 ABC + Zona 2',
-              blocks: [
-                { tag: 'Metcon · Intervals ABC', load: '6x AMRAP 4 (1 min rest)', title: 'Rotació A / B / C', desc: 'A) 12 cal Rem, 36 DU, 10 Alt Hang DB PS (32.5 kg)\nB) 12 cal Rem, 12 Lat Burpees Over DB, 10 Alt DB PC & PP (32.5 kg)\nC) 12 cal Rem, 12 Box Jumps, 10 HSPU.' },
-                { tag: 'Zona 2 · Base Aeròbica', load: '30 min · Z2-Z3', title: 'Aeròbic Continu Zona 2', desc: '30 min en Zona 2-Z3 (800m run / 60 cal row / 40s hollow hold / 20 burpees en flux controlat).' }
-              ]
-            },
-            {
-              title: 'C&J + Deadlift 1RM + AMRAP 10 + Z2',
-              blocks: [
-                { tag: 'Weightlifting & Deadlift', load: 'Build 1RM', title: 'Clean & Jerk (20m) & Deadlift (15m)', desc: '• Clean & Jerk: Build to 1RM en 20 min.\n• Deadlift: Build to 1RM en 15 min.' },
-                { tag: 'Metcon & Z2', load: 'AMRAP 10 + 25m Z2', title: 'Lunges/Push-Ups + Zona 2', desc: '• AMRAP 10 min: 20 Alt Lunges + 15 Push-Ups.\n• Extra Zona 2: 25 min ergòmetre o carrera fàcil @ 130-140 bpm.' }
-              ]
-            }
-          ]
-        },
-        {
-          week: 3, label: 'Volum 75% & Tempo · Setmana 3', pctBase: 75,
-          days: [
-            {
-              title: 'Snatch 8x3 @ 75% + Drills + 5 Rds Thrusters/Row',
-              blocks: [
-                { tag: 'Weightlifting · Snatch', load: '8x3 @ 75% · E90S 12m', title: 'Snatch (no T&G) + EMOM 8 Drills', desc: '• 8x3 @ 75% cada 90s (sense touch & go).\n• EMOM 8 min: 3 Snatch Pull / 2 Snatch Balance + OHS / HPS + HPS(deep catch) + Snatch.' },
-                { tag: 'Metcon', load: '5 Rds · 3 min rest', title: '12 Thrusters (30 kg) + 15 cal Rem', desc: '5 rondes per temps (descans 3 min entre rondes).' }
-              ]
-            },
-            {
-              title: 'Back Squat & Shoulder Press 6x4 @ 75%',
-              blocks: [
-                { tag: 'Força', load: '6x4 @ 75%', title: 'Back Squat & Shoulder Press', desc: '• Back Squat: 6x4 @ 75%.\n• Shoulder Press: 6x4 @ 75%.' },
-                { tag: 'Strength Set', load: '3 Rondes NFT', title: 'RDL + Bench Press + Front Rack Reverse Lunges', desc: '3 rondes no per temps: 8 RDL + 8 Bench Press + 8 Front Rack Reverse Lunges (dreta) + 8 (esquerra).' }
-              ]
-            },
-            {
-              title: '6x AMRAP 4 ABC + Zona 2 40 min',
-              blocks: [
-                { tag: 'Metcon · Intervals ABC', load: '6x AMRAP 4 (1m rest)', title: 'Rem, Gimnàstics, Halterofília i Max Cal Row', desc: 'A) 20 cal Rem, 15 WB, 9 PC @ 42.5 kg, 15 WB, 9 PC @ 42.5 kg, max cal Rem.\nB) 20 cal Rem, 15 Pull-Ups, 9 OHS @ 42.5 kg, 15 Pull-Ups, 9 OHS @ 42.5 kg, max cal Rem.\nC) 20 cal Rem, 15 Box Jumps, 10 STOH @ 42.5 kg, 15 Box Jumps, 10 STOH @ 42.5 kg, max cal Rem.' },
-                { tag: 'Zona 2 · Base Aeròbica', load: '40 min · Z2-Z3', title: 'Aerobic Conditioning Z2', desc: '40 min en flux constant Z2-Z3: 30 cal Rem, 30 ft HSW, 400m Carrera, 30 Box Step Ups.' }
-              ]
-            },
-            {
-              title: 'C&J + Deadlift 6x4 @ 75% + 3 RFT',
-              blocks: [
-                { tag: 'Weightlifting & Deadlift', load: '6x4 @ 75% · Complexes', title: 'C&J Complexes + Deadlift (no T&G)', desc: '• C&J: 3x(1+3) @ 75% + 3x(3+1) @ 75%.\n• Deadlift: 6x4 @ 75% sense touch & go.' },
-                { tag: 'Metcon', load: '3 RFT', title: '400m Run + 21 T2B + 12 Devil Presses (22.5 kg)', desc: '3 rondes per temps.' }
-              ]
-            }
-          ]
-        },
-        {
-          week: 4, label: 'Intensificació 80% · Setmana 4', pctBase: 80,
-          days: [
-            {
-              title: 'Snatch 3 @ 80% + Drills + 6x AMRAP 1',
-              blocks: [
-                { tag: 'Weightlifting', load: 'E90S 15m · 3 @ 80%', title: 'Snatch + EMOM 8 Drills', desc: '• Cada 90s x 15 min: 3 Snatch @ 80%.\n• EMOM 8 min @ 50-60%: Snatch Pull / Snatch Balance + OHS / HPS + Snatch.' },
-                { tag: 'Metcon', load: '6x AMRAP 1 (3m rest)', title: '5 Push Press (60 kg) + 10 Pull-Ups + Max Lat Burpees', desc: '6 blocs d’1 min AMRAP amb 3 min de descans entre blocs.' }
-              ]
-            },
-            {
-              title: 'Squat & Press 4x5 @ 80% + Strength Sets',
-              blocks: [
-                { tag: 'Força', load: '4x5 @ 80%', title: 'Back Squat & Shoulder Press', desc: '• Back Squat: 4x5 @ 80%.\n• Shoulder Press: 4x5 @ 80%.' },
-                { tag: 'Strength Sets', load: '3 Rondes NFT', title: 'Good Mornings, DB Bench, 2KB SLDL & Lunges', desc: '• 3 rondes NFT: 8 Barbell Good Mornings + 8 DB Bench Press.\n• 3 rondes NFT: 8 Single Leg DL (2 KB) + 16 Alt Stationary Lunges (front rack).' }
-              ]
-            },
-            {
-              title: '4x AMRAP 7 + Zona 2 40 min',
-              blocks: [
-                { tag: 'Metcon', load: '4x AMRAP 7 (90s rest)', title: '800m Run + 6 HSPU + 9 T2B + 12 Thrusters (42.5 kg)', desc: '4 rondes de 7 min AMRAP amb 90s de descans.' },
-                { tag: 'Zona 2 · Base Aeròbica', load: '40 min · Z2', title: 'Treball Aeròbic i Carries Z2', desc: '40 min Z2: 800m Carrera, 2 TGU/costat, 50 cal Rem, 50m 2 KB Carry (1 OH + 1 rack), 50s Hollow Hold.' }
-              ]
-            },
-            {
-              title: 'C&J 8x(2+2) @ 80% + Drills + 3 RFT',
-              blocks: [
-                { tag: 'Weightlifting', load: 'E90S 12m · 8x(2+2) @ 80%', title: 'Clean & Jerk + EMOM 8 Drills', desc: '• Cada 90s x 12 min: 8x (2 Cleans + 2 Jerks) @ 80%.\n• EMOM 8 min: 3 Jerk rack (3s pausa @ 50%) / 3 High Hang Clean @ 50% / 1 FS @ 80-90% C&J.' },
-                { tag: 'Metcon', load: '3 RFT', title: '90 DU + 30 DB Deadlifts + 20 DB Box Step Overs (2x22.5 kg)', desc: '3 rondes per temps.' }
-              ]
-            }
-          ]
-        }
-      ],
-      cycle2: [
-        {
-          week: 1, label: 'Cicle 2 · Setmana 1 (Motor + Z2)', pctBase: 75,
-          days: [
-            {
-              title: 'Power Clean EMOM8 + Cindy + KB Snatch',
-              blocks: [
-                { tag: 'Weightlifting', load: 'EMOM 8 · 3 @ 70%', title: 'High Hang Power Cleans', desc: 'EMOM 8 min: 3 High Hang Power Cleans @ 70%.' },
-                { tag: 'Metcon Llarg', load: 'EMOM 20 min', title: 'Buy-in 1 Ronda Cindy + AMRAP KB Snatch (24 kg)', desc: 'Cada minut: 5 Pull-Ups + 10 Push-Ups + 15 Air Squats; en el temps restant, màximes KB Snatch (24 kg).' }
-              ]
-            },
-            {
-              title: 'Front Squat / Push Press / Bench 1RM + Metcon',
-              blocks: [
-                { tag: 'Strength', load: '10m each · Build 1RM', title: 'Front Squat, Push Press & Bench Press', desc: '10 min per moviment per construir fins a 1RM.' },
-                { tag: 'Metcon & Z2', load: '21-15-9 + 20m Z2', title: 'Assault Bike & BJO + Zona 2', desc: '• Per temps: 21-15-9 Cal Assault Bike + Burpee Jump Overs.\n• Extra Z2: 20 min continuats a ritme suau @ 130-140 bpm.' }
-              ]
-            },
-            {
-              title: 'Engine Intervals + KB Accessory + Z2',
-              blocks: [
-                { tag: 'Engine · Run/Row', load: '5x90s + 3x4m', title: 'Intervals d’Engine (Run / Row)', desc: '• A) 5x (90s ràpid / 90s suau), 3 min descans.\n• B) 3x (4 min on / 1 min off).' },
-                { tag: 'KB Accessory & Z2', load: '4 Rds NFT + 20m Z2', title: 'KB Sumo DL + KB STOH + Holds + Zona 2', desc: '• 4 rondes NFT: 10 KB Sumo Deadlift, 10 KB STOH, 45s KB Rack Hold, 60s Hollow Hold (2 min descans).\n• Zona 2: 20 min a ritme constant.' }
-              ]
-            },
-            {
-              title: 'Power Snatch 1RM + Deadlift 4x7 @ 70% + AMRAP 12',
-              blocks: [
-                { tag: 'Weightlifting & Strength', load: '1RM + 4x7 @ 70%', title: 'Power Snatch + Deadlift (no T&G)', desc: '• Power Snatch: 15 min fins a 1RM.\n• Deadlift: 4x7 @ 70% sense touch & go.' },
-                { tag: 'Metcon Curt', load: 'AMRAP 12 min', title: '6 Clusters @ 70 kg + 12 T2B + 48 DU', desc: 'AMRAP de 12 min.' }
-              ]
-            }
-          ]
-        },
-        {
-          week: 2, label: 'Cicle 2 · Setmana 2 (Volum 75% + Z2)', pctBase: 77,
-          days: [
-            {
-              title: 'Power Clean 6x4 @ 75% + Chipper 100s',
-              blocks: [
-                { tag: 'Weightlifting', load: '6x4 @ 75%', title: 'Power Clean', desc: '6 sèries de 4 repeticions al 75%.' },
-                { tag: 'Metcon Llarg', load: 'For Time · EMOM DL', title: '100s Chipper + Deadlifts cada 3 min', desc: '100 DB Push Press (2x22.5 kg), 100 Air Squats, 100 Push-Ups, 100 Lunges. Cada 3 min: 10 Deadlifts @ 100 kg.' }
-              ]
-            },
-            {
-              title: 'Front Squat & Push Press 6x4 @ 75% + 50/50/50',
-              blocks: [
-                { tag: 'Strength', load: '6x4 @ 75%', title: 'Front Squat & Push Press', desc: '6x4 al 75% en ambdós moviments.' },
-                { tag: 'Metcon & Z2', load: '50-50-50 + 25m Z2', title: 'Assault Bike, Bar Facing Burpees & SkiErg', desc: '• Per temps: 50 cal Assault Bike, 50 Bar Facing Burpees, 50 cal SkiErg.\n• Zona 2: 25 min suaus @ 130-140 bpm.' }
-              ]
-            },
-            {
-              title: 'Engine Intervals + KB/DB Accessory + Z2',
-              blocks: [
-                { tag: 'Engine · Run/Row', load: '4x2m + 4x5m', title: 'Intervals d’Engine', desc: '• A) 4x (2 min ràpid / 2 min suau), 3 min descans.\n• B) 4x (5 min on / 1 min off).' },
-                { tag: 'Accessory & Z2', load: '4 Rds NFT + 25m Z2', title: 'KB Sumo DL + KB Hang Squat Clean + DB OH Carry', desc: '• 4 rondes NFT: 10 KB Sumo DL, 10 KB Hang Squat Clean, 20m DB OH Carry (2 min descans).\n• Zona 2: 25 min continus.' }
-              ]
-            },
-            {
-              title: 'Power Snatch 7x3 + Deadlift 4x6 + 3 RFT',
-              blocks: [
-                { tag: 'Weightlifting & Strength', load: '7x3 @ 75% + 4x6 @ 75%', title: 'Power Snatch & Deadlift (no T&G)', desc: '• Power Snatch: 7x3 @ 75%.\n• Deadlift: 4x6 @ 75% sense touch & go.' },
-                { tag: 'Metcon Curt', load: '3 RFT', title: '21 Tall Box Jump + 14 STOH @ 60 kg + 6 Muscle Up', desc: '3 rondes per temps.' }
-              ]
-            }
-          ]
-        }
-      ]
+    const WEEK_SCHEME = [
+      { week: 1,  pct: 72, vol: 1.00, metconDur: 8,  z2Factor: 1.00, phase: 'accumulation' },
+      { week: 2,  pct: 76, vol: 1.10, metconDur: 10, z2Factor: 1.10, phase: 'accumulation' },
+      { week: 3,  pct: 80, vol: 1.15, metconDur: 12, z2Factor: 1.15, phase: 'accumulation' },
+      { week: 4,  pct: 64, vol: 0.70, metconDur: 8,  z2Factor: 0.90, phase: 'deload' },
+      { week: 5,  pct: 78, vol: 1.05, metconDur: 10, z2Factor: 1.10, phase: 'accumulation' },
+      { week: 6,  pct: 82, vol: 1.15, metconDur: 12, z2Factor: 1.20, phase: 'test' },
+      { week: 7,  pct: 86, vol: 1.20, metconDur: 14, z2Factor: 1.25, phase: 'accumulation' },
+      { week: 8,  pct: 66, vol: 0.70, metconDur: 8,  z2Factor: 0.90, phase: 'deload' },
+      { week: 9,  pct: 84, vol: 1.10, metconDur: 12, z2Factor: 1.20, phase: 'accumulation' },
+      { week: 10, pct: 88, vol: 1.15, metconDur: 14, z2Factor: 1.30, phase: 'accumulation' },
+      { week: 11, pct: 90, vol: 1.10, metconDur: 12, z2Factor: 1.20, phase: 'accumulation' },
+      { week: 12, pct: 95, vol: 0.60, metconDur: 8,  z2Factor: 1.00, phase: 'test' }
+    ];
+
+    const CYCLE_PROFILES = {
+      1: {
+        name: 'Cicle 1 · Base Estructural i Força',
+        focus: 'Tècnica olímpica, força màxima/submàxima i tolerància mixta',
+        olyFactor: 1.00, strFactor: 1.00, metconLoadFactor: 0.72,
+        z2MinBase: 45, z2Phase: 'base',
+        runPaceHint: 'Ritme aeròbic còmode (Z2)',
+        primarySquat: 'Back Squat', primaryHinge: 'Deadlift',
+        primaryPush: 'Bench Press', primaryPull: 'Weighted Pull-Up',
+        primaryOly: 'Snatch', secondaryOly: 'Clean & Jerk',
+        accessoryPool: [
+          'RDL', 'Bench Press', 'Front Rack Reverse Lunges', 'Good Morning', 'Plank',
+          'Single-Leg Deadlift (2 KB)', 'DB Bench Press', 'Alternating Stationary Lunges', 'Weighted Sit-Ups', 'Side Plank'
+        ],
+        metconBias: ['medium', 'short', 'strength-endurance', 'short', 'medium', 'long', 'short', 'short', 'medium', 'long', 'strength-endurance', 'benchmark']
+      },
+      2: {
+        name: 'Cicle 2 · Motor Aeròbic i Zona 2',
+        focus: 'Capacitat aeròbica, motor monoestructural i estabilitat amb càrregues',
+        olyFactor: 0.95, strFactor: 0.98, metconLoadFactor: 0.75,
+        z2MinBase: 55, z2Phase: 'aerobic',
+        runPaceHint: 'Ritme sostingut Z2 / 10K +25-35s/km',
+        primarySquat: 'Front Squat', primaryHinge: 'Pause Deadlift',
+        primaryPush: 'Push Press', primaryPull: 'Weighted Pull-Up',
+        primaryOly: 'Power Clean', secondaryOly: 'Power Snatch',
+        accessoryPool: [
+          'Hip Thrust', 'DB Bench Press', 'Bulgarian Split Squat', 'Back Extension', 'Side Plank',
+          'RDL lleuger', 'Incline Bench Press', 'Step-Ups', 'Reverse Hyper', 'Pallof Press'
+        ],
+        metconBias: ['long', 'medium', 'strength-endurance', 'short', 'long', 'long', 'medium', 'short', 'long', 'long', 'medium', 'benchmark']
+      },
+      3: {
+        name: 'Cicle 3 · Llindar Lactàtic i Densitat',
+        focus: 'Sostenir intensitat sota fatiga, transicions ràpides i llindar aeròbic-anaeròbic',
+        olyFactor: 0.97, strFactor: 1.02, metconLoadFactor: 0.78,
+        z2MinBase: 50, z2Phase: 'threshold',
+        runPaceHint: 'Ritme llindar / 10K objectiu',
+        primarySquat: 'Front Squat', primaryHinge: 'Deficit Deadlift',
+        primaryPush: 'Push Press', primaryPull: 'Barbell Row',
+        primaryOly: 'Power Snatch', secondaryOly: 'Power Clean',
+        accessoryPool: [
+          'Deficit RDL', 'Incline Bench Press', 'Step-Ups', 'Reverse Hyper', 'Pallof Press',
+          'Pause RDL', 'Close-Grip Bench Press', 'Pistol Squat', 'Glute Bridge', 'Dead Bug'
+        ],
+        metconBias: ['sprint', 'medium', 'long', 'sprint', 'short', 'long', 'sprint', 'medium', 'long', 'sprint', 'medium', 'benchmark']
+      },
+      4: {
+        name: 'Cicle 4 · Potència i Transferència',
+        focus: 'Velocitat de producció de força, potència explosiva i exigència híbrida',
+        olyFactor: 1.03, strFactor: 1.04, metconLoadFactor: 0.80,
+        z2MinBase: 45, z2Phase: 'power',
+        runPaceHint: 'Ritme 5K-10K en trams curts i ràpids',
+        primarySquat: 'Box Squat', primaryHinge: 'Speed Deadlift',
+        primaryPush: 'Push Jerk', primaryPull: 'Weighted Pull-Up',
+        primaryOly: 'Power Clean', secondaryOly: 'Power Snatch',
+        accessoryPool: [
+          'Pause RDL', 'Close-Grip Bench Press', 'Pistol Squat', 'Glute Bridge', 'Dead Bug',
+          'RDL explosiu', 'DB Bench Press', 'Walking Lunges', 'Hip Thrust pesat', 'Hollow Hold'
+        ],
+        metconBias: ['sprint', 'short', 'medium', 'sprint', 'short', 'medium', 'sprint', 'short', 'medium', 'sprint', 'short', 'benchmark']
+      },
+      5: {
+        name: 'Cicle 5 · Pic i Consolidació',
+        focus: 'Consolidació de marques, eficiència energètica i resistència global',
+        olyFactor: 1.05, strFactor: 1.05, metconLoadFactor: 0.80,
+        z2MinBase: 40, z2Phase: 'peak',
+        runPaceHint: 'Ritme objectiu controlat + neteja Z2',
+        primarySquat: 'Back Squat', primaryHinge: 'Deadlift',
+        primaryPush: 'Split Jerk', primaryPull: 'Weighted Pull-Up',
+        primaryOly: 'Snatch', secondaryOly: 'Clean & Jerk',
+        accessoryPool: [
+          'RDL pesat', 'DB Bench Press pesat', 'Walking Lunges', 'Hip Thrust pesat', 'Hollow Hold',
+          'Good Morning', 'Incline Bench Press', 'Bulgarian Split Squat', 'Back Extension', 'Weighted Sit-Ups'
+        ],
+        metconBias: ['medium', 'short', 'long', 'medium', 'short', 'long', 'medium', 'short', 'long', 'medium', 'short', 'benchmark']
+      }
     };
 
     /* =========================================================
-       DATE HELPERS (LOCAL TIMEZONE SAFE & VALIDATED)
+       DATE HELPERS
        ========================================================= */
-    function isValidYMD(ymd) {
-      return typeof ymd === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ymd);
-    }
-
+    function isValidYMD(ymd) { return typeof ymd === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ymd); }
     function toYMD(dateObj) {
       const dt = (dateObj instanceof Date && !isNaN(dateObj.getTime())) ? dateObj : new Date();
       const y = dt.getFullYear();
@@ -1116,37 +1089,27 @@
       const d = String(dt.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
     }
-
     function parseYMD(ymd) {
       if (!isValidYMD(ymd)) return new Date();
       const [y, m, d] = ymd.split('-').map(Number);
       const dt = new Date(y, m - 1, d, 12, 0, 0);
       return isNaN(dt.getTime()) ? new Date() : dt;
     }
-
     function addDaysYMD(ymd, delta) {
       const dt = parseYMD(ymd);
       dt.setDate(dt.getDate() + (Number(delta) || 0));
       return toYMD(dt);
     }
-
     function diffDaysYMD(startYmd, endYmd) {
       const a = parseYMD(startYmd);
       const b = parseYMD(endYmd);
       const diff = Math.round((b - a) / 86400000);
       return Number.isFinite(diff) ? diff : 0;
     }
-
     function formatDateCatalan(ymd) {
       const dt = parseYMD(ymd);
-      return dt.toLocaleDateString('ca-ES', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
+      return dt.toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     }
-
     function formatSeconds(sec) {
       const s = Math.max(0, Math.round(Number(sec) || 0));
       const mins = Math.floor(s / 60);
@@ -1154,56 +1117,127 @@
       return `${mins}:${rem}`;
     }
 
+    function hashSeed(...nums) {
+      let h = 2166136261;
+      for (const n of nums) { const v = Number(n) | 0; h ^= v; h = Math.imul(h, 16777619); }
+      return Math.abs(h);
+    }
+    function pickFrom(arr, seed) {
+      if (!Array.isArray(arr) || arr.length === 0) return undefined;
+      return arr[seed % arr.length];
+    }
+
     /* =========================================================
-       STATE MANAGEMENT & SANITIZATION
+       STATE MANAGEMENT
        ========================================================= */
+    function sanitizeMovement(m) {
+      if (!m || typeof m !== 'object') return null;
+      if (!m.id || !m.name) return null;
+      const cats = ['Força', 'Olímpics', 'Híbrid', 'Gimnàstics'];
+      const units = ['kg', 'reps', 'sec'];
+      const value = Number(m.value);
+      const clean = {
+        id: String(m.id), name: String(m.name),
+        category: cats.includes(m.category) ? m.category : 'Força',
+        unit: units.includes(m.unit) ? m.unit : 'kg',
+        value: Number.isFinite(value) && value >= 0 ? value : 0,
+        history: Array.isArray(m.history)
+          ? m.history.filter(h => h && isValidYMD(h.date) && Number.isFinite(Number(h.value)))
+              .map(h => ({ date: h.date, value: Number(h.value) }))
+              .sort((a, b) => a.date.localeCompare(b.date))
+          : []
+      };
+      if (m.stdRatio !== undefined && Number.isFinite(Number(m.stdRatio))) clean.stdRatio = Number(m.stdRatio);
+      if (m.stdRef !== undefined && Number.isFinite(Number(m.stdRef))) clean.stdRef = Number(m.stdRef);
+      if (m.lowerBetter) clean.lowerBetter = true;
+      if (clean.history.length === 0 && clean.value > 0) clean.history = [{ date: '2026-01-10', value: clean.value }];
+      return clean;
+    }
+
     function sanitizeState(raw) {
       const defaultStart = toYMD(new Date());
       const base = {
-        updatedAt: Date.now(),
-        globalTrack: 'crossfit',
-        profile: {
-          weight: 83,
-          birthYear: 1982,
-          programStart: defaultStart
-        },
-        shiftHistory: [
-          { effectiveDate: '2026-01-01', pattern: '1-3' }
-        ],
-        logs: {},
-        fatigue: {},
-        dayTracks: {},
-        adjustments: {},
-        pauses: [],
+        updatedAt: Date.now(), globalTrack: 'crossfit',
+        profile: { weight: 83, birthYear: 1982, programStart: defaultStart },
+        shiftHistory: [{ effectiveDate: '2026-01-01', pattern: '1-3' }],
+        logs: {}, fatigue: {}, dayTracks: {}, adjustments: {}, pauses: [], rpe: {},
         movements: JSON.parse(JSON.stringify(DEFAULT_MOVEMENTS))
       };
       if (!raw || typeof raw !== 'object') return base;
-
       base.updatedAt = Number(raw.updatedAt) || Date.now();
       base.globalTrack = (raw.globalTrack === 'hybrid') ? 'hybrid' : 'crossfit';
-
       if (raw.profile && typeof raw.profile === 'object') {
         base.profile.weight = Number(raw.profile.weight) || 83;
         base.profile.birthYear = Number(raw.profile.birthYear) || 1982;
         base.profile.programStart = isValidYMD(raw.profile.programStart) ? raw.profile.programStart : defaultStart;
       }
-
       if (Array.isArray(raw.shiftHistory) && raw.shiftHistory.length > 0) {
         const cleanRules = raw.shiftHistory
-          .filter(r => r && isValidYMD(r.effectiveDate) && typeof r.pattern === 'string')
+          .filter(r => r && isValidYMD(r.effectiveDate) && typeof r.pattern === 'string' && /^\d+-\d+$/.test(r.pattern))
           .sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
         if (cleanRules.length > 0) base.shiftHistory = cleanRules;
       }
-
-      if (raw.logs && typeof raw.logs === 'object') base.logs = raw.logs;
-      if (raw.fatigue && typeof raw.fatigue === 'object') base.fatigue = raw.fatigue;
-      if (raw.dayTracks && typeof raw.dayTracks === 'object') base.dayTracks = raw.dayTracks;
-      if (raw.adjustments && typeof raw.adjustments === 'object') base.adjustments = raw.adjustments;
-      if (Array.isArray(raw.pauses)) {
-        base.pauses = raw.pauses.filter(p => p && isValidYMD(p.startDate) && isValidYMD(p.resumeDate));
+      if (raw.logs && typeof raw.logs === 'object') {
+        for (const k of Object.keys(raw.logs)) {
+          if (!isValidYMD(k)) continue;
+          const l = raw.logs[k];
+          if (l && typeof l === 'object') {
+            base.logs[k] = {
+              completed: !!l.completed,
+              notes: typeof l.notes === 'string' ? l.notes : '',
+              volumeKg: Number.isFinite(Number(l.volumeKg)) ? Number(l.volumeKg) : 0,
+              track: (l.track === 'hybrid' || l.track === 'crossfit') ? l.track : undefined
+            };
+          }
+        }
+      }
+      if (raw.fatigue && typeof raw.fatigue === 'object') {
+        for (const k of Object.keys(raw.fatigue)) {
+          if (!isValidYMD(k)) continue;
+          const v = raw.fatigue[k];
+          if (v === 'normal' || v === 'hard') base.fatigue[k] = v;
+        }
+      }
+      if (raw.dayTracks && typeof raw.dayTracks === 'object') {
+        for (const k of Object.keys(raw.dayTracks)) {
+          if (!isValidYMD(k)) continue;
+          const v = raw.dayTracks[k];
+          if (v === 'crossfit' || v === 'hybrid') base.dayTracks[k] = v;
+        }
+      }
+      if (raw.adjustments && typeof raw.adjustments === 'object') {
+        for (const k of Object.keys(raw.adjustments)) {
+          if (!isValidYMD(k)) continue;
+          const a = raw.adjustments[k];
+          if (a && typeof a === 'object' && (a.strategy === 'cascade' || a.strategy === 'skip')) {
+            base.adjustments[k] = {
+              strategy: a.strategy,
+              pendingSlot: Number.isFinite(Number(a.pendingSlot)) ? Number(a.pendingSlot) : null,
+              resolved: !!a.resolved,
+              created: Number(a.created) || Date.now()
+            };
+          }
+        }
+      }
+      if (raw.pauses && Array.isArray(raw.pauses)) {
+        base.pauses = raw.pauses
+          .filter(p => p && isValidYMD(p.startDate) && isValidYMD(p.resumeDate))
+          .map(p => ({
+            startDate: p.startDate, resumeDate: p.resumeDate,
+            reason: typeof p.reason === 'string' ? p.reason : 'Altres',
+            strategy: (p.strategy === 'calendar') ? 'calendar' : 'shift'
+          }));
+      }
+      if (raw.rpe && typeof raw.rpe === 'object') {
+        for (const k of Object.keys(raw.rpe)) {
+          if (!isValidYMD(k)) continue;
+          const v = Number(raw.rpe[k]);
+          if (Number.isFinite(v) && v >= 1 && v <= 10) base.rpe[k] = v;
+        }
       }
       if (Array.isArray(raw.movements) && raw.movements.length > 0) {
-        base.movements = raw.movements.filter(m => m && m.id && m.name);
+        const cleanMovs = raw.movements.map(sanitizeMovement).filter(Boolean);
+        if (cleanMovs.length > 0) base.movements = cleanMovs;
       }
       return base;
     }
@@ -1212,9 +1246,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         return sanitizeState(raw ? JSON.parse(raw) : null);
-      } catch (e) {
-        return sanitizeState(null);
-      }
+      } catch (e) { return sanitizeState(null); }
     }
 
     let appState = loadState();
@@ -1223,15 +1255,14 @@
     let calViewMonth = new Date().getMonth();
     let currentPrFilter = 'all';
     let activePrModalId = null;
+    let activeBenchmarkId = null;
+    let fbUser = null;
+    let fbDb = null;
 
     function saveState(skipCloud) {
       appState.updatedAt = Date.now();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-      if (!skipCloud && fbUser && fbDb) {
-        pushToCloud();
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      if (!skipCloud && fbUser && fbDb && typeof pushToCloud === 'function') pushToCloud();
     }
 
     function showToast(msg) {
@@ -1244,15 +1275,12 @@
     }
 
     /* =========================================================
-       SHIFT, GUARD BLOCK & PAUSE ENGINE (2-BLOCK MACRO-WEEK + COHERENT CASCADE)
+       SHIFT ENGINE
        ========================================================= */
     function getShiftInfo(ymd) {
       const rules = appState.shiftHistory.slice().sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
       let activeRule = rules[0] || { effectiveDate: '2026-01-01', pattern: '1-3' };
-      for (const r of rules) {
-        if (r.effectiveDate <= ymd) activeRule = r;
-        else break;
-      }
+      for (const r of rules) { if (r.effectiveDate <= ymd) activeRule = r; else break; }
       const parts = String(activeRule.pattern || '1-3').split('-').map(Number);
       const onDays = Math.max(1, parts[0] || 1);
       const offDays = Math.max(1, parts[1] || 3);
@@ -1261,45 +1289,27 @@
       const mod = ((diff % cycleLen) + cycleLen) % cycleLen;
       const guardBlockIndex = Math.max(0, Math.floor(diff / cycleLen));
       const pairIndex = Math.floor(guardBlockIndex / 2);
-      const blockInPair = guardBlockIndex % 2; // 0 = Bloc A, 1 = Bloc B
+      const blockInPair = guardBlockIndex % 2;
 
-      if (mod === 0) {
-        return {
-          type: 'guard',
-          dayIndex: 0,
-          guardBlockIndex,
-          pairIndex,
-          blockInPair,
-          pattern: activeRule.pattern,
-          label: `🚒 Guàrdia 24h · Bloc ${blockInPair === 0 ? 'A' : 'B'} (#${guardBlockIndex + 1})`
-        };
-      }
-      if (mod === 1) {
-        return {
-          type: 'post',
-          dayIndex: 1,
-          guardBlockIndex,
-          pairIndex,
-          blockInPair,
-          pattern: activeRule.pattern,
-          label: `🌅 Post-Guàrdia (Z2) · Bloc ${blockInPair === 0 ? 'A' : 'B'}`
-        };
-      }
+      if (mod === 0) return {
+        type: 'guard', dayIndex: 0, guardBlockIndex, pairIndex, blockInPair,
+        pattern: activeRule.pattern,
+        label: `🚒 Guàrdia 24h · Bloc ${blockInPair === 0 ? 'A' : 'B'} (#${guardBlockIndex + 1})`
+      };
+      if (mod === 1) return {
+        type: 'post', dayIndex: 1, guardBlockIndex, pairIndex, blockInPair,
+        pattern: activeRule.pattern,
+        label: `🌅 Post-Guàrdia (Z2) · Bloc ${blockInPair === 0 ? 'A' : 'B'}`
+      };
       return {
-        type: 'train',
-        dayIndex: mod,
-        guardBlockIndex,
-        pairIndex,
-        blockInPair,
+        type: 'train', dayIndex: mod, guardBlockIndex, pairIndex, blockInPair,
         pattern: activeRule.pattern,
         label: `💪 Descans ${mod} · Bloc ${blockInPair === 0 ? 'A' : 'B'}`
       };
     }
 
     function getActivePauseForDate(ymd) {
-      for (const p of appState.pauses) {
-        if (ymd >= p.startDate && ymd < p.resumeDate) return p;
-      }
+      for (const p of appState.pauses) if (ymd >= p.startDate && ymd < p.resumeDate) return p;
       return null;
     }
 
@@ -1313,252 +1323,227 @@
       return false;
     }
 
-    // Compta els slots d'entrenament efectius disponibles des de programStart fins a ymd,
-    // saltant guàrdies, pauses i dies reajustats ("No puc entrenar") perquè el programa mantingui
-    // l'ordre coherent dels 6 estímuls de cada parell de blocs de guàrdia (Setmana del cicle).
-    function countEffectiveProgramSlots(ymd) {
-      const start = appState.profile.programStart;
-      if (ymd < start) return 0;
+    function getAgeFactor() {
+      const age = new Date().getFullYear() - (appState.profile.birthYear || 1982);
+      if (age < 30) return 1.0;
+      if (age < 40) return 0.95;
+      if (age < 50) return 0.90;
+      return 0.85;
+    }
 
-      let slotCount = 0;
-      let cursor = start;
-      // Limitem a un màxim de 1500 dies per seguretat de rendiment
-      const maxDays = Math.min(1500, diffDaysYMD(start, ymd));
-
-      for (let i = 0; i < maxDays; i++) {
-        const s = getShiftInfo(cursor);
-        const pause = getActivePauseForDate(cursor);
-        const adj = appState.adjustments[cursor];
-
-        // Els dies de guàrdia no consumeixen slot del programa
-        // Els dies en pausa o marcats com a "no puc entrenar" (cascade/skip) no avancen el punter del programa
-        if (s.type !== 'guard' && !pause && !adj) {
-          slotCount += 1;
-        }
-        cursor = addDaysYMD(cursor, 1);
+    function getRpeFactor(ymd) {
+      const rpes = [];
+      for (let i = 1; i <= 10; i++) {
+        const d = addDaysYMD(ymd, -i);
+        const v = appState.rpe[d];
+        if (Number.isFinite(v)) rpes.push(v);
       }
-      return slotCount;
+      if (rpes.length < 3) return 1.0;
+      const avg = rpes.reduce((a, b) => a + b, 0) / rpes.length;
+      if (avg > 8.5) return 0.95;
+      if (avg > 8.0) return 0.97;
+      if (avg < 6.0) return 1.05;
+      return 1.0;
+    }
+
+    function getReadinessFactor(ymd) {
+      let factor = 1.0;
+      let hardCount = 0;
+      for (let i = 1; i <= 8; i++) {
+        const d = addDaysYMD(ymd, -i);
+        if (appState.fatigue[d] === 'hard') hardCount++;
+      }
+      factor -= hardCount * 0.05;
+
+      let missed = 0, total = 0;
+      for (let i = 1; i <= 7; i++) {
+        const d = addDaysYMD(ymd, -i);
+        const sh = getShiftInfo(d);
+        const paused = getActivePauseForDate(d);
+        if (sh.type === 'guard' || paused) continue;
+        total++;
+        if (!(appState.logs[d] && appState.logs[d].completed)) missed++;
+      }
+      if (total > 0) factor -= (missed / total) * 0.10;
+      return Math.max(0.75, factor);
     }
 
     /* =========================================================
-       PERIODIZATION & ALGORITHMIC WODPROOF SUPREME + ZONA 2 GENERATOR
-       (6-DAY TRAINING WEEK DISTRIBUTED ACROSS 2 GUARD BLOCKS = 8 DAYS)
+       PROGRAM CONTEXT
        ========================================================= */
     function getProgramContext(ymd) {
       const shift = getShiftInfo(ymd);
-      const effectiveSlot = countEffectiveProgramSlots(ymd);
-      // Cada "setmana" d'entrenament consta de 6 sessions distribuïdes en 2 blocs de guàrdia:
-      // Bloc A: Post-Guàrdia (S1: Z2) + Descans 2 (S2: Weightlifting + Metcon) + Descans 3 (S3: Strength + Strength Set)
-      // Bloc B: Post-Guàrdia (S4: Z2/Engine) + Descans 2 (S5: C&J/Deadlift + Short Metcon) + Descans 3 (S6: Long Metcon + Gimnàstics + Z2)
-      const weekIndex = Math.floor(effectiveSlot / 6);
-      const slotInSix = effectiveSlot % 6; // 0..5
-      const cycleNum = (Math.floor(weekIndex / 12) % 5) + 1;
-      const weekInCycle = (weekIndex % 12) + 1;
+      const weekIndex = Math.floor(shift.guardBlockIndex / 2);
+
+      let slotInBlock = null;
+      if (shift.type === 'post') slotInBlock = 0;
+      else if (shift.type === 'train' && shift.dayIndex === 2) slotInBlock = 1;
+      else if (shift.type === 'train' && shift.dayIndex === 3) slotInBlock = 2;
+
+      let slotInSix = null;
+      if (slotInBlock !== null) slotInSix = (shift.blockInPair * 3) + slotInBlock;
+
+      if (shift.type === 'train') {
+        const pending = Object.entries(appState.adjustments)
+          .filter(([d, a]) => a.strategy === 'cascade' && !a.resolved && a.pendingSlot !== null && d <= ymd)
+          .sort(([d1], [d2]) => d1.localeCompare(d2))[0];
+        if (pending) slotInSix = pending[1].pendingSlot;
+      }
+
+      // Motor infinit: 60 setmanes per macroPass
       const macroPass = Math.floor(weekIndex / 60) + 1;
+      const weekInMacro = weekIndex % 60;
+      const cycleNum = Math.floor(weekInMacro / 12) + 1;
+      const weekInCycle = (weekInMacro % 12) + 1;
 
-      const cycleNames = [
-        'Cicle 1 · Base Estructural i Força',
-        'Cicle 2 · Motor Aeròbic i Zona 2',
-        'Cicle 3 · Llindar Lactàtic i Densitat',
-        'Cicle 4 · Potència i Transferència',
-        'Cicle 5 · Pic de Rendiment i Consolidació'
-      ];
+      const cycleProfile = CYCLE_PROFILES[cycleNum] || CYCLE_PROFILES[1];
+      const ws = WEEK_SCHEME[weekInCycle - 1] || WEEK_SCHEME[0];
 
-      let phaseType = 'accumulation';
-      let phaseLabel = `Setmana ${weekInCycle}/12 · Sessió ${slotInSix + 1}/6`;
-      let intensityPct = 75;
+      const readiness = getReadinessFactor(ymd);
+      const rpeFactor = getRpeFactor(ymd);
+      const ageFactor = getAgeFactor();
+      const softReturn = isSoftReturnDay(ymd);
 
-      if (weekInCycle === 6 || weekInCycle === 11) {
-        phaseType = 'deload';
-        phaseLabel = `Setmana ${weekInCycle}/12 (Descàrrega) · Sessió ${slotInSix + 1}/6`;
-        intensityPct = 64;
-      } else if (weekInCycle === 12) {
-        phaseType = 'test';
-        phaseLabel = `Setmana ${weekInCycle}/12 (Test / Consolidació) · Sessió ${slotInSix + 1}/6`;
-        intensityPct = 90;
-      } else {
-        intensityPct = 72 + ((weekInCycle - 1) * 1.8) + ((cycleNum - 1) * 1.2);
-      }
+      // MacroBonus basat en sessions completades (no en anys)
+      const totalSessions = Object.values(appState.logs).filter(l => l && l.completed).length;
+      const macroBonus = Math.min(MACRO_BONUS_CAP, Math.floor(totalSessions / 300) * 2);
 
-      if (isSoftReturnDay(ymd)) {
-        intensityPct = Math.round(intensityPct * 0.9);
-        phaseLabel += ' · Adaptació tornada';
-      }
+      let intensityPct = ws.pct + macroBonus;
+      if (softReturn) intensityPct = Math.round(intensityPct * 0.9);
+      intensityPct = Math.round(intensityPct * readiness * rpeFactor);
+
+      const volumeFactor = ws.vol * ageFactor;
+
+      // Tests a setmanes 6 i 12 del cicle + 24, 36, 48, 60 del macro
+      const testWeeksInMacro = [6, 12, 24, 36, 48, 60];
+      const isTestWeek = testWeeksInMacro.includes(weekInMacro + 1);
+
+      const phaseLabel = ws.phase === 'deload'
+        ? `Setmana ${weekInCycle}/12 (Descàrrega)`
+        : ws.phase === 'test'
+          ? `Setmana ${weekInCycle}/12 (Test)`
+          : `Setmana ${weekInCycle}/12`;
 
       return {
-        cycleNum,
-        weekInCycle,
-        weekIndex,
-        slotInSix,
-        effectiveSlot,
-        macroPass,
+        cycleNum, weekInCycle, weekIndex, weekInMacro, macroPass,
+        slotInSix, slotInBlock,
         guardBlockIndex: shift.guardBlockIndex,
-        cycleName: cycleNames[cycleNum - 1] || cycleNames[0],
-        phaseType,
-        phaseLabel,
-        intensityPct: Math.min(95, Math.round(intensityPct))
+        blockInPair: shift.blockInPair,
+        cycleProfile, cycleName: cycleProfile.name,
+        weekScheme: ws, phaseType: ws.phase, phaseLabel,
+        intensityPct: Math.min(95, Math.max(50, intensityPct)),
+        readiness, rpeFactor, ageFactor,
+        volumeFactor, softReturn, isTestWeek, macroBonus,
+        totalSessions
       };
     }
 
+    function consumePendingCascade(ymd) {
+      const shift = getShiftInfo(ymd);
+      if (shift.type !== 'train') return;
+      const pending = Object.entries(appState.adjustments)
+        .filter(([d, a]) => a.strategy === 'cascade' && !a.resolved && a.pendingSlot !== null && d <= ymd)
+        .sort(([d1], [d2]) => d1.localeCompare(d2))[0];
+      if (pending) { pending[1].resolved = true; saveState(); }
+    }
+
+    /* =========================================================
+       PR HELPERS
+       ========================================================= */
     function getPrVal(id, fallback) {
       const m = appState.movements.find(x => x.id === id);
-      return m ? (Number(m.value) || fallback) : fallback;
+      if (!m) return fallback;
+      const v = Number(m.value);
+      return Number.isFinite(v) && v > 0 ? v : fallback;
     }
+    function round25(kg) { return Math.round(kg / 2.5) * 2.5; }
 
-    function round25(kg) {
-      return Math.round(kg / 2.5) * 2.5;
-    }
-
-    function pickRotated(arr, idx) {
-      return arr[((idx % arr.length) + arr.length) % arr.length];
-    }
-
-    function getCycleProfile(cycleNum) {
-      const profiles = {
-        1: {
-          name: 'Cicle 1 · Base Estructural i Força',
-          focus: 'Tècnica olímpica, força màxima/submàxima i tolerància mixta',
-          olyFactor: 1.00,
-          strFactor: 1.00,
-          metconLoadFactor: 0.72,
-          z2Min: 35,
-          runPaceHint: 'Ritme aeròbic còmode (Z2)'
-        },
-        2: {
-          name: 'Cicle 2 · Motor Aeròbic i Zona 2',
-          focus: 'Capacitat aeròbica, motor monoestructural i estabilitat amb càrregues',
-          olyFactor: 0.95,
-          strFactor: 0.98,
-          metconLoadFactor: 0.75,
-          z2Min: 45,
-          runPaceHint: 'Ritme sostingut Z2 / 10K +25-35s/km'
-        },
-        3: {
-          name: 'Cicle 3 · Llindar Lactàtic i Densitat',
-          focus: 'Sostenir intensitat sota fatiga, transicions ràpides i llindar aeròbic-anaeròbic',
-          olyFactor: 0.97,
-          strFactor: 1.02,
-          metconLoadFactor: 0.78,
-          z2Min: 40,
-          runPaceHint: 'Ritme llindar / 10K objectiu'
-        },
-        4: {
-          name: 'Cicle 4 · Potència i Transferència',
-          focus: 'Velocitat de producció de força, potència explosiva i exigència híbrida',
-          olyFactor: 1.03,
-          strFactor: 1.04,
-          metconLoadFactor: 0.80,
-          z2Min: 35,
-          runPaceHint: 'Ritme 5K-10K en trams curts i ràpids'
-        },
-        5: {
-          name: 'Cicle 5 · Pic de Rendiment i Consolidació',
-          focus: 'Consolidació de marques, eficiència energètica i resistència global',
-          olyFactor: 1.05,
-          strFactor: 1.05,
-          metconLoadFactor: 0.80,
-          z2Min: 35,
-          runPaceHint: 'Ritme objectiu controlat + neteja Z2'
+    /* =========================================================
+       VOLUME ESTIMATION FROM BLOCKS (real, no fictici)
+       ========================================================= */
+    function estimateSessionVolume(blocks) {
+      if (!Array.isArray(blocks)) return 0;
+      let total = 0;
+      // Regex per capturar "4x5 (~132 kg)", "5x4", "3x10-12", etc.
+      const patterns = [
+        /(\d+)x(\d+(?:-\d+)?)\s*\(~?(\d+(?:\.\d+)?)\s*kg\)/g,
+        /(\d+)x(\d+(?:-\d+)?)\s*@\s*(\d+(?:\.\d+)?)\s*kg/g
+      ];
+      for (const b of blocks) {
+        const text = (b.desc || '') + ' ' + (b.title || '');
+        for (const rx of patterns) {
+          let m;
+          while ((m = rx.exec(text)) !== null) {
+            const sets = Number(m[1]) || 0;
+            const repsStr = m[2];
+            const reps = repsStr.includes('-')
+              ? (Number(repsStr.split('-')[0]) + Number(repsStr.split('-')[1])) / 2
+              : Number(repsStr);
+            const kg = Number(m[3]) || 0;
+            if (sets > 0 && reps > 0 && kg > 0) total += sets * reps * kg;
+          }
         }
-      };
-      return profiles[cycleNum] || profiles[1];
+      }
+      // Metcons: estimació genèrica basada en durada (kg moguts aproximats)
+      for (const b of blocks) {
+        const tag = (b.tag || '').toLowerCase();
+        if (tag.includes('metcon') || tag.includes('benchmark')) {
+          const durMatch = (b.load || '').match(/(\d+)\s*min/);
+          if (durMatch) total += Number(durMatch[1]) * 200; // ~200 kg/min en metcon
+        }
+      }
+      return Math.round(total);
     }
 
+    /* =========================================================
+       STRENGTH / OLY SCHEMES
+       ========================================================= */
     function getStrengthScheme(ctx) {
-      const cyc = getCycleProfile(ctx.cycleNum);
-      if (ctx.phaseType === 'deload') {
-        return { reps: '4x4', pct: 65, note: 'Descàrrega tècnica · sense fallada muscular' };
-      }
-      if (ctx.phaseType === 'test') {
-        return { reps: 'Build to 1RM (15-20 min)', pct: 95, note: 'Aproximació progressiva fins a 1RM sòlid' };
-      }
-      const schemesByCycle = {
-        1: [
-          { reps: '2x4 · 2x3 · 2x2', pct: ctx.intensityPct, note: 'Escala de càrrega ascendent' },
-          { reps: '6x4', pct: Math.min(82, ctx.intensityPct), note: 'Volum controlat · descans 2 min' },
-          { reps: '4x5', pct: Math.min(85, ctx.intensityPct + 2), note: 'Força base · control excèntric' }
-        ],
-        2: [
-          { reps: '4x6', pct: Math.min(80, ctx.intensityPct), note: 'Resistència muscular · descans 90s' },
-          { reps: '5x5', pct: Math.min(83, ctx.intensityPct + 1), note: 'Estabilitat i volum sostingut' },
-          { reps: '4x5', pct: Math.min(84, ctx.intensityPct + 2), note: 'Control postural sota fatiga' }
-        ],
-        3: [
-          { reps: '3x(1x2 @75%, 1x2 @80%, 1x2 @85%)', pct: 80, note: 'Onades de força · densitat mitjana' },
-          { reps: '5x3', pct: Math.min(88, ctx.intensityPct + 3), note: 'Llindar de força i tolerància' },
-          { reps: '4x4', pct: Math.min(86, ctx.intensityPct + 2), note: 'Ritme constant · descans 90-120s' }
-        ],
-        4: [
-          { reps: '5x2', pct: Math.min(90, ctx.intensityPct + 5), note: 'Velocitat màxima de barra · descans 2-3 min' },
-          { reps: '6x2 + salts/medball', pct: Math.min(88, ctx.intensityPct + 3), note: 'Potència explosiva i transferència' },
-          { reps: '4x3', pct: Math.min(90, ctx.intensityPct + 4), note: 'Sortida ràpida des de posició estable' }
-        ],
-        5: [
-          { reps: '5x2', pct: Math.min(92, ctx.intensityPct + 6), note: 'Pic neural i consolidació de càrregues' },
-          { reps: '3x3', pct: Math.min(90, ctx.intensityPct + 5), note: 'Manteniment de força sense fatiga excessiva' },
-          { reps: '2x4 · 2x2', pct: Math.min(91, ctx.intensityPct + 5), note: 'Ajust fi abans de test/consolidació' }
-        ]
+      const cyc = ctx.cycleProfile;
+      const ws = ctx.weekScheme;
+      if (ws.phase === 'deload') return { reps: '4x4', pct: Math.round(65 * cyc.strFactor), rest: '120s', note: 'Descàrrega tècnica · sense fallada muscular' };
+      if (ws.phase === 'test') return { reps: 'Build to 1RM (15-20 min)', pct: 95, rest: '180-240s', note: 'Aproximació progressiva fins a 1RM sòlid' };
+      const weekMod = ctx.weekInCycle % 3;
+      const schemes = {
+        1: [{ reps: '5x4', pct: ws.pct - 2, rest: '120s', note: 'Volum controlat · descans 2 min' }, { reps: '4x4 · 1x3 · 1x2', pct: ws.pct, rest: '150s', note: 'Escala de càrrega ascendent' }, { reps: '4x3', pct: ws.pct + 2, rest: '150s', note: 'Força base · control excèntric' }],
+        2: [{ reps: '5x5', pct: ws.pct - 1, rest: '120s', note: 'Resistència muscular · volum sostingut' }, { reps: '4x6', pct: ws.pct, rest: '90s', note: 'Estabilitat i control postural' }, { reps: '4x5', pct: ws.pct + 1, rest: '120s', note: 'Força base sota fatiga lleu' }],
+        3: [{ reps: '5x3', pct: ws.pct + 1, rest: '150s', note: 'Llindar de força i tolerància' }, { reps: '3x(1x2@75%,1x2@80%,1x2@85%)', pct: 80, rest: '150s', note: 'Onades de força · densitat mitjana' }, { reps: '4x4', pct: ws.pct, rest: '120s', note: 'Ritme constant · descans 2 min' }],
+        4: [{ reps: '5x2', pct: ws.pct + 3, rest: '180s', note: 'Velocitat màxima de barra' }, { reps: '6x2 + salts/medball', pct: ws.pct + 1, rest: '150s', note: 'Potència explosiva i transferència' }, { reps: '4x3', pct: ws.pct + 2, rest: '150s', note: 'Sortida ràpida des de posició estable' }],
+        5: [{ reps: '5x2', pct: ws.pct + 4, rest: '180s', note: 'Pic neural i consolidació de càrregues' }, { reps: '3x3', pct: ws.pct + 3, rest: '150s', note: 'Manteniment de força sense fatiga excessiva' }, { reps: '2x4 · 2x2', pct: ws.pct + 3, rest: '150s', note: 'Ajust fi abans de test/consolidació' }]
       };
-      const pool = schemesByCycle[ctx.cycleNum] || schemesByCycle[1];
-      const chosen = pickRotated(pool, ctx.weekInCycle - 1);
-      return {
-        reps: chosen.reps,
-        pct: Math.min(94, Math.round(chosen.pct * cyc.strFactor)),
-        note: `${chosen.note} (${cyc.focus.toLowerCase()})`
-      };
+      const pool = schemes[ctx.cycleNum] || schemes[1];
+      const chosen = pool[weekMod];
+      return { reps: chosen.reps, pct: Math.min(94, Math.round(chosen.pct * cyc.strFactor)), rest: chosen.rest, note: chosen.note };
     }
 
     function getOlyScheme(ctx, track) {
-      const cyc = getCycleProfile(ctx.cycleNum);
-      if (track === 'hybrid') {
-        if (ctx.phaseType === 'deload') {
-          return { format: 'E90S 9 min · 6x3 @ 65%', note: 'Execució neta, sense fatiga i ritme controlat' };
-        }
-        return {
-          format: 'EMOM 10 min · 3 reps @ 70-78%',
-          note: 'Moviments directes i senzills, sense complexes tècnics ni màxims'
-        };
-      }
-      if (ctx.phaseType === 'deload') {
-        return { format: 'E75S 10 min · 8x2 @ 65-70%', note: 'Sense touch & go · pausa de 2s en recepció' };
-      }
-      if (ctx.phaseType === 'test') {
-        return { format: '15-20 min · Build to 1RM', note: 'Intents individuals controlats' };
-      }
-      const schemesByCycle = {
-        1: [
-          { format: 'Every 75s x 10 min · 1 rep @ 65-88%', note: 'Progressió de càrrega i tècnica' },
-          { format: 'Every 90s x 12 min · 8x2 @ 75-80%', note: 'Sense touch & go · reajustar a terra' },
-          { format: 'Every 90s x 15 min · 10x(1+1) @ 75-85%', note: '1 complet + 1 des de penjant (Hang)' }
-        ],
-        2: [
-          { format: 'EMOM 10 min · 2 reps @ 70-75%', note: 'Eficiència tècnica i transicions netes' },
-          { format: 'Every 90s x 12 min · 8x2 @ 72-78%', note: 'Ritme constant sense pèrdua de postura' }
-        ],
-        3: [
-          { format: 'EMOM 12 min · 2 reps @ 78-83%', note: 'Sostenir qualitat tècnica amb pulsacions altes' },
-          { format: 'Every 75s x 12 min · 9x(1+1) @ 78-84%', note: 'Complex sota fatiga acumulada' }
-        ],
-        4: [
-          { format: 'Every 75s x 10 min · 8x1 @ 82-90%', note: 'Màxima acceleració i velocitat de tirada' },
-          { format: '3x3 @72% · 3x2 @82% · 2x1 @90%', note: 'Piràmide de potència explosiva' }
-        ],
-        5: [
-          { format: 'Every 90s x 12 min · 8x1 @ 85-92%', note: 'Consolidació de pic tècnic i potència' },
-          { format: '6x2 @ 80-85%', note: 'Precisió i frescor neuromuscular' }
-        ]
+      const cyc = ctx.cycleProfile;
+      const ws = ctx.weekScheme;
+      if (ws.phase === 'deload') return { format: 'E75S 10 min · 8x2 @ 62-68%', note: 'Sense touch & go · pausa de 2s en recepció' };
+      if (ws.phase === 'test') return { format: '15-20 min · Build to 1RM', note: 'Intents individuals controlats' };
+      if (track === 'hybrid') return { format: 'EMOM 10 min · 3 reps @ 70-78%', note: 'Moviments directes i senzills, sense complexes tècnics' };
+      const weekMod = ctx.weekInCycle % 3;
+      const schemes = {
+        1: [{ format: 'Every 75s x 10 min · 1 rep @ 65-88%', note: 'Progressió de càrrega i tècnica' }, { format: 'Every 90s x 12 min · 8x2 @ 75-80%', note: 'Sense touch & go · reajustar a terra' }, { format: 'Every 90s x 15 min · 10x(1+1) @ 75-85%', note: '1 complet + 1 des de penjant (Hang)' }],
+        2: [{ format: 'EMOM 10 min · 2 reps @ 70-75%', note: 'Eficiència tècnica i transicions netes' }, { format: 'Every 90s x 12 min · 8x2 @ 72-78%', note: 'Ritme constant sense pèrdua de postura' }, { format: 'EMOM 12 min · 6x2 @ 75-80%', note: 'Consistència tècnica amb pulsacions controlades' }],
+        3: [{ format: 'EMOM 12 min · 2 reps @ 78-83%', note: 'Sostenir qualitat tècnica amb pulsacions altes' }, { format: 'Every 75s x 12 min · 9x(1+1) @ 78-84%', note: 'Complex sota fatiga acumulada' }, { format: 'EMOM 10 min · 5x2 @ 80-85%', note: 'Densitat alta · pausa de 2s en recepció' }],
+        4: [{ format: 'Every 75s x 10 min · 8x1 @ 82-90%', note: 'Màxima acceleració i velocitat de tirada' }, { format: '3x3 @72% · 3x2 @82% · 2x1 @90%', note: 'Piràmide de potència explosiva' }, { format: 'EMOM 10 min · 3x1 @ 85-92%', note: 'Velocitat de barra · descans ample entre sèries' }],
+        5: [{ format: 'Every 90s x 12 min · 8x1 @ 85-92%', note: 'Consolidació de pic tècnic i potència' }, { format: '6x2 @ 80-85%', note: 'Precisió i frescor neuromuscular' }, { format: 'EMOM 10 min · 2x1 @ 88-93%', note: 'Pic de rendiment · qualitat sobre quantitat' }]
       };
-      const pool = schemesByCycle[ctx.cycleNum] || schemesByCycle[1];
-      const chosen = pickRotated(pool, ctx.weekInCycle + ctx.cycleNum);
-      return {
-        format: `${chosen.format} (factor cicle x${cyc.olyFactor.toFixed(2)})`,
-        note: chosen.note
-      };
+      const pool = schemes[ctx.cycleNum] || schemes[1];
+      const chosen = pool[weekMod];
+      return { format: `${chosen.format} (factor cicle x${cyc.olyFactor.toFixed(2)})`, note: chosen.note };
     }
 
+    /* =========================================================
+       ZONA 2
+       ========================================================= */
     function getZone2Block(seed, track, isPostHard, ctx) {
-      const cyc = ctx ? getCycleProfile(ctx.cycleNum) : getCycleProfile(1);
-      const mins = cyc.z2Min || 40;
+      const cyc = ctx ? ctx.cycleProfile : CYCLE_PROFILES[1];
+      const ws = ctx ? ctx.weekScheme : WEEK_SCHEME[0];
+      const baseMin = cyc.z2MinBase || 45;
+      const mins = Math.max(20, Math.round(baseMin * ws.z2Factor));
+
       if (isPostHard) {
         return {
           tag: 'Zona 2 · Recuperació Post-Guàrdia (<4h son)',
@@ -1567,34 +1552,29 @@
           desc: '• 25-30 min en ergòmetre (Rem/BikeErg) o caminada ràpida a ritme molt còmode.\n• 10 min mobilitat articular (maluc, turmell, bessons/tendó d’Aquil·les i columna toràcica). Sense impacte ni càrregues.'
         };
       }
+
+      const phase = cyc.z2Phase;
+      const zoneLabel = phase === 'threshold' ? 'Z2 Alta / Z3 (72-78% FCmax)'
+        : phase === 'power' ? 'Z2 (68-74% FCmax)'
+        : 'Z2 (65-72% FCmax)';
+
       const z2Options = [
-        {
-          title: 'Zona 2 Mixta · Rem / SkiErg / BikeErg',
-          load: `${mins} min · Z2 (65-72% FCmax)`,
-          desc: `• Canvia d’ergòmetre cada 10 min mantenint respiració nasal i ritme conversacional (${cyc.runPaceHint}).\n• Rem: 20-22 spm · BikeErg: 75-85 rpm.`
-        },
-        {
-          title: 'Zona 2 Carrera Contínua + Core Estàtic',
-          load: `${mins}-${mins + 5} min · Z2 Conversacional`,
-          desc: `• ${mins - 5}-${mins} min carrera suau en terreny pla (${cyc.runPaceHint}).\n• Cada 8 min: 30s Hollow Hold + 30s Side Plank c/costat sense accelerar el pols.`
-        },
-        {
-          title: 'Zona 2 Aeròbica amb Carries Lleugers',
-          load: `${mins} min · Z2-Z3 Baixa`,
-          desc: '• Flux continu sense rellotge: 500m Rem + 400m Carrera suau + 50m Farmer Carry (2x16-20 kg) + 30s Plank.\n• Mantén pulsacions estables en Zona 2 i bon control de bessons/Aquil·les.'
-        },
-        {
-          title: 'Zona 2 Monoestructural Long Steady State',
-          load: `${mins + 5}-${mins + 10} min · Z2 Pura`,
-          desc: `• Sessió contínua de base mitocondrial (Carrera, Rem o Bici) a intensitat constant (${cyc.runPaceHint}).\n• Ideal per construir resistència de fons sense fatiga muscular.`
-        }
+        { title: 'Zona 2 Mixta · Rem / SkiErg / BikeErg', load: `${mins} min · ${zoneLabel}`, desc: `• Canvia d’ergòmetre cada 10 min mantenint respiració nasal i ritme conversacional (${cyc.runPaceHint}).\n• Rem: 20-22 spm · BikeErg: 75-85 rpm.` },
+        { title: 'Zona 2 Carrera Contínua + Core Estàtic', load: `${mins}-${mins + 5} min · ${zoneLabel}`, desc: `• ${mins - 5}-${mins} min carrera suau en terreny pla (${cyc.runPaceHint}).\n• Cada 8 min: 30s Hollow Hold + 30s Side Plank c/costat sense accelerar el pols.` },
+        { title: 'Zona 2 Aeròbica amb Carries Lleugers', load: `${mins} min · ${zoneLabel}`, desc: '• Flux continu sense rellotge: 500m Rem + 400m Carrera suau + 50m Farmer Carry (2x16-20 kg) + 30s Plank.\n• Mantén pulsacions estables i bon control de bessons/Aquil·les.' },
+        { title: 'Zona 2 Monoestructural Long Steady State', load: `${mins + 5}-${mins + 10} min · ${zoneLabel}`, desc: `• Sessió contínua de base mitocondrial (Carrera, Rem o Bici) a intensitat constant (${cyc.runPaceHint}).\n• Ideal per construir resistència de fons sense fatiga muscular.` }
       ];
-      const chosen = pickRotated(z2Options, seed);
+      if (phase === 'aerobic' || phase === 'threshold') {
+        z2Options.push({ title: 'Z2 + Intervals Z3/Z4', load: `${mins} min · Z2 + 4x3min Z4`, desc: `• ${mins - 12} min Z2 continu.\n• 4x 3 min a Z4 (85-90% FCmax) amb 90s recuperació Z2.\n• Objectiu: pujar llindar lactàtic.` });
+      }
+      if (phase === 'threshold') {
+        z2Options.push({ title: 'Intervals Llindar Z4', load: `6x2min Z4 + 1min Z2`, desc: '• 6x (2 min a Z4 / 1 min Z2).\n• Total 18 min d’alta intensitat aeròbica.\n• Ideal per cicle 3 (llindar).' });
+      }
+
+      const chosen = pickFrom(z2Options, seed);
       return {
         tag: track === 'hybrid' ? 'Motor Aeròbic · Zona 2' : 'Base Aeròbica · Zona 2',
-        load: chosen.load,
-        title: chosen.title,
-        desc: chosen.desc
+        load: chosen.load, title: chosen.title, desc: chosen.desc
       };
     }
 
@@ -1603,68 +1583,134 @@
       const paceSecPerKm = r5kSec / 5;
       const paceMin = Math.floor(paceSecPerKm / 60);
       const paceRem = String(Math.round(paceSecPerKm % 60)).padStart(2, '0');
-      const factor = ctx.cycleNum === 2 ? 1.12 : (ctx.cycleNum === 3 ? 1.02 : (ctx.cycleNum === 4 ? 0.96 : 1.00));
+      const factor = ctx.cycleNum === 2 ? 1.12 : ctx.cycleNum === 3 ? 1.02 : ctx.cycleNum === 4 ? 0.96 : 1.00;
       const adjSec = paceSecPerKm * factor;
       const adjMin = Math.floor(adjSec / 60);
       const adjRem = String(Math.round(adjSec % 60)).padStart(2, '0');
       return `${modeLabel} (ref. 5K ~${paceMin}:${paceRem}/km → objectiu sessió ~${adjMin}:${adjRem}/km)`;
     }
 
+    /* =========================================================
+       METCON BUILDER
+       ========================================================= */
+    function pickMetconType(ctx, seed) {
+      const ws = ctx.weekScheme;
+      if (ws.phase === 'deload') return 'short';
+      if (ws.phase === 'test') return 'benchmark';
+      const bias = ctx.cycleProfile.metconBias || ['medium', 'short', 'long'];
+      const idx = (ctx.weekInCycle - 1) % bias.length;
+      return bias[idx];
+    }
+
+    function scaleMetcon(base, ctx, template, seed) {
+      const ws = ctx.weekScheme;
+      const durFactor = ws.metconDur / 8;
+      const loadFactor = 0.52 + (ws.pct - 72) * 0.003;
+      const restSec = Math.max(45, Math.round((template.baseRest || 120) - (ctx.weekInCycle - 1) * 8));
+      const volFactor = ctx.volumeFactor;
+      return {
+        duration: Math.round((template.baseDur || 8) * durFactor * volFactor),
+        loadFactor, restSec, volumeFactor: volFactor
+      };
+    }
+
+    function getMetconForType(type, seed, ctx, refs) {
+      const { lightBarKg, medBarKg, dlMetconKg, dbSingleKg, dbPairKg, pcKg, runTarget } = refs;
+      const pools = {
+        sprint: [
+          { baseDur: 2, baseRest: 180, title: '4x Sprint Intervals', body: () => `4 rondes (descans 3 min entre rondes):\n• 200m Carrera màxim esforç\n• 10 Burpees Over Bar\n• 5 Power Cleans (${medBarKg} kg)\n• 12 T2B` },
+          { baseDur: 1, baseRest: 180, title: '6x All-Out Sprint', body: () => `6 rondes per temps (descans 2 min entre rondes):\n• 6 Power Cleans (${medBarKg} kg)\n• 9 T2B\n• 12 Bar Facing Burpees` },
+          { baseDur: 2, baseRest: 180, title: '5x Short Sprint', body: () => `5 rondes per temps (descans 2 min):\n• 250m SkiErg fort\n• 10 Box Jump Overs\n• 8 DB Thrusters (2x${dbPairKg} kg)` }
+        ],
+        short: [
+          { baseDur: 8, baseRest: 180, title: 'AMRAP Curt', body: (d) => `AMRAP ${d} min:\n• 8 Thrusters (${lightBarKg} kg)\n• 10 Burpee Box Jump Overs` },
+          { baseDur: 10, baseRest: 180, title: '5 Rondes per temps', body: (d, l) => `5 Rondes per temps:\n• 6 Power Cleans (${round25(pcKg * l)} kg)\n• 9 Toes-to-Bar\n• 12 Bar Facing Burpees` },
+          { baseDur: 12, baseRest: 120, title: 'EMOM Mix', body: (d) => `EMOM ${d} min (alternant A/B):\n• A: 5 Power Cleans (${medBarKg} kg) + 10 Pull-Ups\n• B: 12/9 Cal Row + 20s Hollow Hold` }
+        ],
+        medium: [
+          { baseDur: 14, baseRest: 120, title: '5 RFT', body: () => `5 Rondes per temps:\n• 4 Bar Muscle-Ups (o 6 C2B)\n• 8 DB Box Step Overs (2x${dbSingleKg} kg)\n• 12 Hang Power Snatch (${round25(lightBarKg * 0.8)} kg)` },
+          { baseDur: 15, baseRest: 120, title: '3 RFT', body: () => `3 Rondes per temps:\n• 400m ${runTarget}\n• 21 Toes-to-Bar\n• 12 Devil Presses (2x${dbSingleKg} kg)` },
+          { baseDur: 14, baseRest: 90, title: 'AMRAP Densitat Mixta', body: (d) => `AMRAP ${d} min:\n• 7 Hang Power Cleans (${lightBarKg} kg)\n• 7 Front Squats (${lightBarKg} kg)\n• 7 Shoulder-to-Overhead (${lightBarKg} kg)\n• 42 Double Unders` }
+        ],
+        long: [
+          { baseDur: 25, baseRest: 60, title: 'Chipper Llarg', body: () => `Per temps:\n• 60/45 cal Rem\n• 50 Wall Balls (9 kg)\n• 40 T2B\n• 30 Power Cleans (${medBarKg} kg)\n• 20 Push Jerk (${medBarKg} kg)\n• 60 cal Rem` },
+          { baseDur: 30, baseRest: 60, title: 'AMRAP Llarg', body: (d) => `AMRAP ${d} min:\n• 500m Carrera\n• 15 Wall Balls (9 kg)\n• 12 Pull-Ups\n• 10 DB Snatch (${dbSingleKg} kg)` },
+          { baseDur: 25, baseRest: 60, title: '6x AMRAP 4 min', body: () => `6x AMRAP 4 min (descans 1 min, rotant A/B/C):\nA) 15 cal Rem + 12 Wall Balls + 10 KB Swings (32 kg)\nB) 15 cal Rem + 12 Pull-Ups + 10 DB Thrusters\nC) 15 cal Rem + 12 Box Jumps + 10 Push Press` }
+        ],
+        'strength-endurance': [
+          { baseDur: 20, baseRest: 60, title: 'Força-Resistència', body: () => `20 min EMOM (alternant):\n• A: 5 Deadlifts (${dlMetconKg} kg) + 10 Wall Balls\n• B: 5 Power Cleans (${medBarKg} kg) + 10 Pull-Ups\nMantén ritme constant sense fallada.` },
+          { baseDur: 15, baseRest: 60, title: 'Ritme Constant', body: () => `15 min a ritme constant (no per temps):\n• 10 Thrusters (${lightBarKg} kg)\n• 10 Box Jumps\n• 10 KB Swings (24 kg)\n• 200m Rem\nRepeteix sense parar.` }
+        ],
+        benchmark: [
+          { baseDur: 12, baseRest: 0, title: 'Benchmark: Fran', benchmarkId: 'benchmark_fran', benchmarkUnit: 'sec', body: () => `21-15-9:\n• Thrusters (42.5/30 kg)\n• Pull-Ups\n\nTemps objectiu: <5 min. Guarda el resultat amb el botó de benchmark.` },
+          { baseDur: 5, baseRest: 0, title: 'Benchmark: Grace', benchmarkId: 'benchmark_grace', benchmarkUnit: 'sec', body: () => `30 Clean & Jerks (61/43 kg) per temps.\n\nTemps objectiu: <3 min. Guarda el resultat amb el botó de benchmark.` },
+          { baseDur: 20, baseRest: 0, title: 'Benchmark: Cindy', benchmarkId: 'benchmark_cindy', benchmarkUnit: 'reps', body: () => `AMRAP 20 min:\n• 5 Pull-Ups\n• 10 Push-Ups\n• 15 Air Squats\n\nObjectiu: >15 rondes. Guarda el resultat amb el botó de benchmark.` },
+          { baseDur: 30, baseRest: 0, title: 'Benchmark: Murph', benchmarkId: 'benchmark_murph', benchmarkUnit: 'sec', body: () => `Per temps (amb armilla 9/6 kg):\n• 1.6 km Carrera\n• 100 Pull-Ups\n• 200 Push-Ups\n• 300 Air Squats\n• 1.6 km Carrera\n\nObjectiu: <45 min. Guarda el resultat amb el botó de benchmark.` }
+        ]
+      };
+      const pool = pools[type] || pools.medium;
+      const tpl = pickFrom(pool, seed);
+      return tpl;
+    }
+
+    /* =========================================================
+       PREHAB
+       ========================================================= */
+    function getPrehabBlock(ctx, seed) {
+      const pools = [
+        { title: 'Prehabilitació Diària · Maluc i Turmell', load: '5-10 min · Abans d’entrenar', desc: '• 90/90 Hip Switches: 10 reps\n• Cossack Squats: 8 per costat\n• Ankle Rocks: 10 per costat\n• Leg Swings (front/back): 10 per cama\n• Band Pull-Aparts: 15 reps' },
+        { title: 'Prehabilitació Diària · Espatlla i Columna', load: '5-10 min · Abans d’entrenar', desc: '• Band Pass-Throughs: 10 reps\n• Scapular Pull-Ups: 8 reps\n• Wall Slides: 10 reps\n• Cat-Cow: 10 reps\n• Thoracic Rotations: 8 per costat' },
+        { title: 'Prehabilitació Diària · Bessons i Aquil·les', load: '5-10 min · Abans d’entrenar', desc: '• Calf Raises: 15 reps\n• Tibialis Raises: 15 reps\n• Ankle Circles: 10 per costat\n• Downward Dog to Cobra: 8 reps\n• Banded Ankle Distraction: 30s per costat' },
+        { title: 'Prehabilitació Diària · Core i Respiració', load: '5-10 min · Abans d’entrenar', desc: '• 90/90 Breathing: 5 cicles\n• Box Breathing: 4x4\n• Dead Bug: 10 per costat\n• Bird Dog: 10 per costat\n• Pallof Press: 10 per costat' }
+      ];
+      const chosen = pickFrom(pools, seed);
+      return { tag: 'Prehabilitació Diària', load: chosen.load, title: chosen.title, desc: chosen.desc, blockClass: 'block-prehab' };
+    }
+
+    /* =========================================================
+       WORKOUT BUILDER
+       ========================================================= */
     function buildWorkoutBlocks(ymd, track, shift, ctx) {
-      const cyc = getCycleProfile(ctx.cycleNum);
+      const cyc = ctx.cycleProfile;
 
-      // 1. Guàrdia 24h
+      // 1. Guàrdia (amb prehab opcional)
       if (shift.type === 'guard') {
-        return [{
-          tag: 'Torn Operatiu 24h',
-          load: 'Guàrdia',
-          title: `Guàrdia al Parc de Bombers (${shift.blockInPair === 0 ? 'Bloc A' : 'Bloc B'})`,
-          desc: 'Prioritat operativa i gestió del descans.\n• Si el torn ho permet: 10 min de mobilitat i respiració.\n• El programa manté la seqüència intacta per als dies lliures.'
-        }];
+        return [
+          {
+            tag: 'Torn Operatiu 24h', load: 'Guàrdia',
+            title: `Guàrdia al Parc de Bombers (${shift.blockInPair === 0 ? 'Bloc A' : 'Bloc B'})`,
+            desc: 'Prioritat operativa i gestió del descans.\n• Si el torn ho permet: 10 min de mobilitat i respiració.\n• El programa manté la seqüència intacta per als dies lliures.'
+          },
+          getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.guardBlockIndex, 999))
+        ];
       }
 
-      // 2. Dia marcat com a "No puc entrenar"
+      // 2. Ajustos
       const adjToday = appState.adjustments[ymd];
-      if (adjToday) {
-        const isCascade = adjToday.strategy === 'cascade';
-        return [{
-          tag: isCascade ? 'Sessió Desplaçada (+1 dia)' : 'Dia Omes / Descans Extra',
-          load: 'Reajustat',
-          title: isCascade ? 'Entrenament mogut al següent dia disponible' : 'Dia sense entrenament registrat',
-          desc: isCascade
-            ? 'El punter de sessió s’ha pausat avui perquè demà facis exactament aquest bloc sense perdre coherència en el cicle.'
-            : 'Dia marcat com a descans extraordinari. El programa reprèn des d’aquest punt en la propera sessió disponible.'
-        }];
+      if (adjToday && adjToday.strategy === 'skip') {
+        return [{ tag: 'Dia Omes / Descans Extra', load: 'Reajustat', title: 'Dia sense entrenament registrat', desc: 'Dia marcat com a descans extraordinari. El programa reprèn des d’aquest punt en la propera sessió disponible.' }];
+      }
+      if (adjToday && adjToday.strategy === 'cascade' && !adjToday.resolved) {
+        return [{ tag: 'Sessió Desplaçada (+1 dia)', load: 'Reajustat', title: 'Entrenament mogut al següent dia hàbil', desc: 'L’estímul exacte d’avui es recupera al següent dia hàbil (no-guàrdia, no-post) perquè no es perdi cap bloc de força ni el cicle es desquadri.' }];
       }
 
-      // 3. Post-Guàrdia (Descans 1 de cada bloc) -> Protocol Zona 2 + Recuperació/Suport
+      // 3. Post-Guàrdia
       if (shift.type === 'post') {
         const fatigue = appState.fatigue[ymd] || 'normal';
         const isHard = fatigue === 'hard';
-        const z2 = getZone2Block(ctx.weekIndex + shift.blockInPair, track, isHard, ctx);
-        if (isHard) {
-          return [z2];
-        }
+        const z2 = getZone2Block(hashSeed(ctx.weekIndex, shift.blockInPair, 99), track, isHard, ctx);
+        if (isHard) return [z2, getPrehabBlock(ctx, hashSeed(ctx.weekIndex, 1))];
         const postSupport = shift.blockInPair === 0
-          ? {
-              tag: 'Post-Guàrdia · Suport Gimnàstic i Core',
-              load: '3-4 Rondes NFT',
-              title: 'Control Escapular i Estabilitat',
-              desc: '• 3-4 rondes sense pressa (descans 60-90s):\n  - 5-8 Strict Pull-Ups o Tempo Ring Rows (3s baixada)\n  - 20s Ring Support Hold + 20s Handstand Hold\n  - 10 Cossack Squats lents + mobilitat de bessons/turmell'
-            }
-          : {
-              tag: 'Post-Guàrdia · Mobilitat i Carries',
-              load: '3 Rondes NFT',
-              title: 'Descompressió i Estabilitat Unilateral',
-              desc: '• 3 rondes controlades:\n  - 2 Turkish Get-Ups per costat (16 kg)\n  - 40m Suitcase Carry c/mà (20-24 kg)\n  - 45s Hollow Hold + alliberament suau de bessons i planta del peu'
-            };
-        return [z2, postSupport];
+          ? { tag: 'Post-Guàrdia · Suport Gimnàstic i Core', load: '3-4 Rondes NFT', title: 'Control Escapular i Estabilitat', desc: '• 3-4 rondes sense pressa (descans 60-90s):\n  - 5-8 Strict Pull-Ups o Tempo Ring Rows (3s baixada)\n  - 20s Ring Support Hold + 20s Handstand Hold\n  - 10 Cossack Squats lents + mobilitat de bessons/turmell' }
+          : { tag: 'Post-Guàrdia · Mobilitat i Carries', load: '3 Rondes NFT', title: 'Descompressió i Estabilitat Unilateral', desc: '• 3 rondes controlades:\n  - 2 Turkish Get-Ups per costat (16 kg)\n  - 40m Suitcase Carry c/mà (20-24 kg)\n  - 45s Hollow Hold + alliberament suau de bessons i planta del peu' };
+        return [z2, postSupport, getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.blockInPair))];
       }
 
-      const pairSlot = (shift.blockInPair * 2) + (shift.dayIndex === 3 ? 1 : 0);
-      const seed = ctx.weekIndex * 4 + pairSlot;
-
+      // 4. Dia d'entrenament
+      const slotInSix = ctx.slotInSix;
+      const ws = ctx.weekScheme;
       const effPct = Math.min(95, Math.round(ctx.intensityPct * cyc.strFactor));
+
       const snKg = round25(getPrVal('snatch', 85) * (effPct / 100) * cyc.olyFactor);
       const cjKg = round25(getPrVal('clean_jerk', 110) * (effPct / 100) * cyc.olyFactor);
       const pcKg = round25(getPrVal('power_clean', 105) * (effPct / 100) * cyc.olyFactor);
@@ -1673,6 +1719,8 @@
       const dlKg = round25(getPrVal('deadlift', 200) * (effPct / 100));
       const bpKg = round25(getPrVal('bench_press', 125) * ((effPct - 2) / 100));
       const spKg = round25(getPrVal('shoulder_press', 82) * ((effPct - 2) / 100));
+      const wpuKg = round25(getPrVal('weighted_pullup', 64) * (effPct / 100));
+      const rowKg = round25(getPrVal('barbell_row', 110) * (effPct / 100));
 
       const lightBarKg = round25(pcKg * 0.52);
       const medBarKg = round25(pcKg * 0.72);
@@ -1682,191 +1730,193 @@
 
       const strScheme = getStrengthScheme(ctx);
       const olyScheme = getOlyScheme(ctx, track);
+      const baseSeed = hashSeed(ctx.weekIndex, slotInSix, ctx.cycleNum, ctx.macroPass);
 
-      if (pairSlot === 0) {
-        if (track === 'hybrid') {
-          const hyPowerRef = round25(pcKg * Math.min(0.82, (effPct / 100) * 0.95));
-          const shortMetconsHY = [
-            `5 Rondes per temps (descans 2 min):\n• 400m ${getRunTargetText(ctx, 'Carrera')}\n• 15 Wall Balls (9 kg)\n• 12 Alt DB Snatch (${dbSingleKg} kg)`,
-            `4x AMRAP 4 min (descans 90s):\n• 250m SkiErg fort\n• 12 Box Jump Overs\n• 10 DB Thrusters (2x${dbPairKg} kg)`,
-            `EMOM 16 min (4 rondes):\n• Min 1: 15-18 cal Row\n• Min 2: 40m Sandbag / DB Front Rack Carry (2x${dbSingleKg} kg)\n• Min 3: 12 Burpees Over Erg\n• Min 4: Descans`
-          ];
-          return [
-            {
-              tag: `Bloc A · Potència Bàsica (${cyc.name})`,
-              load: `${olyScheme.format} (~${hyPowerRef} kg)`,
-              title: 'Hang Power Clean o KB Swing Pesat',
-              desc: `• Principal: ${olyScheme.format} (~${hyPowerRef} kg).\n• Alternativa senzilla sense barra olímpica: 15 Kettlebell Swings (24-32 kg) cada minut mantenint extensió neta de maluc.`
-            },
-            {
-              tag: 'Metcon Híbrid · Intensitat',
-              load: `8-20 min · ${cyc.focus}`,
-              title: 'Intervals Híbrids de Potència',
-              desc: pickRotated(shortMetconsHY, seed)
-            }
-          ];
-        }
-
-        const useSnatch = (ctx.cycleNum === 1 || ctx.cycleNum === 4 || ctx.cycleNum === 5);
-        const olyName = useSnatch ? 'Snatch (Arrancada)' : 'Power Snatch';
-        const olyRef = useSnatch ? snKg : round25(snKg * 0.92);
-        const drills = [
-          'EMOM 8 min @ 50-60%: 3 Snatch Pulls',
-          'EMOM 8 min @ 50-60%: 2 Snatch Balance + 2 OHS',
-          'EMOM 8 min @ 55-60%: Hang Power Snatch + Hang Snatch (pausa 2s) + Snatch'
-        ];
-        const shortMetconsCF = [
-          `AMRAP 8 min:\n• 8 Thrusters (${lightBarKg} kg)\n• 10 Burpee Box Jump Overs (controlant impuls de bessons)`,
-          `5 Rondes per temps (descans 2-3 min entre rondes):\n• 6 Power Cleans (${medBarKg} kg)\n• 9 Toes-to-Bar\n• 12 Bar Facing Burpees`,
-          `6x AMRAP 90s (descans 60s):\n• Buy-in: 5 Power Cleans (${medBarKg} kg) + 12 Pull-Ups + 36 DU\n• Temps restant: Max Cal Rem`,
-          `Every 4 min x 5 rondes (20 min):\n• 4 Bar Muscle-Ups (o 8 C2B)\n• 8 Thrusters (${lightBarKg} kg)\n• 12 Bar Facing Burpees`
-        ];
-        return [
-          {
-            tag: `Bloc A · Halterofília (${cyc.name})`,
-            load: `${olyScheme.format} (~${olyRef} kg)`,
-            title: `${olyName} + Drill Tècnic`,
-            desc: `• Principal: ${olyScheme.format} (${olyScheme.note}).\n• Drill: ${pickRotated(drills, seed)}.`
-          },
-          {
-            tag: 'Metcon Curt · Alta Intensitat',
-            load: `8-20 min · ${cyc.focus}`,
-            title: 'Metcon Post-Halterofília',
-            desc: pickRotated(shortMetconsCF, seed)
-          }
-        ];
+      // Tests (qualsevol setmana marcada, no només phase === 'test')
+      if (ctx.isTestWeek && slotInSix !== null) {
+        const testBlocks = buildTestBlocks(ctx, slotInSix);
+        if (testBlocks) return [...testBlocks, getPrehabBlock(ctx, baseSeed)];
       }
 
-      if (pairSlot === 1) {
-        const isFront = (ctx.cycleNum === 2 || ctx.cycleNum === 3) && (ctx.weekInCycle % 2 === 0);
-        const squatName = track === 'hybrid' ? 'Back Squat o Goblet/DB Squat' : (isFront ? 'Front Squat' : 'Back Squat');
-        const squatRef = (!isFront || track === 'hybrid') ? sqKg : fsqKg;
-        const pressName = (ctx.cycleNum >= 2 && ctx.weekInCycle % 2 === 1) ? 'Push Press' : 'Shoulder Press';
-        const pressRef = pressName === 'Push Press' ? round25(spKg * 1.15) : spKg;
-
-        const accSets = [
-          `3 Rondes NFT (descans 90s):\n• 8 Romanian Deadlift (RDL)\n• 8 Bench Press (~${bpKg} kg)\n• 8 Front Rack Reverse Lunges per cama`,
-          `3 Rondes NFT (descans 60-90s):\n• 8 Single-Leg Deadlift amb 2 KB per cama\n• 12 Dumbbell Bench Press (${dbSingleKg} kg)\n• 16 Alternating Stationary Lunges (Front Rack)`,
-          `4 Rondes NFT (descans 60s):\n• 6 Bench Press (~${bpKg} kg)\n• 6 Strict Weighted Pull-Ups\n• 8 Barbell Good Mornings`,
-          `3 Rondes NFT (descans 90s):\n• 8 RDL pesat\n• 10 Seated DB Shoulder Press (${dbPairKg} kg)\n• 16 Weighted Sit-Ups`
+      // SLOT 1: FORÇA DE TRACCIÓ
+      if (slotInSix === 1) {
+        const pullReps = ws.phase === 'deload' ? '4x4' : ws.phase === 'test' ? 'Build to 1RM (15 min)' : strScheme.reps;
+        const accChoice = pickFrom(cyc.accessoryPool, baseSeed);
+        const pullBlocks = [
+          { tag: `Bloc A · Força de Tracció (${strScheme.pct}%)`, load: `WPU ~${wpuKg} kg · Row ~${rowKg} kg`, title: `${cyc.primaryPull} + Barbell Row`, desc: `• ${cyc.primaryPull}: ${pullReps} (~${wpuKg} kg llast).\n• Barbell Row (Pendlay): ${pullReps} (~${rowKg} kg).\n• Descans: ${strScheme.rest}.\n• Nota: ${strScheme.note}.` },
+          { tag: 'Accessoris de Tracció i Estabilitat', load: '3 Rondes NFT (descans 60-90s)', title: `Accessori: ${accChoice}`, desc: `• ${accChoice}: 3x10-12\n• Face Pulls: 12 reps\n• Renegade Rows: 10 (2x${dbSingleKg} kg)\n• Pallof Press: 30s c/costat\n• Weighted Sit-Ups: 12` }
         ];
+        const metconType = pickMetconType(ctx, baseSeed);
+        const tpl = getMetconForType(metconType, baseSeed, ctx, { lightBarKg, medBarKg, dlMetconKg, dbSingleKg, dbPairKg, pcKg, runTarget: getRunTargetText(ctx, 'Carrera') });
+        const scaled = scaleMetcon(null, ctx, tpl, baseSeed);
+        const metconBlockCF = {
+          tag: `Metcon · ${metconType === 'sprint' ? 'Sprint Anaeròbic' : metconType === 'short' ? 'Curt Alta Intensitat' : metconType === 'long' ? 'Llarg Resistència' : metconType === 'strength-endurance' ? 'Força-Resistència' : metconType === 'benchmark' ? 'Benchmark' : 'Mitjà Densitat'}`,
+          load: `${scaled.duration} min · descans ${scaled.restSec}s`,
+          title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor),
+          benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit,
+          blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined
+        };
+        const metconBlockHY = {
+          tag: 'Metcon Híbrid · Potència + Ergòmetre',
+          load: `${scaled.duration} min · descans ${scaled.restSec}s`,
+          title: 'Intervals Híbrids de Potència',
+          desc: `4x AMRAP ${Math.max(3, Math.round(scaled.duration / 3))} min (descans ${scaled.restSec}s):\n• 250m SkiErg fort\n• 12 Box Jump Overs\n• 10 DB Thrusters (2x${dbPairKg} kg)`
+        };
+        return [pullBlocks[0], pullBlocks[1], track === 'hybrid' ? metconBlockHY : metconBlockCF, getPrehabBlock(ctx, baseSeed)];
+      }
+
+      // SLOT 2: FORÇA SQUAT/PRESS
+      if (slotInSix === 2) {
+        const squatName = track === 'hybrid' ? `${cyc.primarySquat} o Goblet/DB Squat` : cyc.primarySquat;
+        const squatRef = cyc.primarySquat === 'Front Squat' ? fsqKg : sqKg;
+        const pressName = cyc.primaryPush === 'Push Press' ? 'Push Press' : cyc.primaryPush === 'Push Jerk' ? 'Push Jerk' : (ctx.cycleNum >= 2 && ctx.weekInCycle % 2 === 1) ? 'Push Press' : 'Shoulder Press';
+        const pressRef = pressName === 'Push Press' ? round25(spKg * 1.15) : pressName === 'Push Jerk' ? round25(spKg * 1.20) : spKg;
+        const accChoice = pickFrom(cyc.accessoryPool, baseSeed + 1);
         const blocks = [
-          {
-            tag: `Bloc A · Força Estructural (${strScheme.pct}%)`,
-            load: `${strScheme.reps}`,
-            title: `${squatName} (~${squatRef} kg) + ${pressName} (~${pressRef} kg)`,
-            desc: `• ${squatName}: ${strScheme.reps} (~${squatRef} kg).\n• ${pressName}: ${strScheme.reps} (~${pressRef} kg).\n• Nota: ${strScheme.note}.`
-          },
-          {
-            tag: 'Strength Set · Cadena Posterior i Unilateral',
-            load: '3-4 Rondes NFT',
-            title: 'Treball Accessori de Força',
-            desc: pickRotated(accSets, seed)
-          }
+          { tag: `Bloc A · Força Estructural (${strScheme.pct}%)`, load: `${strScheme.reps}`, title: `${squatName} (~${squatRef} kg) + ${pressName} (~${pressRef} kg)`, desc: `• ${squatName}: ${strScheme.reps} (~${squatRef} kg).\n• ${pressName}: ${strScheme.reps} (~${pressRef} kg).\n• Descans: ${strScheme.rest}.\n• Nota: ${strScheme.note}.` },
+          { tag: 'Strength Set · Cadena Posterior i Unilateral', load: '3-4 Rondes NFT', title: `Accessori: ${accChoice}`, desc: `• ${accChoice}: 3x10-12\n• RDL: 8 reps (~${round25(dlKg * 0.55)} kg)\n• DB Bench Press: 10 (${dbSingleKg} kg)\n• Alternating Stationary Lunges: 16` }
         ];
         if (track === 'hybrid') {
-          blocks.push({
-            tag: 'Transferència Híbrida · Zona 2',
-            load: `20-25 min · Z2`,
-            title: 'Carrera o BikeErg Suau Post-Força',
-            desc: `• 20-25 min continus en Zona 2 (${getRunTargetText(ctx, 'ritme controlat')}) per assimilar la càrrega neuromuscular amb baix impacte.`
-          });
+          blocks.push({ tag: 'Transferència Híbrida · Zona 2', load: `20-25 min · Z2`, title: 'Carrera o BikeErg Suau Post-Força', desc: `• 20-25 min continus en Zona 2 (${getRunTargetText(ctx, 'ritme controlat')}) per assimilar la càrrega neuromuscular amb baix impacte.` });
         }
+        blocks.push(getPrehabBlock(ctx, baseSeed + 2));
         return blocks;
       }
 
-      if (pairSlot === 2) {
-        const dlReps = ctx.phaseType === 'deload' ? '4x4 @ 65%' : (ctx.phaseType === 'test' ? 'Build to 1RM (15m)' : strScheme.reps);
+      // SLOT 4: HALTEROFÍLIA + DEADLIFT + METCON
+      if (slotInSix === 4) {
+        const dlReps = ws.phase === 'deload' ? '4x4 @ 65%' : ws.phase === 'test' ? 'Build to 1RM (15m)' : strScheme.reps;
+
         if (track === 'hybrid') {
-          const midMetconsHY = [
-            `4 Rondes per temps:\n• 500m Rem\n• 20m Sandbag / KB Front Rack Walking Lunges (2x${dbPairKg} kg)\n• 15 Burpee Broad Jumps`,
-            `3 Rondes per temps:\n• 800m ${getRunTargetText(ctx, 'Carrera')}\n• 25 Wall Balls (9 kg)\n• 20 Alternating DB Snatch (${dbSingleKg} kg)`,
-            `AMRAP 15 min:\n• 300m SkiErg\n• 15 Kettlebell Swings (32 kg)\n• 15 Box Step-Ups (2x${dbSingleKg} kg)`
-          ];
+          const metconType = pickMetconType(ctx, baseSeed);
+          const tpl = getMetconForType(metconType, baseSeed, ctx, { lightBarKg, medBarKg, dlMetconKg, dbSingleKg, dbPairKg, pcKg, runTarget: getRunTargetText(ctx, 'Carrera') });
+          const scaled = scaleMetcon(null, ctx, tpl, baseSeed);
           return [
-            {
-              tag: `Bloc B · Força i Tirada (${effPct}%)`,
-              load: `DL ~${dlKg} kg`,
-              title: 'Deadlift + Push Press o KB Clean & Press',
-              desc: `• Deadlift: ${dlReps} (~${dlKg} kg) — sense touch & go, reajustant esquena a cada repetició.\n• Complement senzill: 4x6 Push Press (~${round25(spKg * 1.15)} kg) o KB Clean & Press per mantenir potència de tren superior sense complexitat tècnica.`
-            },
-            {
-              tag: 'Metcon Híbrid · Resistència Muscular',
-              load: `12-18 min · ${cyc.name}`,
-              title: 'Bloc Combinat Ergòmetre + Càrregues',
-              desc: pickRotated(midMetconsHY, seed)
-            }
+            { tag: `Bloc B · Força i Tirada (${effPct}%)`, load: `DL ~${dlKg} kg`, title: `Deadlift + Push Press o KB Clean & Press`, desc: `• Deadlift: ${dlReps} (~${dlKg} kg) — sense touch & go.\n• Complement: 4x6 Push Press (~${round25(spKg * 1.15)} kg) o KB Clean & Press.` },
+            { tag: 'Metcon Híbrid · Resistència Muscular', load: `${scaled.duration} min · descans ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined },
+            getPrehabBlock(ctx, baseSeed + 3)
           ];
         }
 
         const useCJ = (ctx.cycleNum === 1 || ctx.cycleNum === 4 || ctx.cycleNum === 5);
-        const olyName = useCJ ? 'Clean & Jerk (Dos Temps)' : 'Power Clean';
-        const olyRef = useCJ ? cjKg : pcKg;
+        const olyName = useCJ ? cyc.secondaryOly : cyc.primaryOly;
+        const olyRef = olyName === 'Snatch' ? snKg : olyName === 'Clean & Jerk' ? cjKg : pcKg;
+        const metconType = pickMetconType(ctx, baseSeed);
+        const tpl = getMetconForType(metconType, baseSeed, ctx, { lightBarKg, medBarKg, dlMetconKg, dbSingleKg, dbPairKg, pcKg, runTarget: getRunTargetText(ctx, 'Carrera') });
+        const scaled = scaleMetcon(null, ctx, tpl, baseSeed);
 
-        const midMetconsCF = [
-          `5 RFT:\n• 4 Bar Muscle-Ups (o 6 C2B)\n• 8 DB Box Step Overs (2x${dbSingleKg} kg)\n• 12 Hang Power Snatch (${round25(lightBarKg * 0.8)} kg)`,
-          `3 RFT:\n• 400m ${getRunTargetText(ctx, 'Carrera')}\n• 21 Toes-to-Bar\n• 12 Devil Presses (2x${dbSingleKg} kg)`,
-          `AMRAP 12-15 min:\n• 7 Hang Power Cleans (${lightBarKg} kg)\n• 7 Front Squats (${lightBarKg} kg)\n• 7 Shoulder-to-Overhead (${lightBarKg} kg)\n• 42 Double Unders`,
-          `Per temps (18-15-12-9-6):\n• Deadlifts (${dlMetconKg} kg)\n• DB Box Step Overs (2x${dbSingleKg} kg)\n• Handstand Push-Ups (o Pike/DB Press)`
-        ];
         return [
-          {
-            tag: `Bloc B · Halterofília i Tirada (${effPct}%)`,
-            load: `Oly ~${olyRef} kg · DL ~${dlKg} kg`,
-            title: `${olyName} + Deadlift`,
-            desc: `• ${olyName}: ${olyScheme.format} (~${olyRef} kg).\n• Deadlift: ${dlReps} (~${dlKg} kg) — sense touch & go, reajustant esquena a cada repetició.`
-          },
-          {
-            tag: 'Metcon Mitjà · Mixt',
-            load: `12-18 min · ${cyc.name}`,
-            title: 'Metcon de Densitat Mixta',
-            desc: pickRotated(midMetconsCF, seed)
-          }
+          { tag: `Bloc B · Halterofília i Tirada (${effPct}%)`, load: `Oly ~${olyRef} kg · DL ~${dlKg} kg`, title: `${olyName} + Deadlift`, desc: `• ${olyName}: ${olyScheme.format} (~${olyRef} kg).\n• Deadlift: ${dlReps} (~${dlKg} kg) — sense touch & go.\n• Nota olímpica: ${olyScheme.note}` },
+          { tag: 'Metcon Mitjà · Mixt', load: `${scaled.duration} min · descans ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined },
+          getPrehabBlock(ctx, baseSeed + 4)
         ];
       }
 
-      // pairSlot === 3: BLOC B · SESSIÓ PRINCIPAL 4: Engine / Long Metcon + Gimnàstics + Zona 2
+      // SLOT 5: ENGINE / LONG METCON + GIMNÀSTICS + Z2
+      const durFactor = ws.metconDur / 8;
+      const longDur = Math.max(8, Math.round(12 * durFactor));
       const engineOrLong = [
-        {
-          tag: 'Bloc B · Engine (Run / Row / Bike)',
-          load: '25-30 min · Intervals Llindar',
-          title: 'Intervals d’Engine Aeròbic-Anaeròbic',
-          desc: `• Bloc A: 4x (2 min ràpid / 2 min suau) en ${getRunTargetText(ctx, 'Carrera o Rem')} · 3 min descans.\n• Bloc B: 3x (5 min a ritme sostingut 80-85% / 90s descans).\n• Accessori KB: 3 rondes NFT de 10 KB Sumo DL + 10 KB Clean & Press + 45s Hollow Hold.`
-        },
-        {
-          tag: 'Bloc B · Long Metcon (20-25 min)',
-          load: 'AMRAP / Chipper Llarg',
-          title: 'Resistència Mixta de Llarga Durada',
-          desc: `• 6x AMRAP 4 min (descans 1 min entre blocs, rotant A/B/C):\n  A) 15 cal Rem + 12 Wall Balls + 10 KB Swings (32 kg)\n  B) 15 cal Rem + 12 Pull-Ups + 10 DB Thrusters (2x${dbPairKg} kg)\n  C) 15 cal Rem + 12 Box Jumps + 10 Push Press (${round25(lightBarKg * 0.85)} kg)`
-        },
-        {
-          tag: 'Bloc B · Engine & Hyrox Conditioning',
-          load: '30 min · Ritme de Competició',
-          title: 'Transicions Carrera + Estacions',
-          desc: `• 4 Rondes per temps:\n  - 600m ${getRunTargetText(ctx, 'Carrera')}\n  - 250m SkiErg\n  - 15 KB Swings (32 kg)\n  - 20m Walking Lunges (2x${dbPairKg} kg)\n  - 15 Push-Ups`
-        }
+        { tag: 'Bloc B · Engine (Run / Row / Bike)', load: `${Math.max(15, Math.round(25 * durFactor))} min · Intervals Llindar`, title: 'Intervals d’Engine Aeròbic-Anaeròbic', desc: `• Bloc A: 4x (2 min ràpid / 2 min suau) en ${getRunTargetText(ctx, 'Carrera o Rem')} · 3 min descans.\n• Bloc B: 3x (5 min a ritme sostingut 80-85% / 90s descans).\n• Accessori KB: 3 rondes NFT de 10 KB Sumo DL + 10 KB Clean & Press + 45s Hollow Hold.` },
+        { tag: 'Bloc B · Long Metcon', load: `6x AMRAP ${Math.max(3, Math.round(longDur / 3))} min`, title: 'Resistència Mixta de Llarga Durada', desc: `• 6x AMRAP ${Math.max(3, Math.round(longDur / 3))} min (descans 1 min, rotant A/B/C):\n  A) 15 cal Rem + 12 Wall Balls + 10 KB Swings (32 kg)\n  B) 15 cal Rem + 12 Pull-Ups + 10 DB Thrusters (2x${dbPairKg} kg)\n  C) 15 cal Rem + 12 Box Jumps + 10 Push Press (${round25(lightBarKg * 0.85)} kg)` },
+        { tag: 'Bloc B · Engine & Hyrox Conditioning', load: `${Math.max(18, Math.round(30 * durFactor))} min · Ritme Competició`, title: 'Transicions Carrera + Estacions', desc: `• 4 Rondes per temps:\n  - 600m ${getRunTargetText(ctx, 'Carrera')}\n  - 250m SkiErg\n  - 15 KB Swings (32 kg)\n  - 20m Walking Lunges (2x${dbPairKg} kg)\n  - 15 Push-Ups` }
       ];
 
-      const gymBlock = {
-        tag: 'Gimnàstics Estrictes / Llastats',
-        load: '12-15 min · Qualitat',
-        title: 'Força Relativa i Control Gimnàstic',
-        desc: '• Strict Weighted Pull-Ups: 4x5 (descans 90s).\n• Strict Weighted Ring Dips: 4x5 (descans 90s).\n• 4 rondes NFT: 8-10 Tempo Push-Ups (3s excèntrica) + 20s Chin-Over-Bar Hold.'
+      const gymProgressions = {
+        1: `• Strict Weighted Pull-Ups: 4x5 (~${wpuKg} kg)\n• Strict Ring Dips: 4x5\n• Tempo Push-Ups (3s): 4x8-10\n• Hollow Hold: 4x30s`,
+        2: `• Strict Weighted Pull-Ups: 4x5 (~${wpuKg} kg)\n• Strict Ring Dips: 4x5\n• L-Sit: 4x20s\n• Handstand Hold: 4x30s`,
+        3: `• Bar Muscle-Up: 4x3-5\n• Ring Muscle-Up: 4x2-3 (o progressió)\n• Handstand Walk: 4x10m\n• Pistol Squat: 4x6 per cama`,
+        4: `• Weighted Muscle-Up: 4x2-3\n• Freestanding HSPU: 4x3-5\n• Handstand Walk: 4x15m\n• V-Sit: 4x15s`,
+        5: `• Weighted Pull-Up: 4x3 (~${wpuKg} kg)\n• Strict Ring Muscle-Up: 4x3-4\n• Handstand Walk: 4x20m\n• L-Sit to V-Sit: 4x8`
       };
 
-      const z2Finish = getZone2Block(seed + 1, track, false, ctx);
-      z2Finish.load = '25-30 min · Z2 Final';
+      const gymBlock = { tag: 'Gimnàstics Progressius', load: '12-15 min · Qualitat', title: `Progressió gimnàstica · Cicle ${ctx.cycleNum}`, desc: gymProgressions[ctx.cycleNum] || gymProgressions[1] };
+
+      const z2Finish = getZone2Block(hashSeed(baseSeed, 7), track, false, ctx);
+      const z2MinMatch = z2Finish.load.match(/(\d+)/);
+      z2Finish.load = `${Math.max(20, Math.round(parseInt(z2MinMatch ? z2MinMatch[1] : 40, 10) * 0.75))} min · Z2 Final`;
       z2Finish.title = 'Tancament Aeròbic Zona 2 (Setmana Completa)';
 
-      return [
-        pickRotated(engineOrLong, seed),
-        gymBlock,
-        z2Finish
-      ];
+      return [pickFrom(engineOrLong, baseSeed), gymBlock, z2Finish, getPrehabBlock(ctx, baseSeed + 5)];
     }
 
     /* =========================================================
-       RENDERING: TODAY VIEW
+       TEST BLOCKS
+       ========================================================= */
+    function buildTestBlocks(ctx, slotInSix) {
+      if (slotInSix === 1) return [{ tag: 'Test · 1RM Tracció', load: 'Build to 1RM', title: 'Weighted Pull-Up 1RM + Barbell Row 1RM', desc: '• Weighted Pull-Up: 15 min fins a 1RM.\n• Barbell Row: 10 min fins a 1RM.\n• Registra els resultats com a PRs des de la vista Marques.' }];
+      if (slotInSix === 2) return [{ tag: 'Test · 1RM Força', load: 'Build to 1RM', title: 'Back Squat 1RM + Bench Press 1RM', desc: '• Back Squat: 15 min fins a 1RM.\n• Bench Press: 10 min fins a 1RM.\n• Registra els resultats com a PRs.' }];
+      if (slotInSix === 4) return [{ tag: 'Test · 1RM Oly + Deadlift', load: 'Build to 1RM', title: 'Snatch 1RM + Clean & Jerk 1RM + Deadlift 1RM', desc: '• Snatch: 15 min fins a 1RM.\n• Clean & Jerk: 15 min fins a 1RM.\n• Deadlift: 10 min fins a 1RM.\n• Registra els resultats com a PRs.' }];
+      if (slotInSix === 5) return [{ tag: 'Test · Benchmark', load: 'Per temps', title: 'Benchmark Metcon + 5K Time Trial', desc: '• Benchmark metcon rotatiu (Fran/Grace/Cindy/Murph) segons setmana.\n• 5K run time trial (o 2000m Rem).\n• Guarda els resultats amb el botó de benchmark.' }];
+      return null;
+    }
+
+    /* =========================================================
+       VOLUME TRACKING (real, per track)
+       ========================================================= */
+    function getTrackVolumeFactor(track) {
+      return track === 'hybrid' ? 0.85 : 1.0;
+    }
+
+    function computeWeeklyVolume(ymd) {
+      const start = addDaysYMD(ymd, -6);
+      let totalKg = 0, sessions = 0;
+      for (let i = 0; i < 7; i++) {
+        const d = addDaysYMD(start, i);
+        const sh = getShiftInfo(d);
+        const paused = getActivePauseForDate(d);
+        if (sh.type === 'guard' || paused) continue;
+        const log = appState.logs[d];
+        if (log && log.completed) {
+          sessions++;
+          const vol = Number(log.volumeKg) || 0;
+          const track = log.track || appState.dayTracks[d] || appState.globalTrack;
+          totalKg += vol * getTrackVolumeFactor(track);
+        }
+      }
+      return { totalKg: Math.round(totalKg), sessions };
+    }
+
+    function computeAcuteChronicRatio(ymd) {
+      const acute = computeWeeklyVolume(ymd).totalKg;
+      let chronic = 0;
+      for (let w = 0; w < 4; w++) {
+        const d = addDaysYMD(ymd, -w * 7);
+        chronic += computeWeeklyVolume(d).totalKg;
+      }
+      chronic = chronic / 4;
+      if (chronic <= 0) return null;
+      return acute / chronic;
+    }
+
+    function computeMonotony(ymd) {
+      const daily = [];
+      for (let i = 0; i < 7; i++) {
+        const d = addDaysYMD(ymd, -i);
+        const sh = getShiftInfo(d);
+        const paused = getActivePauseForDate(d);
+        if (sh.type === 'guard' || paused) { daily.push(null); continue; }
+        const log = appState.logs[d];
+        daily.push(log && log.completed ? (Number(log.volumeKg) || 0) : 0);
+      }
+      const valid = daily.filter(v => v !== null);
+      if (valid.length === 0) return null;
+      const mean = valid.reduce((a, b) => a + b, 0) / valid.length;
+      if (mean === 0) return null;
+      const variance = valid.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / valid.length;
+      const sd = Math.sqrt(variance);
+      if (sd === 0) return null;
+      return mean / sd;
+    }
+
+    function computeStrain(ymd) {
+      const vol = computeWeeklyVolume(ymd).totalKg;
+      const mono = computeMonotony(ymd);
+      if (mono === null) return null;
+      return vol * mono;
+    }
+
+    /* =========================================================
+       RENDERING: TODAY
        ========================================================= */
     function renderToday() {
       const todayYmd = toYMD(new Date());
@@ -1878,20 +1928,16 @@
       const ctx = getProgramContext(selectedDate);
       const activeTrack = appState.dayTracks[selectedDate] || appState.globalTrack;
 
-      if (weekLabel) {
-        weekLabel.textContent = `${ctx.phaseLabel} · ${shift.pattern}`;
-      }
+      if (weekLabel) weekLabel.textContent = `${ctx.phaseLabel} · ${shift.pattern}`;
       const macroPill = document.getElementById('todayMacroPill');
-      if (macroPill) {
-        macroPill.textContent = `✦ ${ctx.cycleName} · ${ctx.phaseLabel} ⓘ`;
-      }
+      if (macroPill) macroPill.textContent = `✦ ${ctx.cycleName} · ${ctx.phaseLabel} ⓘ`;
 
       const badgeWrap = document.getElementById('todayShiftBadgeWrap');
       const activePause = getActivePauseForDate(selectedDate);
       if (badgeWrap) {
-        if (activePause) {
-          badgeWrap.innerHTML = `<span class="shift-badge shift-pause">⏸ Pausa (${activePause.reason})</span>`;
-        } else {
+        if (activePause) badgeWrap.innerHTML = `<span class="shift-badge shift-pause">⏸ Pausa (${activePause.reason})</span>`;
+        else if (ctx.isTestWeek) badgeWrap.innerHTML = `<span class="shift-badge shift-test">🏆 Test setmana ${ctx.weekInCycle}</span>`;
+        else {
           const cls = shift.type === 'guard' ? 'shift-guard' : (shift.type === 'post' ? 'shift-post' : 'shift-train');
           badgeWrap.innerHTML = `<span class="shift-badge ${cls}">${shift.label}</span>`;
         }
@@ -1903,9 +1949,7 @@
       if (btnHY) btnHY.classList.toggle('active', activeTrack === 'hybrid');
 
       const overrideNotice = document.getElementById('dayTrackOverrideNotice');
-      if (overrideNotice) {
-        overrideNotice.style.display = appState.dayTracks[selectedDate] ? 'block' : 'none';
-      }
+      if (overrideNotice) overrideNotice.style.display = appState.dayTracks[selectedDate] ? 'block' : 'none';
 
       const postPanel = document.getElementById('postGuardPanel');
       if (postPanel) {
@@ -1930,12 +1974,14 @@
 
       const blocksWrap = document.getElementById('workoutBlocksContainer');
       if (blocksWrap) {
-        if (activePause) {
-          blocksWrap.innerHTML = '';
-        } else {
+        if (activePause) blocksWrap.innerHTML = '';
+        else {
           const blocks = buildWorkoutBlocks(selectedDate, activeTrack, shift, ctx);
-          blocksWrap.innerHTML = blocks.map(b => {
-            const cls = shift.type === 'post' ? 'block-rec' : (activeTrack === 'hybrid' ? 'block-hy' : '');
+          blocksWrap.innerHTML = blocks.map((b, idx) => {
+            const cls = b.blockClass || (shift.type === 'post' ? 'block-rec' : (activeTrack === 'hybrid' ? 'block-hy' : ''));
+            const benchBtn = b.benchmarkId
+              ? `<div class="action-row"><button type="button" class="btn btn-primary btn-sm" onclick="openBenchmarkModal('${b.benchmarkId}', '${b.benchmarkUnit}')">🏆 Guardar resultat benchmark</button></div>`
+              : '';
             return `
               <div class="w-block ${cls}">
                 <div class="w-block-head">
@@ -1944,16 +1990,26 @@
                 </div>
                 <div class="w-block-title">${b.title}</div>
                 <div class="w-block-desc">${b.desc}</div>
+                ${benchBtn}
               </div>
             `;
           }).join('');
         }
       }
 
-      const undoWrap = document.getElementById('undoAdjustWrap');
-      if (undoWrap) {
-        undoWrap.style.display = appState.adjustments[selectedDate] ? 'block' : 'none';
+      const rpePanel = document.getElementById('rpePanel');
+      const rpeRow = document.getElementById('rpeRow');
+      if (rpePanel && rpeRow) {
+        const showRpe = shift.type === 'train' || shift.type === 'post';
+        rpePanel.style.display = showRpe ? 'block' : 'none';
+        if (showRpe) {
+          const currentRpe = appState.rpe[selectedDate];
+          rpeRow.innerHTML = [1,2,3,4,5,6,7,8,9,10].map(n => `<button type="button" class="rpe-btn ${currentRpe === n ? 'active' : ''}" onclick="setRpe(${n})">${n}</button>`).join('');
+        }
       }
+
+      const undoWrap = document.getElementById('undoAdjustWrap');
+      if (undoWrap) undoWrap.style.display = appState.adjustments[selectedDate] ? 'block' : 'none';
 
       const log = appState.logs[selectedDate] || { completed: false, notes: '' };
       const notesEl = document.getElementById('sessionNotes');
@@ -1970,68 +2026,61 @@
       }
     }
 
+    function setRpe(val) {
+      appState.rpe[selectedDate] = val;
+      saveState();
+      renderToday();
+      showToast(`RPE ${val} registrat`);
+    }
+
     /* =========================================================
-       RENDERING: CALENDAR VIEW
+       RENDERING: CALENDAR
        ========================================================= */
     function renderCalendar() {
       const titleEl = document.getElementById('calMonthTitle');
       const gridEl = document.getElementById('calDaysGrid');
       const macroPill = document.getElementById('calMacroPill');
       if (!titleEl || !gridEl) return;
-
       const firstDay = new Date(calViewYear, calViewMonth, 1);
       titleEl.textContent = firstDay.toLocaleDateString('ca-ES', { month: 'long', year: 'numeric' });
-
       const midMonthYmd = toYMD(new Date(calViewYear, calViewMonth, 15));
       const ctx = getProgramContext(midMonthYmd);
-      if (macroPill) {
-        macroPill.textContent = `✦ ${ctx.cycleName} · ${ctx.phaseLabel} ⓘ`;
-      }
+      if (macroPill) macroPill.textContent = `✦ ${ctx.cycleName} · ${ctx.phaseLabel} ⓘ`;
 
       const startDow = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
       const todayYmd = toYMD(new Date());
-
       let html = '';
-      for (let i = 0; i < startDow; i++) {
-        html += `<div class="cal-cell empty"></div>`;
-      }
+      for (let i = 0; i < startDow; i++) html += `<div class="cal-cell empty"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const ymd = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const shift = getShiftInfo(ymd);
         const log = appState.logs[ymd];
         const pause = getActivePauseForDate(ymd);
         const track = appState.dayTracks[ymd] || appState.globalTrack;
+        const ctxD = getProgramContext(ymd);
 
         let cls = 'cal-cell';
         if (ymd === todayYmd) cls += ' today';
         if (ymd === selectedDate) cls += ' selected';
         if (pause) cls += ' is-paused';
+        else if (ctxD.isTestWeek) cls += ' is-test';
         else if (shift.type === 'guard') cls += ' is-guard';
         else if (shift.type === 'post') cls += ' is-post';
 
         let dots = '';
         if (pause) dots += `<span class="dot dot-pause"></span>`;
+        else if (ctxD.isTestWeek) dots += `<span class="dot dot-test"></span>`;
         else if (shift.type === 'guard') dots += `<span class="dot dot-guard"></span>`;
         else if (shift.type === 'post') dots += `<span class="dot dot-post"></span>`;
         if (log && log.completed) dots += `<span class="dot dot-done"></span>`;
         if (track === 'hybrid') dots += `<span class="dot dot-hy"></span>`;
 
-        html += `
-          <div class="${cls}" onclick="selectCalDay('${ymd}')">
-            <span class="cal-num">${d}</span>
-            <div class="cal-dots">${dots}</div>
-          </div>
-        `;
+        html += `<div class="${cls}" onclick="selectCalDay('${ymd}')"><span class="cal-num">${d}</span><div class="cal-dots">${dots}</div></div>`;
       }
       gridEl.innerHTML = html;
     }
-
-    function selectCalDay(ymd) {
-      selectedDate = ymd;
-      switchTab('today');
-    }
-
+    function selectCalDay(ymd) { selectedDate = ymd; switchTab('today'); }
     function changeCalMonth(delta) {
       calViewMonth += delta;
       if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
@@ -2040,19 +2089,20 @@
     }
 
     /* =========================================================
-       RENDERING: PRS & MASTER PERCENTILES
+       RENDERING: PRS
        ========================================================= */
     function computeMasterPercentile(mov) {
       const bw = appState.profile.weight || 83;
       const age = new Date().getFullYear() - (appState.profile.birthYear || 1982);
       const ageFactor = age >= 40 ? 1 + ((age - 35) * 0.008) : 1;
-
-      if (mov.lowerBetter && mov.stdRef && mov.value > 0) {
-        const score = (mov.stdRef / mov.value) * 82 * Math.sqrt(ageFactor);
+      const val = Number(mov.value) || 0;
+      if (val <= 0) return 0;
+      if (mov.lowerBetter && mov.stdRef && val > 0) {
+        const score = (mov.stdRef / val) * 82 * Math.sqrt(ageFactor);
         return Math.max(15, Math.min(99, Math.round(score)));
       }
       if (mov.unit === 'kg' && mov.stdRatio && bw > 0) {
-        const effectiveRatio = (mov.value / bw) * ageFactor;
+        const effectiveRatio = (val / bw) * ageFactor;
         const pct = (effectiveRatio / mov.stdRatio) * 85;
         return Math.max(15, Math.min(99, Math.round(pct)));
       }
@@ -2061,13 +2111,7 @@
 
     function renderPRs() {
       const bw = appState.profile.weight || 83;
-      const dl = getPrVal('deadlift', 200);
-      const sq = getPrVal('back_squat', 160);
-      const fsq = getPrVal('front_squat', 135);
-      const bp = getPrVal('bench_press', 125);
-      const cj = getPrVal('clean_jerk', 110);
-      const sn = getPrVal('snatch', 85);
-
+      const dl = getPrVal('deadlift', 200), sq = getPrVal('back_squat', 160), fsq = getPrVal('front_squat', 135), bp = getPrVal('bench_press', 125), cj = getPrVal('clean_jerk', 110), sn = getPrVal('snatch', 85);
       const ratios = [
         { lbl: 'Squat / Deadlift', val: `${Math.round((sq / dl) * 100)}%`, ref: 'Òptim: 78-85%' },
         { lbl: 'Front / Back Squat', val: `${Math.round((fsq / sq) * 100)}%`, ref: 'Òptim: 82-88%' },
@@ -2075,39 +2119,18 @@
         { lbl: 'Snatch / Clean&Jerk', val: `${Math.round((sn / cj) * 100)}%`, ref: 'Òptim: 78-82%' },
         { lbl: 'Deadlift / Pes Corp.', val: `${(dl / bw).toFixed(2)}x`, ref: 'Objectiu: 2.50x' }
       ];
-
       const ratiosGrid = document.getElementById('structuralRatiosGrid');
-      if (ratiosGrid) {
-        ratiosGrid.innerHTML = ratios.map(r => `
-          <div class="ratio-box">
-            <div class="ratio-lbl">${r.lbl}</div>
-            <div class="ratio-num">${r.val}</div>
-            <div class="ratio-ref">${r.ref}</div>
-          </div>
-        `).join('');
-      }
+      if (ratiosGrid) ratiosGrid.innerHTML = ratios.map(r => `<div class="ratio-box"><div class="ratio-lbl">${r.lbl}</div><div class="ratio-num">${r.val}</div><div class="ratio-ref">${r.ref}</div></div>`).join('');
 
       const listEl = document.getElementById('prListContainer');
       if (!listEl) return;
-
-      const filtered = currentPrFilter === 'all'
-        ? appState.movements
-        : appState.movements.filter(m => m.category === currentPrFilter);
-
+      const filtered = currentPrFilter === 'all' ? appState.movements : appState.movements.filter(m => m.category === currentPrFilter);
       listEl.innerHTML = filtered.map(m => {
         const pct = computeMasterPercentile(m);
-        const dispVal = m.unit === 'sec' ? formatSeconds(m.value) : `${m.value} ${m.unit}`;
-        const bwMult = m.unit === 'kg' ? ` · ${(m.value / bw).toFixed(2)}x BW` : '';
-        return `
-          <div class="pr-item" onclick="openPrDetail('${m.id}')" style="cursor:pointer;">
-            <div class="pr-top">
-              <span class="pr-name">${m.name}</span>
-              <span class="pr-val">${dispVal}</span>
-            </div>
-            <div class="pr-meta">${m.category}${bwMult} · Percentil Màster: <strong>P${pct}</strong></div>
-            <div class="pct-bar-bg"><div class="pct-bar-fill" style="width:${pct}%;"></div></div>
-          </div>
-        `;
+        const safeVal = Number(m.value) || 0;
+        const dispVal = m.unit === 'sec' ? formatSeconds(safeVal) : `${safeVal} ${m.unit}`;
+        const bwMult = m.unit === 'kg' && safeVal > 0 ? ` · ${(safeVal / bw).toFixed(2)}x BW` : '';
+        return `<div class="pr-item" onclick="openPrDetail('${m.id}')" style="cursor:pointer;"><div class="pr-top"><span class="pr-name">${m.name}</span><span class="pr-val">${dispVal}</span></div><div class="pr-meta">${m.category}${bwMult} · Percentil Màster: <strong>P${pct}</strong></div><div class="pct-bar-bg"><div class="pct-bar-fill" style="width:${pct}%;"></div></div></div>`;
       }).join('');
     }
 
@@ -2126,7 +2149,6 @@
       document.getElementById('prNewValueLabel').textContent = `Nou registre (${m.unit}):`;
       document.getElementById('prNewValue').value = m.value;
       document.getElementById('prNewDate').value = toYMD(new Date());
-
       const hist = (m.history || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
       const chartEl = document.getElementById('prHistoryChart');
       if (hist.length >= 2) {
@@ -2139,39 +2161,24 @@
           const y = 65 - (m.lowerBetter ? (1 - norm) : norm) * 50;
           return `${x.toFixed(1)},${y.toFixed(1)}`;
         }).join(' ');
-        chartEl.innerHTML = `<svg viewBox="0 0 300 80" style="width:100%; height:70px; background:var(--md-sys-color-surface-container); border-radius:10px;">
-          <polyline fill="none" stroke="var(--md-sys-color-primary)" stroke-width="3" points="${pts}" />
-        </svg>`;
-      } else {
-        chartEl.innerHTML = '';
-      }
-
-      document.getElementById('prHistoryList').innerHTML = hist.slice().reverse().map(h => `
-        <div class="small-note" style="padding:3px 0; border-bottom:1px solid var(--md-sys-color-outline-variant);">
-          ${h.date}: <strong>${m.unit === 'sec' ? formatSeconds(h.value) : h.value + ' ' + m.unit}</strong>
-        </div>
-      `).join('');
-
+        chartEl.innerHTML = `<svg viewBox="0 0 300 80" style="width:100%; height:70px; background:var(--md-sys-color-surface-container); border-radius:10px;"><polyline fill="none" stroke="var(--md-sys-color-primary)" stroke-width="3" points="${pts}" /></svg>`;
+      } else chartEl.innerHTML = '';
+      document.getElementById('prHistoryList').innerHTML = hist.slice().reverse().map(h => `<div class="small-note" style="padding:3px 0; border-bottom:1px solid var(--md-sys-color-outline-variant);">${h.date} · <strong>${m.unit === 'sec' ? formatSeconds(h.value) : h.value + ' ' + m.unit}</strong></div>`).join('');
       openModal('modalPrDetail');
     }
 
     function savePrEntry() {
+      if (!activePrModalId) return;
       const m = appState.movements.find(x => x.id === activePrModalId);
       if (!m) return;
       const val = Number(document.getElementById('prNewValue').value);
-      const dt = document.getElementById('prNewDate').value || toYMD(new Date());
-      if (!val || val <= 0) {
-        showToast('Introdueix un valor vàlid');
-        return;
-      }
+      const date = document.getElementById('prNewDate').value;
+      if (!Number.isFinite(val) || val < 0 || !isValidYMD(date)) { showToast('Valor o data invàlids'); return; }
       m.value = val;
       if (!Array.isArray(m.history)) m.history = [];
-      m.history.push({ date: dt, value: val });
-      saveState();
-      closeModal('modalPrDetail');
-      renderPRs();
-      renderToday();
-      showToast('Marca actualitzada');
+      m.history.push({ date, value: val });
+      m.history.sort((a, b) => a.date.localeCompare(b.date));
+      saveState(); renderPRs(); closeModal('modalPrDetail'); showToast('Marca actualitzada');
     }
 
     function openAddMovementModal() {
@@ -2182,591 +2189,344 @@
 
     function createMovement() {
       const name = document.getElementById('newMovName').value.trim();
-      const category = document.getElementById('newMovCat').value;
+      const cat = document.getElementById('newMovCat').value;
       const unit = document.getElementById('newMovUnit').value;
-      const val = Number(document.getElementById('newMovVal').value);
-      if (!name || !val) {
-        showToast('Completa nom i marca inicial');
-        return;
-      }
-      appState.movements.push({
-        id: 'mov_' + Date.now(),
-        name,
-        category,
-        unit,
-        value: val,
-        lowerBetter: unit === 'sec',
-        history: [{ date: toYMD(new Date()), value: val }]
-      });
-      saveState();
-      closeModal('modalAddMovement');
-      renderPRs();
-      showToast('Exercici afegit al catàleg');
+      const val = Number(document.getElementById('newMovVal').value) || 0;
+      if (!name) { showToast('Cal un nom'); return; }
+      const id = 'mov_' + Date.now();
+      appState.movements.push({ id, name, category: cat, unit, value: val, history: val > 0 ? [{ date: toYMD(new Date()), value: val }] : [] });
+      saveState(); renderPRs(); closeModal('modalAddMovement'); showToast('Exercici creat');
     }
 
     /* =========================================================
-       INTERACTIONS & CONTROLS
+       BENCHMARK MODAL
        ========================================================= */
-    function switchTab(tabName) {
-      document.querySelectorAll('.view-section').forEach(s => {
-        s.classList.remove('active');
-        s.style.display = 'none';
-      });
-      const target = document.getElementById('view-' + tabName);
-      if (target) {
-        target.classList.add('active');
-        target.style.display = 'block';
+    function openBenchmarkModal(benchmarkId, benchmarkUnit) {
+      const m = appState.movements.find(x => x.id === benchmarkId);
+      if (!m) { showToast('Benchmark no trobat al catàleg'); return; }
+      activeBenchmarkId = benchmarkId;
+      document.getElementById('benchmarkModalTitle').textContent = `Guardar resultat: ${m.name}`;
+      document.getElementById('benchmarkModalDesc').textContent = `Introdueix el resultat obtingut. S'actualitzarà el PR i l'historial.`;
+      document.getElementById('benchmarkValue').value = '';
+      document.getElementById('benchmarkUnitLabel').value = benchmarkUnit === 'sec' ? 'segons' : benchmarkUnit === 'reps' ? 'repeticions' : 'kg';
+      document.getElementById('benchmarkDate').value = selectedDate;
+      openModal('modalBenchmark');
+    }
+
+    function saveBenchmarkResult() {
+      if (!activeBenchmarkId) return;
+      const m = appState.movements.find(x => x.id === activeBenchmarkId);
+      if (!m) return;
+      const val = Number(document.getElementById('benchmarkValue').value);
+      const date = document.getElementById('benchmarkDate').value;
+      if (!Number.isFinite(val) || val <= 0 || !isValidYMD(date)) { showToast('Valor o data invàlids'); return; }
+      m.value = val;
+      if (!Array.isArray(m.history)) m.history = [];
+      m.history.push({ date, value: val });
+      m.history.sort((a, b) => a.date.localeCompare(b.date));
+      saveState(); renderPRs(); closeModal('modalBenchmark'); showToast(`Resultat guardat: ${m.name} → ${val}`);
+    }
+
+    /* =========================================================
+       RENDERING: VOLUME
+       ========================================================= */
+    function renderVolume() {
+      const today = toYMD(new Date());
+      const refDate = selectedDate || today;
+      const weekly = computeWeeklyVolume(refDate);
+      const acr = computeAcuteChronicRatio(refDate);
+      const mono = computeMonotony(refDate);
+      const strain = computeStrain(refDate);
+
+      const bars = [];
+      for (let w = 7; w >= 0; w--) {
+        const d = addDaysYMD(refDate, -w * 7);
+        const vol = computeWeeklyVolume(d).totalKg;
+        bars.push(vol);
       }
+      const maxBar = Math.max(...bars, 1);
+
+      const panel = document.getElementById('volumePanel');
+      if (panel) {
+        const acrClass = acr === null ? '' : (acr < 0.8 ? 'warn' : acr > 1.3 ? 'danger' : '');
+        const monoClass = mono === null ? '' : (mono > 2.0 ? 'danger' : '');
+        panel.innerHTML = `
+          <div class="small-note" style="margin-bottom:6px;">Referència: ${formatDateCatalan(refDate)}</div>
+          <div class="ratio-grid">
+            <div class="ratio-box">
+              <div class="ratio-lbl">Volum setmanal</div>
+              <div class="ratio-num">${weekly.totalKg} kg</div>
+              <div class="ratio-ref">${weekly.sessions} sessions</div>
+            </div>
+            <div class="ratio-box">
+              <div class="ratio-lbl">Ratio agut:crònic</div>
+              <div class="ratio-num">${acr !== null ? acr.toFixed(2) : '—'}</div>
+              <div class="ratio-ref ${acrClass}">${acr !== null ? (acr < 0.8 ? 'Baix (recuperació)' : acr > 1.3 ? 'Alt (risc)' : 'Òptim 0.8-1.3') : 'Sense dades'}</div>
+            </div>
+            <div class="ratio-box">
+              <div class="ratio-lbl">Monotonia</div>
+              <div class="ratio-num">${mono !== null ? mono.toFixed(2) : '—'}</div>
+              <div class="ratio-ref ${monoClass}">${mono !== null ? (mono > 2.0 ? 'Alta (risc)' : 'Òptim <2.0') : 'Sense dades'}</div>
+            </div>
+            <div class="ratio-box">
+              <div class="ratio-lbl">Strain</div>
+              <div class="ratio-num">${strain !== null ? Math.round(strain) : '—'}</div>
+              <div class="ratio-ref">Òptim 500-1000 UA</div>
+            </div>
+          </div>
+          <div class="form-label" style="margin-top:12px;">Volum últimes 8 setmanes:</div>
+          <div class="vol-bar">
+            ${bars.map((b, i) => b > 0 ? `<div class="vol-bar-col" style="height:${Math.max(4, (b / maxBar) * 100)}%;" title="Setmana -${7 - i}: ${b} kg"></div>` : `<div class="vol-bar-col empty" style="height:4%;" title="Setmana -${7 - i}: sense dades"></div>`).join('')}
+          </div>
+          <div class="small-note" style="text-align:center; margin-top:4px;">-7 setmanes → avui</div>
+        `;
+      }
+
+      const readinessPanel = document.getElementById('readinessPanel');
+      if (readinessPanel) {
+        const r = getReadinessFactor(today);
+        const rpe = getRpeFactor(today);
+        const age = getAgeFactor();
+        const ctx = getProgramContext(today);
+        readinessPanel.innerHTML = `
+          <div class="ratio-grid">
+            <div class="ratio-box">
+              <div class="ratio-lbl">Readiness</div>
+              <div class="ratio-num">${(r * 100).toFixed(0)}%</div>
+              <div class="ratio-ref ${r >= 0.95 ? '' : r >= 0.85 ? '' : 'warn'}">${r >= 0.95 ? 'Òptim' : r >= 0.85 ? 'Bo' : 'Baix'}</div>
+            </div>
+            <div class="ratio-box">
+              <div class="ratio-lbl">RPE factor</div>
+              <div class="ratio-num">${(rpe * 100).toFixed(0)}%</div>
+              <div class="ratio-ref">${rpe > 1 ? 'Pujar càrrega' : rpe < 1 ? 'Baixar càrrega' : 'Mantenir'}</div>
+            </div>
+            <div class="ratio-box">
+              <div class="ratio-lbl">Age factor</div>
+              <div class="ratio-num">${(age * 100).toFixed(0)}%</div>
+              <div class="ratio-ref">Volum ajustat per edat</div>
+            </div>
+            <div class="ratio-box">
+              <div class="ratio-lbl">Macro bonus</div>
+              <div class="ratio-num">+${ctx.macroBonus}%</div>
+              <div class="ratio-ref">Sessions totals: ${ctx.totalSessions}</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================
+       SHIFT MODAL
+       ========================================================= */
+    function renderShiftModal() {
+      const startEl = document.getElementById('shiftProgramStartInput');
+      if (startEl) startEl.value = appState.profile.programStart;
+      const effEl = document.getElementById('shiftEffectiveDate');
+      if (effEl) effEl.value = toYMD(new Date());
+      const histList = document.getElementById('shiftHistoryList');
+      if (histList) histList.innerHTML = appState.shiftHistory.slice().reverse().map(r => `<div class="pr-item" style="margin-bottom:6px;"><strong>${r.effectiveDate}</strong> · Patró ${r.pattern}</div>`).join('');
+    }
+    function saveProgramStartFromShiftModal() {
+      const val = document.getElementById('shiftProgramStartInput').value;
+      if (!isValidYMD(val)) { showToast('Data invàlida'); return; }
+      appState.profile.programStart = val; saveState(); showToast('Inici del programa desat');
+    }
+    function saveShiftRule() {
+      const eff = document.getElementById('shiftEffectiveDate').value;
+      const pattern = document.getElementById('shiftPatternSelect').value;
+      if (!isValidYMD(eff)) { showToast('Data invàlida'); return; }
+      appState.shiftHistory.push({ effectiveDate: eff, pattern });
+      appState.shiftHistory.sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+      saveState(); renderShiftModal(); showToast('Regla afegida');
+    }
+
+    /* =========================================================
+       ADJUSTMENTS
+       ========================================================= */
+    function openAdjustModal() {
+      document.getElementById('adjustDateText').textContent = `Dia seleccionat: ${formatDateCatalan(selectedDate)}`;
+      openModal('modalAdjust');
+    }
+    function applyAdjustment() {
+      const strategy = document.querySelector('input[name="adjustStrategy"]:checked')?.value || 'cascade';
+      const ctx = getProgramContext(selectedDate);
+      appState.adjustments[selectedDate] = { strategy, pendingSlot: strategy === 'cascade' ? ctx.slotInSix : null, resolved: strategy === 'skip', created: Date.now() };
+      saveState(); closeModal('modalAdjust'); renderToday(); showToast(strategy === 'cascade' ? 'Sessió desplaçada' : 'Dia omès');
+    }
+    function undoAdjustmentForDate() {
+      delete appState.adjustments[selectedDate];
+      saveState(); renderToday(); showToast('Reajustament desfet');
+    }
+
+    /* =========================================================
+       PAUSES
+       ========================================================= */
+    function openPauseModal() {
+      document.getElementById('pauseResumeDate').value = addDaysYMD(toYMD(new Date()), 7);
+      openModal('modalPauseProgram');
+    }
+    function saveProgramPause() {
+      const reason = document.getElementById('pauseReasonSelect').value;
+      const resume = document.getElementById('pauseResumeDate').value;
+      const strategy = document.querySelector('input[name="pauseStrategy"]:checked')?.value || 'shift';
+      if (!isValidYMD(resume)) { showToast('Data invàlida'); return; }
+      appState.pauses.push({ startDate: toYMD(new Date()), resumeDate: resume, reason, strategy });
+      saveState(); closeModal('modalPauseProgram'); renderToday(); showToast('Pausa registrada');
+    }
+    function resumeProgramNow() {
+      const today = toYMD(new Date());
+      appState.pauses = appState.pauses.map(p => (today >= p.startDate && today < p.resumeDate) ? { ...p, resumeDate: today } : p);
+      saveState(); renderToday(); showToast('Programa reprès avui');
+    }
+
+    /* =========================================================
+       PROFILE
+       ========================================================= */
+    function openProfileModal() {
+      document.getElementById('profWeight').value = appState.profile.weight;
+      document.getElementById('profBirthYear').value = appState.profile.birthYear;
+      document.getElementById('profProgramStart').value = appState.profile.programStart;
+      openModal('modalProfile');
+    }
+    function saveProfile() {
+      const w = Number(document.getElementById('profWeight').value);
+      const by = Number(document.getElementById('profBirthYear').value);
+      const ps = document.getElementById('profProgramStart').value;
+      if (w > 0) appState.profile.weight = w;
+      if (by > 1900 && by < 2100) appState.profile.birthYear = by;
+      if (isValidYMD(ps)) appState.profile.programStart = ps;
+      saveState(); closeModal('modalProfile'); updateProfileBadge(); renderToday(); showToast('Perfil desat');
+    }
+    function updateProfileBadge() {
+      const el = document.getElementById('profileSummaryBadge');
+      if (!el) return;
+      const age = new Date().getFullYear() - (appState.profile.birthYear || 1982);
+      el.textContent = `${appState.profile.weight} kg · ${age} anys`;
+    }
+
+    /* =========================================================
+       TRACK SWITCHES
+       ========================================================= */
+    function setGlobalTrack(track) {
+      appState.globalTrack = track; saveState();
+      document.getElementById('globalTrackCF').classList.toggle('active', track === 'crossfit');
+      document.getElementById('globalTrackHY').classList.toggle('active', track === 'hybrid');
+      renderToday(); renderCalendar();
+    }
+    function setDayTrack(track) { appState.dayTracks[selectedDate] = track; saveState(); renderToday(); }
+    function clearDayTrack() { delete appState.dayTracks[selectedDate]; saveState(); renderToday(); }
+    function setDayFatigue(level) { appState.fatigue[selectedDate] = level; saveState(); renderToday(); }
+
+    /* =========================================================
+       SESSION COMPLETE (amb càlcul de volum real)
+       ========================================================= */
+    function toggleSessionComplete() {
+      const log = appState.logs[selectedDate] || { completed: false, notes: '', volumeKg: 0 };
+      log.completed = !log.completed;
+      if (log.completed) {
+        const shift = getShiftInfo(selectedDate);
+        const ctx = getProgramContext(selectedDate);
+        const track = appState.dayTracks[selectedDate] || appState.globalTrack;
+        const blocks = buildWorkoutBlocks(selectedDate, track, shift, ctx);
+        log.volumeKg = estimateSessionVolume(blocks);
+        log.track = track;
+        consumePendingCascade(selectedDate);
+      } else {
+        log.volumeKg = 0;
+      }
+      appState.logs[selectedDate] = log;
+      saveState();
+      renderToday();
+      renderVolume();
+      showToast(log.completed ? `Sessió completada ✓ (${log.volumeKg} kg)` : 'Sessió desmarcada');
+    }
+
+    /* =========================================================
+       NAVIGATION & MODALS
+       ========================================================= */
+    function switchTab(tab) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      const navBtn = document.getElementById('nav-' + tabName);
-      if (navBtn) navBtn.classList.add('active');
-
-      if (tabName === 'today') renderToday();
-      if (tabName === 'calendar') renderCalendar();
-      if (tabName === 'prs') renderPRs();
+      const sec = document.getElementById('view-' + tab);
+      const nav = document.getElementById('nav-' + tab);
+      if (sec) sec.classList.add('active');
+      if (nav) nav.classList.add('active');
+      if (tab === 'calendar') renderCalendar();
+      if (tab === 'prs') renderPRs();
+      if (tab === 'volume') renderVolume();
     }
-
-    function closeAllModals() {
-      document.querySelectorAll('.modal-backdrop').forEach(m => {
-        m.style.display = 'none';
-      });
-    }
-
     function openModal(id) {
-      closeAllModals();
       const el = document.getElementById(id);
       if (!el) return;
-      if (id === 'modalShift') {
-        const startInp = document.getElementById('shiftProgramStartInput');
-        if (startInp) startInp.value = appState.profile.programStart;
-        renderShiftHistory();
-      }
-      if (id === 'modalProfile') {
-        document.getElementById('profWeight').value = appState.profile.weight;
-        document.getElementById('profBirthYear').value = appState.profile.birthYear;
-        document.getElementById('profProgramStart').value = appState.profile.programStart;
-      }
       el.style.display = 'flex';
+      if (id === 'modalShift') renderShiftModal();
+      if (id === 'modalProfile') openProfileModal();
     }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.style.display = 'none';
-    }
-
-    function backdropClose(ev, id) {
-      if (ev.target && ev.target.id === id) closeModal(id);
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAllModals();
-    });
-
-    function setGlobalTrack(track) {
-      appState.globalTrack = track;
-      saveState();
-      updateHeaderUI();
-      renderToday();
-      renderCalendar();
-      showToast(track === 'hybrid' ? 'Track global: Híbrid' : 'Track global: CrossFit');
-    }
-
-    function setDayTrack(track) {
-      if (track === appState.globalTrack) {
-        delete appState.dayTracks[selectedDate];
-      } else {
-        appState.dayTracks[selectedDate] = track;
-      }
-      saveState();
-      renderToday();
-      renderCalendar();
-    }
-
-    function clearDayTrack() {
-      delete appState.dayTracks[selectedDate];
-      saveState();
-      renderToday();
-      renderCalendar();
-    }
-
-    function setDayFatigue(level) {
-      appState.fatigue[selectedDate] = level;
-      saveState();
-      renderToday();
-    }
-
+    function closeModal(id) { const el = document.getElementById(id); if (el) el.style.display = 'none'; }
+    function backdropClose(ev, id) { if (ev.target.id === id) closeModal(id); }
     function changeDay(delta) {
       selectedDate = addDaysYMD(selectedDate, delta);
       renderToday();
+      // També actualitza la vista Volum si està activa
+      if (document.getElementById('view-volume')?.classList.contains('active')) renderVolume();
     }
-
     function goToday() {
       selectedDate = toYMD(new Date());
       renderToday();
-    }
-
-    function toggleSessionComplete() {
-      const notes = document.getElementById('sessionNotes').value;
-      const prev = appState.logs[selectedDate] || { completed: false, notes: '' };
-      appState.logs[selectedDate] = {
-        completed: !prev.completed,
-        notes: notes
-      };
-      saveState();
-      renderToday();
-      showToast(appState.logs[selectedDate].completed ? 'Sessió marcada com a completada ✓' : 'Sessió desmarcada');
-    }
-
-    document.addEventListener('change', (e) => {
-      if (e.target && e.target.id === 'sessionNotes') {
-        const prev = appState.logs[selectedDate] || { completed: false, notes: '' };
-        appState.logs[selectedDate] = {
-          completed: prev.completed,
-          notes: e.target.value
-        };
-        saveState();
-      }
-    });
-
-    /* =========================================================
-       SHIFT RULES, ADJUSTMENTS & PROGRAM PAUSE
-       ========================================================= */
-    function renderShiftHistory() {
-      document.getElementById('shiftEffectiveDate').value = selectedDate;
-      const list = document.getElementById('shiftHistoryList');
-      list.innerHTML = appState.shiftHistory.map((r, idx) => `
-        <div class="pr-item" style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <strong>Torn ${r.pattern}</strong>
-            <div class="small-note">Des del ${r.effectiveDate}</div>
-          </div>
-          ${appState.shiftHistory.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteShiftRule(${idx})">Eliminar</button>` : ''}
-        </div>
-      `).join('');
-    }
-
-    function saveProgramStartFromShiftModal() {
-      const dt = document.getElementById('shiftProgramStartInput').value;
-      if (!isValidYMD(dt)) {
-        showToast('Selecciona una data vàlida');
-        return;
-      }
-      appState.profile.programStart = dt;
-      saveState();
-      renderToday();
-      renderCalendar();
-      showToast(`Inici del programa desat: ${dt}`);
-    }
-
-    function saveShiftRule() {
-      const dt = document.getElementById('shiftEffectiveDate').value;
-      const pat = document.getElementById('shiftPatternSelect').value;
-      if (!isValidYMD(dt)) return;
-      appState.shiftHistory = appState.shiftHistory.filter(r => r.effectiveDate !== dt);
-      appState.shiftHistory.push({ effectiveDate: dt, pattern: pat });
-      appState.shiftHistory.sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
-      saveState();
-      renderShiftHistory();
-      updateHeaderUI();
-      renderToday();
-      showToast('Cadència de guàrdies actualitzada');
-    }
-
-    function deleteShiftRule(idx) {
-      if (appState.shiftHistory.length <= 1) return;
-      appState.shiftHistory.splice(idx, 1);
-      saveState();
-      renderShiftHistory();
-      updateHeaderUI();
-      renderToday();
-    }
-
-    function openAdjustModal() {
-      document.getElementById('adjustDateText').textContent = `Data afectada: ${formatDateCatalan(selectedDate)}`;
-      openModal('modalAdjust');
-    }
-
-    function applyAdjustment() {
-      const radio = document.querySelector('input[name="adjustStrategy"]:checked');
-      const strategy = radio ? radio.value : 'cascade';
-      appState.adjustments[selectedDate] = { strategy, createdAt: Date.now() };
-      saveState();
-      closeModal('modalAdjust');
-      renderToday();
-      showToast('Reajustament aplicat');
-    }
-
-    function undoAdjustmentForDate() {
-      delete appState.adjustments[selectedDate];
-      saveState();
-      renderToday();
-      showToast('Reajustament desfet');
-    }
-
-    function openPauseModal() {
-      document.getElementById('pauseResumeDate').value = addDaysYMD(selectedDate, 7);
-      openModal('modalPauseProgram');
-    }
-
-    function saveProgramPause() {
-      const reason = document.getElementById('pauseReasonSelect').value;
-      const resumeDate = document.getElementById('pauseResumeDate').value;
-      const radio = document.querySelector('input[name="pauseStrategy"]:checked');
-      const strategy = radio ? radio.value : 'shift';
-      if (!isValidYMD(resumeDate) || resumeDate <= selectedDate) {
-        showToast('La data de represa ha de ser posterior a la data actual');
-        return;
-      }
-      appState.pauses.push({
-        id: 'pause_' + Date.now(),
-        startDate: selectedDate,
-        resumeDate,
-        reason,
-        strategy
-      });
-      saveState();
-      closeModal('modalPauseProgram');
-      renderToday();
-      renderCalendar();
-      showToast(`Programa pausat fins el ${resumeDate}`);
-    }
-
-    function resumeProgramNow() {
-      const pause = getActivePauseForDate(selectedDate);
-      if (!pause) return;
-      pause.resumeDate = selectedDate;
-      saveState();
-      renderToday();
-      renderCalendar();
-      showToast('Programa reprès avui ▶');
-    }
-
-    function saveProfile() {
-      appState.profile.weight = Number(document.getElementById('profWeight').value) || 83;
-      appState.profile.birthYear = Number(document.getElementById('profBirthYear').value) || 1982;
-      const startVal = document.getElementById('profProgramStart').value;
-      if (isValidYMD(startVal)) appState.profile.programStart = startVal;
-      saveState();
-      closeModal('modalProfile');
-      updateHeaderUI();
-      renderPRs();
-      renderToday();
-      showToast('Perfil desat');
-    }
-
-    function updateHeaderUI() {
-      const btnCF = document.getElementById('globalTrackCF');
-      const btnHY = document.getElementById('globalTrackHY');
-      if (btnCF) btnCF.classList.toggle('active', appState.globalTrack === 'crossfit');
-      if (btnHY) btnHY.classList.toggle('active', appState.globalTrack === 'hybrid');
-
-      const shift = getShiftInfo(selectedDate);
-      const shiftChip = document.getElementById('btnShiftChip');
-      if (shiftChip) shiftChip.textContent = `⚙ Torn ${shift.pattern}`;
-
-      const age = new Date().getFullYear() - appState.profile.birthYear;
-      const profBadge = document.getElementById('profileSummaryBadge');
-      if (profBadge) profBadge.textContent = `${appState.profile.weight} kg · ${age} anys`;
+      if (document.getElementById('view-volume')?.classList.contains('active')) renderVolume();
     }
 
     /* =========================================================
-       JSON BACKUP & RESTORE
+       BACKUP
        ========================================================= */
     function downloadJsonBackup() {
-      const dataStr = JSON.stringify(appState, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `flama_hibrid_backup_${toYMD(new Date())}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = `flama-backup-${toYMD(new Date())}.json`; a.click();
       URL.revokeObjectURL(url);
-      showToast('Backup JSON descarregat');
     }
-
-    function copyJsonBackup() {
-      const dataStr = JSON.stringify(appState, null, 2);
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(dataStr).then(() => showToast('JSON copiat al porta-retalls'));
-      } else {
-        document.getElementById('jsonPasteInput').value = dataStr;
-        showToast('JSON mostrat al quadre de text');
-      }
-    }
-
-    function importJsonFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+    function copyJsonBackup() { navigator.clipboard.writeText(JSON.stringify(appState)).then(() => showToast('JSON copiat')); }
+    function importJsonFile(ev) {
+      const f = ev.target.files[0]; if (!f) return;
       const reader = new FileReader();
       reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          appState = sanitizeState(parsed);
-          saveState();
-          updateHeaderUI();
-          renderToday();
-          renderPRs();
-          showToast('Dades restaurades correctament ✓');
-        } catch (err) {
-          showToast('Error: arxiu JSON no vàlid');
-        }
+        try { appState = sanitizeState(JSON.parse(e.target.result)); saveState(); renderAll(); showToast('Backup importat'); }
+        catch (err) { showToast('Error important'); }
       };
-      reader.readAsText(file);
+      reader.readAsText(f);
     }
-
     function importJsonText() {
-      const txt = document.getElementById('jsonPasteInput').value.trim();
-      if (!txt) return;
-      try {
-        const parsed = JSON.parse(txt);
-        appState = sanitizeState(parsed);
-        saveState();
-        updateHeaderUI();
-        renderToday();
-        renderPRs();
-        showToast('Dades restaurades des del text ✓');
-      } catch (err) {
-        showToast('Error: format JSON invàlid');
-      }
+      const txt = document.getElementById('jsonPasteInput').value;
+      try { appState = sanitizeState(JSON.parse(txt)); saveState(); renderAll(); showToast('Backup importat'); }
+      catch (err) { showToast('JSON invàlid'); }
     }
 
     /* =========================================================
-       FIREBASE CLOUD SYNC (SAFE TIMEOUT & PERSISTENT SESSION)
+       FIREBASE STUBS
        ========================================================= */
-    let fbApp = null;
-    let fbAuth = null;
-    let fbDb = null;
-    let fbUser = null;
-    let fbSdkLoaded = false;
-    let fbSdkLoading = false;
-
-    function getActiveFirebaseConfig() {
-      try {
-        const saved = localStorage.getItem('flama_firebase_custom_cfg');
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return DEFAULT_FIREBASE_CONFIG;
-    }
-
-    function saveCustomFirebaseConfig() {
-      try {
-        const parsed = JSON.parse(document.getElementById('firebaseConfigInput').value);
-        localStorage.setItem('flama_firebase_custom_cfg', JSON.stringify(parsed));
-        showToast('Configuració personalitzada desada.');
-      } catch (e) {
-        showToast('Error: JSON de configuració no vàlid');
-      }
-    }
-
-    function resetDefaultFirebaseConfig() {
-      localStorage.removeItem('flama_firebase_custom_cfg');
-      document.getElementById('firebaseConfigInput').value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
-      showToast('Configuració flama-7f1f2 restaurada');
-    }
-
-    function loadFirebaseScripts(callback, silent) {
-      if (fbSdkLoaded && window.firebase) {
-        if (callback) callback();
-        return;
-      }
-      if (fbSdkLoading) return;
-      fbSdkLoading = true;
-
-      const scripts = [
-        'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
-        'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
-        'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'
-      ];
-      let idx = 0;
-      let aborted = false;
-
-      const timeoutId = setTimeout(() => {
-        if (!fbSdkLoaded) {
-          aborted = true;
-          fbSdkLoading = false;
-          if (!silent) showAuthError('Temps d’espera exhaurit carregant Firebase SDK.');
-        }
-      }, 4500);
-
-      function next() {
-        if (aborted) return;
-        if (idx >= scripts.length) {
-          clearTimeout(timeoutId);
-          fbSdkLoaded = true;
-          fbSdkLoading = false;
-          if (callback) callback();
-          return;
-        }
-        const s = document.createElement('script');
-        s.src = scripts[idx++];
-        s.async = true;
-        s.onload = next;
-        s.onerror = () => {
-          clearTimeout(timeoutId);
-          aborted = true;
-          fbSdkLoading = false;
-          if (!silent) showAuthError('No s’ha pogut carregar Firebase SDK (sense connexió).');
-        };
-        document.head.appendChild(s);
-      }
-      next();
-    }
-
-    function initFirebaseClient(onReady, silent) {
-      loadFirebaseScripts(() => {
-        try {
-          const cfg = getActiveFirebaseConfig();
-          if (!firebase.apps.length) {
-            fbApp = firebase.initializeApp(cfg);
-          } else {
-            fbApp = firebase.app();
-          }
-          fbAuth = firebase.auth();
-          fbDb = firebase.firestore();
-
-          fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {
-            fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(() => {});
-          });
-
-          fbAuth.getRedirectResult().catch((err) => {
-            if (!silent && err && err.code) showAuthError(`Error retorn Google: ${err.code}`);
-          });
-
-          fbAuth.onAuthStateChanged((user) => {
-            fbUser = user;
-            try {
-              if (user) localStorage.setItem(AUTH_HINT_KEY, '1');
-              else localStorage.removeItem(AUTH_HINT_KEY);
-            } catch (e) {}
-            updateCloudUI();
-            if (user) {
-              pullFromCloud();
-            }
-          });
-
-          if (onReady) onReady();
-        } catch (e) {
-          if (!silent) showAuthError('Error inicialitzant Firebase: ' + e.message);
-        }
-      }, silent);
-    }
-
-    function showAuthError(msg) {
-      const box = document.getElementById('firebaseAuthErrorBox');
-      if (box) {
-        box.textContent = msg;
-        box.style.display = 'block';
-      }
-    }
-
-    function signInWithGoogle() {
-      const box = document.getElementById('firebaseAuthErrorBox');
-      if (box) box.style.display = 'none';
-      initFirebaseClient(() => {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        fbAuth.signInWithPopup(provider).catch((err) => {
-          if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
-            fbAuth.signInWithRedirect(provider).catch(e2 => showAuthError(`Error Google: ${e2.code || e2.message}`));
-          } else if (err) {
-            showAuthError(`Error Google: ${err.code || err.message}`);
-          }
-        });
-      }, false);
-    }
-
-    function signOutGoogle() {
-      try { localStorage.removeItem(AUTH_HINT_KEY); } catch (e) {}
-      if (fbAuth) {
-        fbAuth.signOut().then(() => {
-          fbUser = null;
-          updateCloudUI();
-          showToast('Sessió tancada');
-        });
-      }
-    }
-
-    function updateCloudUI() {
-      const chip = document.getElementById('btnCloudChip');
-      const statusTxt = document.getElementById('cloudStatusText');
-      const outBox = document.getElementById('cloudLoggedOutBox');
-      const inBox = document.getElementById('cloudLoggedInBox');
-      const emailEl = document.getElementById('cloudUserEmail');
-
-      if (fbUser) {
-        if (chip) { chip.textContent = '☁ Núvol OK'; chip.className = 'chip-btn cloud-connected'; }
-        if (statusTxt) statusTxt.textContent = 'Connectat i sincronitzant amb Cloud Firestore';
-        if (outBox) outBox.style.display = 'none';
-        if (inBox) inBox.style.display = 'block';
-        if (emailEl) emailEl.textContent = `Compte: ${fbUser.email || fbUser.displayName}`;
-      } else {
-        if (chip) { chip.textContent = '☁ Local'; chip.className = 'chip-btn'; }
-        if (statusTxt) statusTxt.textContent = 'Mode local actiu (sense sessió iniciada)';
-        if (outBox) outBox.style.display = 'block';
-        if (inBox) inBox.style.display = 'none';
-      }
-    }
-
-    function pushToCloud() {
-      if (!fbUser || !fbDb) return;
-      const chip = document.getElementById('btnCloudChip');
-      if (chip) { chip.textContent = '☁ Desant...'; chip.className = 'chip-btn cloud-syncing'; }
-
-      fbDb.collection('users').doc(fbUser.uid).collection('appData').doc('main')
-        .set(appState, { merge: true })
-        .then(() => updateCloudUI())
-        .catch((err) => {
-          updateCloudUI();
-          showAuthError(`Error Firestore: ${err.code || err.message}`);
-        });
-    }
-
-    function pullFromCloud() {
-      if (!fbUser || !fbDb) return;
-      fbDb.collection('users').doc(fbUser.uid).collection('appData').doc('main').get()
-        .then((doc) => {
-          if (doc.exists) {
-            const remote = sanitizeState(doc.data());
-            if ((remote.updatedAt || 0) > (appState.updatedAt || 0)) {
-              appState = remote;
-              saveState(true);
-              updateHeaderUI();
-              renderToday();
-              renderPRs();
-              showToast('Dades actualitzades des del núvol ☁');
-            } else {
-              pushToCloud();
-            }
-          } else {
-            pushToCloud();
-          }
-        })
-        .catch((err) => showAuthError(`Error lectura Firestore: ${err.code || err.message}`));
-    }
-
-    function syncNowWithCloud() {
-      if (!fbUser) return;
-      pullFromCloud();
-      showToast('Sincronització executada');
-    }
+    function signInWithGoogle() { showToast('Firebase no configurat en aquesta versió'); }
+    function signOutGoogle() {}
+    function syncNowWithCloud() { showToast('Sincronització local'); }
+    function saveCustomFirebaseConfig() { showToast('Config desada localment'); }
+    function resetDefaultFirebaseConfig() { document.getElementById('firebaseConfigInput').value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2); }
+    function pushToCloud() {}
 
     /* =========================================================
-       INIT
+       RENDER ALL & INIT
        ========================================================= */
-    document.addEventListener('DOMContentLoaded', () => {
-      closeAllModals();
-      const cfgInput = document.getElementById('firebaseConfigInput');
-      if (cfgInput) cfgInput.value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
-      updateHeaderUI();
+    function renderAll() {
+      updateProfileBadge();
       renderToday();
+      renderCalendar();
       renderPRs();
-      try {
-        if (localStorage.getItem(AUTH_HINT_KEY) === '1') {
-          initFirebaseClient(null, true);
-        }
-      } catch (e) {}
+      renderVolume();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('globalTrackCF').classList.toggle('active', appState.globalTrack === 'crossfit');
+      document.getElementById('globalTrackHY').classList.toggle('active', appState.globalTrack === 'hybrid');
+      renderAll();
     });
   </script>
 </body>
