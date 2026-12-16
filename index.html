@@ -1508,8 +1508,17 @@
       };
     }
 
-    function getOlyScheme(ctx) {
+    function getOlyScheme(ctx, track) {
       const cyc = getCycleProfile(ctx.cycleNum);
+      if (track === 'hybrid') {
+        if (ctx.phaseType === 'deload') {
+          return { format: 'E90S 9 min · 6x3 @ 65%', note: 'Execució neta, sense fatiga i ritme controlat' };
+        }
+        return {
+          format: 'EMOM 10 min · 3 reps @ 70-78%',
+          note: 'Moviments directes i senzills, sense complexes tècnics ni màxims'
+        };
+      }
       if (ctx.phaseType === 'deload') {
         return { format: 'E75S 10 min · 8x2 @ 65-70%', note: 'Sense touch & go · pausa de 2s en recepció' };
       }
@@ -1590,7 +1599,7 @@
     }
 
     function getRunTargetText(ctx, modeLabel) {
-      const r5kSec = getPrVal('run_5k', 1200); // 20:00 per defecte
+      const r5kSec = getPrVal('run_5k', 1200);
       const paceSecPerKm = r5kSec / 5;
       const paceMin = Math.floor(paceSecPerKm / 60);
       const paceRem = String(Math.round(paceSecPerKm % 60)).padStart(2, '0');
@@ -1652,10 +1661,7 @@
         return [z2, postSupport];
       }
 
-      // 4. Seqüència coherent de 4 sessions principals al llarg de 2 blocs de guàrdia (Bloc A + Bloc B),
-      // indexada per la posició dins de la parella de blocs (0..3) per garantir cobertura completa
-      // fins i tot si hi ha canvis de torn o reajustaments puntuals.
-      const pairSlot = (shift.blockInPair * 2) + (shift.dayIndex === 3 ? 1 : 0); // 0=A_D2, 1=A_D3, 2=B_D2, 3=B_D3
+      const pairSlot = (shift.blockInPair * 2) + (shift.dayIndex === 3 ? 1 : 0);
       const seed = ctx.weekIndex * 4 + pairSlot;
 
       const effPct = Math.min(95, Math.round(ctx.intensityPct * cyc.strFactor));
@@ -1668,18 +1674,39 @@
       const bpKg = round25(getPrVal('bench_press', 125) * ((effPct - 2) / 100));
       const spKg = round25(getPrVal('shoulder_press', 82) * ((effPct - 2) / 100));
 
-      // Càrregues escalades dinàmicament per a metcons/accessoris a partir dels PRs
-      const lightBarKg = round25(pcKg * 0.52);   // ~50-55 kg per metcon dinàmic
-      const medBarKg = round25(pcKg * 0.72);     // ~75 kg per bloc pesat/mitjà
-      const dlMetconKg = round25(dlKg * 0.50);   // ~100 kg per deadlift en metcon
-      const dbSingleKg = round25(spKg * 0.27);   // ~22.5 kg per DB unilateral
-      const dbPairKg = round25(spKg * 0.25);     // ~20-22.5 kg per parella DB
+      const lightBarKg = round25(pcKg * 0.52);
+      const medBarKg = round25(pcKg * 0.72);
+      const dlMetconKg = round25(dlKg * 0.50);
+      const dbSingleKg = round25(spKg * 0.27);
+      const dbPairKg = round25(spKg * 0.25);
 
       const strScheme = getStrengthScheme(ctx);
-      const olyScheme = getOlyScheme(ctx);
+      const olyScheme = getOlyScheme(ctx, track);
 
       if (pairSlot === 0) {
-        // BLOC A · SESSIÓ PRINCIPAL 1: Snatch / Power Snatch + Drill + Metcon Curt / Compromised Run
+        if (track === 'hybrid') {
+          const hyPowerRef = round25(pcKg * Math.min(0.82, (effPct / 100) * 0.95));
+          const shortMetconsHY = [
+            `5 Rondes per temps (descans 2 min):\n• 400m ${getRunTargetText(ctx, 'Carrera')}\n• 15 Wall Balls (9 kg)\n• 12 Alt DB Snatch (${dbSingleKg} kg)`,
+            `4x AMRAP 4 min (descans 90s):\n• 250m SkiErg fort\n• 12 Box Jump Overs\n• 10 DB Thrusters (2x${dbPairKg} kg)`,
+            `EMOM 16 min (4 rondes):\n• Min 1: 15-18 cal Row\n• Min 2: 40m Sandbag / DB Front Rack Carry (2x${dbSingleKg} kg)\n• Min 3: 12 Burpees Over Erg\n• Min 4: Descans`
+          ];
+          return [
+            {
+              tag: `Bloc A · Potència Bàsica (${cyc.name})`,
+              load: `${olyScheme.format} (~${hyPowerRef} kg)`,
+              title: 'Hang Power Clean o KB Swing Pesat',
+              desc: `• Principal: ${olyScheme.format} (~${hyPowerRef} kg).\n• Alternativa senzilla sense barra olímpica: 15 Kettlebell Swings (24-32 kg) cada minut mantenint extensió neta de maluc.`
+            },
+            {
+              tag: 'Metcon Híbrid · Intensitat',
+              load: `8-20 min · ${cyc.focus}`,
+              title: 'Intervals Híbrids de Potència',
+              desc: pickRotated(shortMetconsHY, seed)
+            }
+          ];
+        }
+
         const useSnatch = (ctx.cycleNum === 1 || ctx.cycleNum === 4 || ctx.cycleNum === 5);
         const olyName = useSnatch ? 'Snatch (Arrancada)' : 'Power Snatch';
         const olyRef = useSnatch ? snKg : round25(snKg * 0.92);
@@ -1694,11 +1721,6 @@
           `6x AMRAP 90s (descans 60s):\n• Buy-in: 5 Power Cleans (${medBarKg} kg) + 12 Pull-Ups + 36 DU\n• Temps restant: Max Cal Rem`,
           `Every 4 min x 5 rondes (20 min):\n• 4 Bar Muscle-Ups (o 8 C2B)\n• 8 Thrusters (${lightBarKg} kg)\n• 12 Bar Facing Burpees`
         ];
-        const shortMetconsHY = [
-          `5 Rondes per temps (descans 2 min):\n• 400m ${getRunTargetText(ctx, 'Carrera')}\n• 15 Wall Balls (9 kg)\n• 12 Alt DB Snatch (${dbSingleKg} kg)`,
-          `4x AMRAP 4 min (descans 90s):\n• 250m SkiErg fort\n• 12 Box Jump Overs\n• 10 DB Thrusters (2x${dbPairKg} kg)`,
-          `EMOM 16 min (4 rondes):\n• Min 1: 15-18 cal Row\n• Min 2: 40m Sandbag / DB Front Rack Carry (2x${dbSingleKg} kg)\n• Min 3: 12 Burpees Over Erg\n• Min 4: Descans`
-        ];
         return [
           {
             tag: `Bloc A · Halterofília (${cyc.name})`,
@@ -1707,19 +1729,18 @@
             desc: `• Principal: ${olyScheme.format} (${olyScheme.note}).\n• Drill: ${pickRotated(drills, seed)}.`
           },
           {
-            tag: track === 'hybrid' ? 'Metcon Híbrid · Intensitat' : 'Metcon Curt · Alta Intensitat',
+            tag: 'Metcon Curt · Alta Intensitat',
             load: `8-20 min · ${cyc.focus}`,
-            title: track === 'hybrid' ? 'Intervals Híbrids de Potència' : 'Metcon Post-Halterofília',
-            desc: pickRotated(track === 'hybrid' ? shortMetconsHY : shortMetconsCF, seed)
+            title: 'Metcon Post-Halterofília',
+            desc: pickRotated(shortMetconsCF, seed)
           }
         ];
       }
 
       if (pairSlot === 1) {
-        // BLOC A · SESSIÓ PRINCIPAL 2: Força Tren Inferior + Empenta + Strength Set Accessori
         const isFront = (ctx.cycleNum === 2 || ctx.cycleNum === 3) && (ctx.weekInCycle % 2 === 0);
-        const squatName = isFront ? 'Front Squat' : 'Back Squat';
-        const squatRef = isFront ? fsqKg : sqKg;
+        const squatName = track === 'hybrid' ? 'Back Squat o Goblet/DB Squat' : (isFront ? 'Front Squat' : 'Back Squat');
+        const squatRef = (!isFront || track === 'hybrid') ? sqKg : fsqKg;
         const pressName = (ctx.cycleNum >= 2 && ctx.weekInCycle % 2 === 1) ? 'Push Press' : 'Shoulder Press';
         const pressRef = pressName === 'Push Press' ? round25(spKg * 1.15) : spKg;
 
@@ -1755,22 +1776,38 @@
       }
 
       if (pairSlot === 2) {
-        // BLOC B · SESSIÓ PRINCIPAL 3: Clean & Jerk / Power Clean + Deadlift + Metcon Mitjà
+        const dlReps = ctx.phaseType === 'deload' ? '4x4 @ 65%' : (ctx.phaseType === 'test' ? 'Build to 1RM (15m)' : strScheme.reps);
+        if (track === 'hybrid') {
+          const midMetconsHY = [
+            `4 Rondes per temps:\n• 500m Rem\n• 20m Sandbag / KB Front Rack Walking Lunges (2x${dbPairKg} kg)\n• 15 Burpee Broad Jumps`,
+            `3 Rondes per temps:\n• 800m ${getRunTargetText(ctx, 'Carrera')}\n• 25 Wall Balls (9 kg)\n• 20 Alternating DB Snatch (${dbSingleKg} kg)`,
+            `AMRAP 15 min:\n• 300m SkiErg\n• 15 Kettlebell Swings (32 kg)\n• 15 Box Step-Ups (2x${dbSingleKg} kg)`
+          ];
+          return [
+            {
+              tag: `Bloc B · Força i Tirada (${effPct}%)`,
+              load: `DL ~${dlKg} kg`,
+              title: 'Deadlift + Push Press o KB Clean & Press',
+              desc: `• Deadlift: ${dlReps} (~${dlKg} kg) — sense touch & go, reajustant esquena a cada repetició.\n• Complement senzill: 4x6 Push Press (~${round25(spKg * 1.15)} kg) o KB Clean & Press per mantenir potència de tren superior sense complexitat tècnica.`
+            },
+            {
+              tag: 'Metcon Híbrid · Resistència Muscular',
+              load: `12-18 min · ${cyc.name}`,
+              title: 'Bloc Combinat Ergòmetre + Càrregues',
+              desc: pickRotated(midMetconsHY, seed)
+            }
+          ];
+        }
+
         const useCJ = (ctx.cycleNum === 1 || ctx.cycleNum === 4 || ctx.cycleNum === 5);
         const olyName = useCJ ? 'Clean & Jerk (Dos Temps)' : 'Power Clean';
         const olyRef = useCJ ? cjKg : pcKg;
-        const dlReps = ctx.phaseType === 'deload' ? '4x4 @ 65%' : (ctx.phaseType === 'test' ? 'Build to 1RM (15m)' : strScheme.reps);
 
         const midMetconsCF = [
           `5 RFT:\n• 4 Bar Muscle-Ups (o 6 C2B)\n• 8 DB Box Step Overs (2x${dbSingleKg} kg)\n• 12 Hang Power Snatch (${round25(lightBarKg * 0.8)} kg)`,
           `3 RFT:\n• 400m ${getRunTargetText(ctx, 'Carrera')}\n• 21 Toes-to-Bar\n• 12 Devil Presses (2x${dbSingleKg} kg)`,
           `AMRAP 12-15 min:\n• 7 Hang Power Cleans (${lightBarKg} kg)\n• 7 Front Squats (${lightBarKg} kg)\n• 7 Shoulder-to-Overhead (${lightBarKg} kg)\n• 42 Double Unders`,
           `Per temps (18-15-12-9-6):\n• Deadlifts (${dlMetconKg} kg)\n• DB Box Step Overs (2x${dbSingleKg} kg)\n• Handstand Push-Ups (o Pike/DB Press)`
-        ];
-        const midMetconsHY = [
-          `4 Rondes per temps:\n• 500m Rem\n• 20m Sandbag / KB Front Rack Walking Lunges (2x${dbPairKg} kg)\n• 15 Burpee Broad Jumps`,
-          `3 Rondes per temps:\n• 800m ${getRunTargetText(ctx, 'Carrera')}\n• 25 Wall Balls (9 kg)\n• 20 Alternating DB Snatch (${dbSingleKg} kg)`,
-          `AMRAP 15 min:\n• 300m SkiErg\n• 15 Kettlebell Swings (32 kg)\n• 15 Box Step-Ups (2x${dbSingleKg} kg)`
         ];
         return [
           {
@@ -1780,10 +1817,10 @@
             desc: `• ${olyName}: ${olyScheme.format} (~${olyRef} kg).\n• Deadlift: ${dlReps} (~${dlKg} kg) — sense touch & go, reajustant esquena a cada repetició.`
           },
           {
-            tag: track === 'hybrid' ? 'Metcon Híbrid · Resistència Muscular' : 'Metcon Mitjà · Mixt',
+            tag: 'Metcon Mitjà · Mixt',
             load: `12-18 min · ${cyc.name}`,
-            title: track === 'hybrid' ? 'Bloc Combinat Ergòmetre + Càrregues' : 'Metcon de Densitat Mixta',
-            desc: pickRotated(track === 'hybrid' ? midMetconsHY : midMetconsCF, seed)
+            title: 'Metcon de Densitat Mixta',
+            desc: pickRotated(midMetconsCF, seed)
           }
         ];
       }
@@ -1794,13 +1831,13 @@
           tag: 'Bloc B · Engine (Run / Row / Bike)',
           load: '25-30 min · Intervals Llindar',
           title: 'Intervals d’Engine Aeròbic-Anaeròbic',
-          desc: `• Bloc A: 4x (2 min ràpid / 2 min suau) en ${getRunTargetText(ctx, 'Carrera o Rem')} · 3 min descans.\n• Bloc B: 3x (5 min a ritme sostingut 80-85% / 90s descans).\n• Accessori KB: 3 rondes NFT de 10 KB Sumo DL + 10 KB Hang Clean & Jerk + 45s Hollow Hold.`
+          desc: `• Bloc A: 4x (2 min ràpid / 2 min suau) en ${getRunTargetText(ctx, 'Carrera o Rem')} · 3 min descans.\n• Bloc B: 3x (5 min a ritme sostingut 80-85% / 90s descans).\n• Accessori KB: 3 rondes NFT de 10 KB Sumo DL + 10 KB Clean & Press + 45s Hollow Hold.`
         },
         {
           tag: 'Bloc B · Long Metcon (20-25 min)',
           load: 'AMRAP / Chipper Llarg',
           title: 'Resistència Mixta de Llarga Durada',
-          desc: `• 6x AMRAP 4 min (descans 1 min entre blocs, rotant A/B/C):\n  A) 15 cal Rem + 12 Wall Balls + 9 Power Cleans (${round25(lightBarKg * 0.85)} kg)\n  B) 15 cal Rem + 12 Pull-Ups + 9 Overhead Squats (${round25(lightBarKg * 0.8)} kg)\n  C) 15 cal Rem + 12 Box Jumps + 10 STOH (${round25(lightBarKg * 0.85)} kg)`
+          desc: `• 6x AMRAP 4 min (descans 1 min entre blocs, rotant A/B/C):\n  A) 15 cal Rem + 12 Wall Balls + 10 KB Swings (32 kg)\n  B) 15 cal Rem + 12 Pull-Ups + 10 DB Thrusters (2x${dbPairKg} kg)\n  C) 15 cal Rem + 12 Box Jumps + 10 Push Press (${round25(lightBarKg * 0.85)} kg)`
         },
         {
           tag: 'Bloc B · Engine & Hyrox Conditioning',
