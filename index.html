@@ -1073,35 +1073,41 @@
             <div class="m3-card" id="cardFirebaseSync">
                 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
                     <h2 style="margin:0; font-size:16px; font-weight:800;">☁ Sincronització Firebase Cloud Firestore</h2>
-                    <span id="fbStatusBadge" class="m3-badge badge-secondary">Sense configurar</span>
+                    <span id="fbStatusBadge" class="m3-badge badge-primary">Projecte flama-7f1f2 llest</span>
                 </div>
                 <p style="margin:0 0 12px 0; font-size:12px; color:var(--md-on-surface-variant);">
-                    L'app carrega sempre de forma instantània en local i sincronitza en segon pla amb el teu projecte Firebase quan hi ha connexió.
+                    El projecte <strong>flama-7f1f2</strong> ja està preconfigurat. Només has d'iniciar sessió amb el teu compte de Google per sincronitzar automàticament entre mòbil, tablet i ordinador.
                 </p>
 
-                <div style="margin-bottom:10px;">
-                    <label class="field-label" for="txtFirebaseConfig">Enganxa l'objecte firebaseConfig (JS o JSON)</label>
-                    <textarea id="txtFirebaseConfig" rows="4" class="w-full mono" style="font-size:11.5px;" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", ... };'></textarea>
-                </div>
-
-                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-                    <button type="button" class="btn-filled" onclick="saveFirebaseConfigFromUI()">✓ Desar Configuració i Connectar</button>
-                    <button type="button" class="btn-outlined" onclick="clearFirebaseConfig()">Esborrar Configuració</button>
-                </div>
-
-                <div id="boxFirebaseAuth" class="m3-inner hidden">
-                    <div id="fbUserInfo" style="font-size:12.5px; margin-bottom:10px;">Estat: No autenticat</div>
-                    <div id="fbLoggedOutActions" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-                        <button type="button" class="btn-primary-tonal" onclick="fbSignInGoogle()">🔑 Iniciar sessió amb Google</button>
-                        <input type="email" id="inpFbEmail" placeholder="Correu electrònic" style="font-size:12px;">
-                        <input type="password" id="inpFbPass" placeholder="Contrasenya" style="font-size:12px;">
-                        <button type="button" class="btn-tonal" onclick="fbSignInEmail()">Entrar amb Correu</button>
+                <div id="boxFirebaseAuth" class="m3-inner" style="margin-bottom:12px;">
+                    <div id="fbUserInfo" style="font-size:12.5px; font-weight:700; margin-bottom:10px;">Projecte vinculat: flama-7f1f2 · Pendent d'iniciar sessió</div>
+                    <div id="fbLoggedOutActions" style="display:flex; flex-direction:column; gap:10px;">
+                        <button type="button" class="btn-filled w-full" style="padding:12px 16px; font-size:13.5px;" onclick="fbSignInGoogle()">🔑 Iniciar sessió amb Google</button>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding-top:8px; border-top:1px solid var(--md-outline-variant);">
+                            <input type="email" id="inpFbEmail" placeholder="Correu electrònic" style="font-size:12px; flex:1; min-width:140px;">
+                            <input type="password" id="inpFbPass" placeholder="Contrasenya" style="font-size:12px; flex:1; min-width:120px;">
+                            <button type="button" class="btn-tonal" onclick="fbSignInEmail()">Entrar amb Correu</button>
+                        </div>
                     </div>
                     <div id="fbLoggedInActions" class="hidden" style="display:flex; flex-wrap:wrap; gap:8px;">
-                        <button type="button" class="btn-tertiary-tonal" onclick="fbForceSyncNow()">↻ Sincronitzar Ara</button>
+                        <button type="button" class="btn-tertiary-tonal" onclick="fbForceSyncNow()">↻ Sincronitzar ara</button>
                         <button type="button" class="btn-outlined" onclick="fbSignOut()">Tancar Sessió</button>
                     </div>
                 </div>
+
+                <details id="detailsFirebaseAdvanced" class="m3-inner" style="margin-bottom:0;">
+                    <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--md-on-surface-variant); user-select:none;">
+                        ⚙ Configuració avançada (Projecte flama-7f1f2)
+                    </summary>
+                    <div style="margin-top:10px;">
+                        <label class="field-label" for="txtFirebaseConfig">Objecte firebaseConfig actiu (JS o JSON)</label>
+                        <textarea id="txtFirebaseConfig" rows="5" class="w-full mono" style="font-size:11.5px;"></textarea>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                            <button type="button" class="btn-primary-tonal" onclick="saveFirebaseConfigFromUI()">✓ Desar Configuració Personalitzada</button>
+                            <button type="button" class="btn-outlined" onclick="resetFirebaseConfigToDefault()">↺ Restaurar valors per defecte (flama-7f1f2)</button>
+                        </div>
+                    </div>
+                </details>
             </div>
         </section>
 
@@ -1381,6 +1387,16 @@
         const THEME_KEY = 'crossfit_theme_m3';
         const FB_CFG_KEY = 'crossfit_firebase_cfg';
         const ANCHOR_DATE_STR = '2027-01-03'; // Dia 0 = Diumenge 03/01/2027 (Guàrdia 24h)
+
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCZebdg0v4fRLEr93PmlswXUWQo7ZhZJPw",
+            authDomain: "flama-7f1f2.firebaseapp.com",
+            projectId: "flama-7f1f2",
+            storageBucket: "flama-7f1f2.firebasestorage.app",
+            messagingSenderId: "159018077686",
+            appId: "1:159018077686:web:c953c31b5bcc37c5bc0bd7",
+            measurementId: "G-LR7TY0J8V1"
+        };
 
         const DEFAULT_CORE_MARKS = {
             backSquat: 160,
@@ -3390,25 +3406,33 @@
 
         function renderBackupView() {
             const cfgTxt = document.getElementById('txtFirebaseConfig');
-            if (cfgTxt && fbCtx.config && !cfgTxt.value) {
+            if (cfgTxt && fbCtx.config) {
                 cfgTxt.value = JSON.stringify(fbCtx.config, null, 2);
             }
             updateFirebaseUIStatus();
         }
 
-        // Non-blocking Firebase Background Engine
+        // Non-blocking Firebase Background Engine (preconfigured with flama-7f1f2)
         const fbCtx = {
-            config: null,
+            config: Object.assign({}, DEFAULT_FIREBASE_CONFIG),
+            isCustomConfig: false,
             loaded: false,
             app: null,
             auth: null,
             db: null,
-            user: null
+            user: null,
+            lastUpdatedAt: localStorage.getItem('crossfit_local_updated_at') || ''
         };
 
         try {
             const savedFb = localStorage.getItem(FB_CFG_KEY);
-            if (savedFb) fbCtx.config = JSON.parse(savedFb);
+            if (savedFb) {
+                const parsedFb = JSON.parse(savedFb);
+                if (parsedFb && parsedFb.apiKey && parsedFb.projectId) {
+                    fbCtx.config = parsedFb;
+                    fbCtx.isCustomConfig = true;
+                }
+            }
         } catch (e) {}
 
         window.jumpToFirebaseConfig = function() {
@@ -3440,21 +3464,23 @@
                     return showToast('⚠️ Configuració Firebase incompleta');
                 }
                 fbCtx.config = cfg;
+                fbCtx.isCustomConfig = true;
                 localStorage.setItem(FB_CFG_KEY, JSON.stringify(cfg));
-                showToast('✓ Configuració Firebase desada. Connectant...');
+                showToast('✓ Configuració personalitzada desada. Reinicia la pàgina si has canviat de projecte.');
                 bootFirebaseAsync();
             } catch (e) {
                 showToast('⚠️ No s\'ha pogut interpretar el bloc firebaseConfig');
             }
         };
 
-        window.clearFirebaseConfig = function() {
-            fbCtx.config = null;
-            fbCtx.user = null;
+        window.resetFirebaseConfigToDefault = function() {
+            fbCtx.config = Object.assign({}, DEFAULT_FIREBASE_CONFIG);
+            fbCtx.isCustomConfig = false;
             localStorage.removeItem(FB_CFG_KEY);
-            document.getElementById('txtFirebaseConfig').value = '';
+            const cfgTxt = document.getElementById('txtFirebaseConfig');
+            if (cfgTxt) cfgTxt.value = JSON.stringify(fbCtx.config, null, 2);
             updateFirebaseUIStatus();
-            showToast('Configuració Firebase eliminada');
+            showToast('↺ Restaurada la configuració per defecte (flama-7f1f2)');
         };
 
         function updateFirebaseUIStatus() {
@@ -3464,25 +3490,19 @@
             const userInfo = document.getElementById('fbUserInfo');
             const outActions = document.getElementById('fbLoggedOutActions');
             const inActions = document.getElementById('fbLoggedInActions');
-
-            if (!fbCtx.config) {
-                if (pill) pill.textContent = '☁ Local';
-                if (badge) { badge.className = 'm3-badge badge-secondary'; badge.textContent = 'Sense configurar'; }
-                if (authBox) authBox.classList.add('hidden');
-                return;
-            }
+            const projId = (fbCtx.config && fbCtx.config.projectId) ? fbCtx.config.projectId : 'flama-7f1f2';
 
             if (authBox) authBox.classList.remove('hidden');
             if (fbCtx.user) {
                 if (pill) pill.textContent = '☁ Connectat';
-                if (badge) { badge.className = 'm3-badge badge-tertiary'; badge.textContent = 'Sincronitzat'; }
-                if (userInfo) userInfo.textContent = `Sessió activa: ${fbCtx.user.email || fbCtx.user.uid}`;
+                if (badge) { badge.className = 'm3-badge badge-tertiary'; badge.textContent = `Sincronitzat · ${projId}`; }
+                if (userInfo) userInfo.textContent = `Sessió activa: ${fbCtx.user.email || fbCtx.user.uid} (${projId})`;
                 if (outActions) outActions.classList.add('hidden');
                 if (inActions) inActions.classList.remove('hidden');
             } else {
-                if (pill) pill.textContent = '☁ Llest';
-                if (badge) { badge.className = 'm3-badge badge-amber'; badge.textContent = 'Pendent d\'iniciar sessió'; }
-                if (userInfo) userInfo.textContent = 'Projecte vinculat: ' + fbCtx.config.projectId;
+                if (pill) pill.textContent = '☁ Núvol';
+                if (badge) { badge.className = 'm3-badge badge-primary'; badge.textContent = `Projecte ${projId} llest`; }
+                if (userInfo) userInfo.textContent = `Projecte vinculat: ${projId} · Pendent d'iniciar sessió`;
                 if (outActions) outActions.classList.remove('hidden');
                 if (inActions) inActions.classList.add('hidden');
             }
@@ -3501,7 +3521,7 @@
         }
 
         async function bootFirebaseAsync() {
-            if (!fbCtx.config) return;
+            if (!fbCtx.config) fbCtx.config = Object.assign({}, DEFAULT_FIREBASE_CONFIG);
             updateFirebaseUIStatus();
             try {
                 await loadScriptDynamic('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
@@ -3530,16 +3550,17 @@
 
         window.fbSignInGoogle = async function() {
             if (!fbCtx.auth) await bootFirebaseAsync();
-            if (!fbCtx.auth) return showToast('⚠️ SDK Firebase no disponible offline');
+            if (!fbCtx.auth) return showToast('⚠️ SDK Firebase no disponible sense connexió a internet');
             try {
                 const provider = new firebase.auth.GoogleAuthProvider();
                 await fbCtx.auth.signInWithPopup(provider);
+                showToast('✓ Sessió iniciada amb Google');
             } catch (e) {
                 try {
                     const provider = new firebase.auth.GoogleAuthProvider();
                     await fbCtx.auth.signInWithRedirect(provider);
                 } catch (err) {
-                    showToast('⚠️ Error d\'autenticació Google');
+                    showToast('⚠️ Error d\'autenticació Google: ' + (err && err.message ? err.message : 'revisa el domini autoritzat'));
                 }
             }
         };
@@ -3552,21 +3573,28 @@
             if (!email || !pass) return showToast('⚠️ Introdueix correu i contrasenya');
             try {
                 await fbCtx.auth.signInWithEmailAndPassword(email, pass);
+                showToast('✓ Sessió iniciada');
             } catch (e) {
                 showToast('⚠️ Credencials incorrectes');
             }
         };
 
         window.fbSignOut = async function() {
-            if (fbCtx.auth) await fbCtx.auth.signOut();
+            if (fbCtx.auth) {
+                await fbCtx.auth.signOut();
+                showToast('Sessió tancada');
+            }
         };
 
         async function fbPushState() {
             if (!fbCtx.user || !fbCtx.db) return;
             try {
+                const nowIso = new Date().toISOString();
+                fbCtx.lastUpdatedAt = nowIso;
+                try { localStorage.setItem('crossfit_local_updated_at', nowIso); } catch (e) {}
                 await fbCtx.db.collection('users').doc(fbCtx.user.uid).collection('appData').doc('main').set({
                     payload: JSON.stringify(state),
-                    updatedAt: new Date().toISOString()
+                    updatedAt: nowIso
                 }, { merge: true });
             } catch (e) {}
         }
@@ -3576,14 +3604,48 @@
             try {
                 const snap = await fbCtx.db.collection('users').doc(fbCtx.user.uid).collection('appData').doc('main').get();
                 if (snap.exists && snap.data() && snap.data().payload) {
-                    const rem = sanitizeState(JSON.parse(snap.data().payload));
+                    const data = snap.data();
+                    const rem = sanitizeState(JSON.parse(data.payload));
+                    const remTs = data.updatedAt || '';
+                    const locTs = fbCtx.lastUpdatedAt || '';
+
+                    // Merge logs, fatigue, adjustments & dayTracks intelligently
                     state.logs = Object.assign({}, rem.logs, state.logs);
                     state.fatigue = Object.assign({}, rem.fatigue, state.fatigue);
                     state.adjustments = Object.assign({}, rem.adjustments, state.adjustments);
                     state.dayTracks = Object.assign({}, rem.dayTracks, state.dayTracks);
-                    if (rem.programPause && !state.programPause) state.programPause = rem.programPause;
+
+                    // Merge PR movements & records
+                    rem.movements.forEach(rMov => {
+                        const lMov = state.movements.find(m => m.id === rMov.id || m.name === rMov.name);
+                        if (!lMov) {
+                            state.movements.push(rMov);
+                        } else {
+                            rMov.records.forEach(rr => {
+                                if (!lMov.records.some(lr => lr.date === rr.date && lr.value === rr.value)) {
+                                    lMov.records.push(rr);
+                                }
+                            });
+                        }
+                    });
+                    syncCoreMarksFromMovements(state);
+
+                    // Take newer scalar settings if remote timestamp is more recent
+                    if (remTs && (!locTs || remTs > locTs)) {
+                        state.bodyWeight = rem.bodyWeight;
+                        state.birthYear = rem.birthYear;
+                        state.activeTrack = rem.activeTrack;
+                        state.shiftHistory = rem.shiftHistory;
+                        state.programPause = rem.programPause;
+                        fbCtx.lastUpdatedAt = remTs;
+                        try { localStorage.setItem('crossfit_local_updated_at', remTs); } catch (e) {}
+                    }
+
                     saveState(true);
-                    renderTodayView();
+                    updateHeaderChrome();
+                    if (state.activeTab === 'today') renderTodayView();
+                    else if (state.activeTab === 'calendar') renderCalendarView();
+                    else if (state.activeTab === 'prs') renderPRsView();
                 } else {
                     await fbPushState();
                 }
@@ -3591,9 +3653,9 @@
         }
 
         window.fbForceSyncNow = async function() {
-            await fbPushState();
             await fbPullState();
-            showToast('☁ Sincronització completada');
+            await fbPushState();
+            showToast('☁ Sincronització bidireccional completada');
         };
 
         // ---------------------------------------------------------------------
@@ -3602,6 +3664,7 @@
         function initApp() {
             initTheme();
             updateHeaderChrome();
+            updateFirebaseUIStatus();
             switchTab(state.activeTab || 'today');
         }
 
@@ -3612,9 +3675,7 @@
         }
 
         window.addEventListener('load', function() {
-            if (fbCtx.config) {
-                setTimeout(bootFirebaseAsync, 400);
-            }
+            setTimeout(bootFirebaseAsync, 350);
         });
     </script>
 </body>
