@@ -389,12 +389,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .nav-icon {
-      padding: 3px 16px;
-      border-radius: var(--radius-full);
-      font-size: 1.05rem;
-      transition: background 0.15s;
-    }
+    .nav-icon { padding: 3px 16px; border-radius: var(--radius-full); font-size: 1.05rem; transition: background 0.15s; }
     .nav-item.active { color: var(--md-sys-color-on-surface); font-weight: 700; }
     .nav-item.active .nav-icon { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 
@@ -404,6 +399,7 @@
       inset: 0;
       z-index: 100;
       background: rgba(0, 0, 0, 0.52);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -446,6 +442,7 @@
       max-width: 90vw;
       text-align: center;
       box-shadow: var(--elevation-2);
+      pointer-events: none;
     }
     .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
     .small-note { font-size: 0.76rem; color: var(--md-sys-color-on-surface-variant); }
@@ -557,13 +554,11 @@
           </div>
           <button type="button" class="icon-btn" onclick="changeCalMonth(1)">›</button>
         </div>
-
         <div class="cal-grid" style="margin-bottom:4px;">
           <div class="cal-dow">Dl</div><div class="cal-dow">Dt</div><div class="cal-dow">Dc</div>
           <div class="cal-dow">Dj</div><div class="cal-dow">Dv</div><div class="cal-dow">Ds</div><div class="cal-dow">Dg</div>
         </div>
         <div class="cal-grid" id="calDaysGrid"></div>
-
         <div class="pill-row" style="margin-top:12px; justify-content:center;">
           <span class="small-note"><span class="dot dot-guard" style="display:inline-block;"></span> Guàrdia 24h</span>
           <span class="small-note"><span class="dot dot-post" style="display:inline-block;"></span> Post-Guàrdia</span>
@@ -610,7 +605,6 @@
           <div>
             <div class="card-title">☁ Sincronització Firebase Cloud</div>
             <div class="card-subtitle" id="cloudStatusText">Mode local actiu (sense sessió iniciada)</div>
-            <div class="small-note" id="cloudPersistenceStatus" style="margin-top:2px;">Persistència: LOCAL (es manté entre recàrregues)</div>
           </div>
         </div>
 
@@ -682,7 +676,7 @@
   </nav>
 
   <!-- MODAL: MACROCYCLES -->
-  <div class="modal-backdrop" id="modalMacro" style="display:none;" onclick="backdropClose(event, 'modalMacro')">
+  <div class="modal-backdrop" id="modalMacro" onclick="backdropClose(event, 'modalMacro')">
     <div class="modal-card">
       <div class="modal-head">
         <div class="modal-title">✦ Estructura Anual (48 Setmanes · 4 Macrocicles)</div>
@@ -699,7 +693,7 @@
       <div class="w-block">
         <div class="w-block-tag">Cicle 2 · Setmanes 13–24</div>
         <div class="w-block-title">Força Màxima i Potència Específica</div>
-        <div class="w-block-desc">Progressió en onades (80–90% 1RM), transferència a potència (Olímpics en CrossFit / Sled & Carries en Híbrid) i intervals llargs al llindar.</div>
+        <div class="w-block-desc">Progressió en onades (80–90% 1RM), transferència a potència (Olímpics en CrossFit / Sled &amp; Carries en Híbrid) i intervals llargs al llindar.</div>
       </div>
       <div class="w-block block-hy">
         <div class="w-block-tag">Cicle 3 · Setmanes 25–36</div>
@@ -714,13 +708,21 @@
     </div>
   </div>
 
-  <!-- MODAL: SHIFT CADENCE -->
-  <div class="modal-backdrop" id="modalShift" style="display:none;" onclick="backdropClose(event, 'modalShift')">
+  <!-- MODAL: SHIFT CADENCE & PROGRAM START -->
+  <div class="modal-backdrop" id="modalShift" onclick="backdropClose(event, 'modalShift')">
     <div class="modal-card">
       <div class="modal-head">
-        <div class="modal-title">⚙ Configuració de Guàrdies 24h</div>
+        <div class="modal-title">⚙ Configuració de Guàrdies 24h i Cicle</div>
         <button type="button" class="icon-btn" onclick="closeModal('modalShift')">✕</button>
       </div>
+      <div class="form-group">
+        <label class="form-label" for="shiftProgramStartInput">Data d'inici del programa (Any 1 · Setmana 1):</label>
+        <div style="display:flex; gap:8px;">
+          <input type="date" id="shiftProgramStartInput" class="form-control" />
+          <button type="button" class="btn btn-tonal btn-sm" onclick="saveProgramStartFromShiftModal()">Desar inici</button>
+        </div>
+      </div>
+      <div class="divider"></div>
       <p class="small-note" style="margin-bottom:10px;">
         Defineix un dia de guàrdia de referència i la cadència. Pots afegir canvis amb data efectiva sense alterar l'historial passat.
       </p>
@@ -747,7 +749,7 @@
   </div>
 
   <!-- MODAL: NO PUC ENTRENAR -->
-  <div class="modal-backdrop" id="modalAdjust" style="display:none;" onclick="backdropClose(event, 'modalAdjust')">
+  <div class="modal-backdrop" id="modalAdjust" onclick="backdropClose(event, 'modalAdjust')">
     <div class="modal-card">
       <div class="modal-head">
         <div class="modal-title">⏸ Reajustar dia no entrenat</div>
@@ -774,7 +776,7 @@
   </div>
 
   <!-- MODAL: PAUSAR PROGRAMA -->
-  <div class="modal-backdrop" id="modalPauseProgram" style="display:none;" onclick="backdropClose(event, 'modalPauseProgram')">
+  <div class="modal-backdrop" id="modalPauseProgram" onclick="backdropClose(event, 'modalPauseProgram')">
     <div class="modal-card">
       <div class="modal-head">
         <div class="modal-title">⏸ Pausar programa d'entrenament</div>
@@ -813,7 +815,7 @@
   </div>
 
   <!-- MODAL: PROFILE -->
-  <div class="modal-backdrop" id="modalProfile" style="display:none;" onclick="backdropClose(event, 'modalProfile')">
+  <div class="modal-backdrop" id="modalProfile" onclick="backdropClose(event, 'modalProfile')">
     <div class="modal-card">
       <div class="modal-head">
         <div class="modal-title">👤 Perfil Biomètric</div>
@@ -838,7 +840,7 @@
   </div>
 
   <!-- MODAL: UPDATE PR -->
-  <div class="modal-backdrop" id="modalPrDetail" style="display:none;" onclick="backdropClose(event, 'modalPrDetail')">
+  <div class="modal-backdrop" id="modalPrDetail" onclick="backdropClose(event, 'modalPrDetail')">
     <div class="modal-card">
       <div class="modal-head">
         <div class="modal-title" id="prModalTitle">Actualitzar PR</div>
@@ -863,7 +865,7 @@
   </div>
 
   <!-- MODAL: ADD MOVEMENT -->
-  <div class="modal-backdrop" id="modalAddMovement" style="display:none;" onclick="backdropClose(event, 'modalAddMovement')">
+  <div class="modal-backdrop" id="modalAddMovement" onclick="backdropClose(event, 'modalAddMovement')">
     <div class="modal-card">
       <div class="modal-head">
         <div class="modal-title">+ Afegir nou exercici al catàleg</div>
@@ -905,8 +907,9 @@
   <script>
     /* =========================================================
        CONSTANTS & DEFAULT FIREBASE CONFIG (flama-7f1f2)
-    ========================================================= */
+       ========================================================= */
     const STORAGE_KEY = 'flama_hibrid_v4';
+    const AUTH_HINT_KEY = 'flama_google_session_hint';
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCZebdg0v4fRLEr93PmlswXUWQo7ZhZJPw",
       authDomain: "flama-7f1f2.firebaseapp.com",
@@ -933,39 +936,52 @@
     ];
 
     /* =========================================================
-       DATE HELPERS (LOCAL TIMEZONE SAFE)
-    ========================================================= */
+       DATE HELPERS (LOCAL TIMEZONE SAFE & VALIDATED)
+       ========================================================= */
+    function isValidYMD(ymd) {
+      return typeof ymd === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(ymd);
+    }
+
     function toYMD(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
+      const dt = (dateObj instanceof Date && !isNaN(dateObj.getTime())) ? dateObj : new Date();
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
     }
 
     function parseYMD(ymd) {
+      if (!isValidYMD(ymd)) return new Date();
       const [y, m, d] = ymd.split('-').map(Number);
-      return new Date(y, m - 1, d, 12, 0, 0);
+      const dt = new Date(y, m - 1, d, 12, 0, 0);
+      return isNaN(dt.getTime()) ? new Date() : dt;
     }
 
     function addDaysYMD(ymd, delta) {
       const dt = parseYMD(ymd);
-      dt.setDate(dt.getDate() + delta);
+      dt.setDate(dt.getDate() + (Number(delta) || 0));
       return toYMD(dt);
     }
 
     function diffDaysYMD(startYmd, endYmd) {
       const a = parseYMD(startYmd);
       const b = parseYMD(endYmd);
-      return Math.round((b - a) / 86400000);
+      const diff = Math.round((b - a) / 86400000);
+      return Number.isFinite(diff) ? diff : 0;
     }
 
     function formatDateCatalan(ymd) {
       const dt = parseYMD(ymd);
-      return dt.toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      return dt.toLocaleDateString('ca-ES', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
     }
 
     function formatSeconds(sec) {
-      const s = Math.round(sec);
+      const s = Math.max(0, Math.round(Number(sec) || 0));
       const mins = Math.floor(s / 60);
       const rem = String(s % 60).padStart(2, '0');
       return `${mins}:${rem}`;
@@ -973,13 +989,17 @@
 
     /* =========================================================
        STATE MANAGEMENT & SANITIZATION
-    ========================================================= */
+       ========================================================= */
     function sanitizeState(raw) {
-      const today = toYMD(new Date());
+      const defaultStart = toYMD(new Date());
       const base = {
         updatedAt: Date.now(),
         globalTrack: 'crossfit',
-        profile: { weight: 83, birthYear: 1982, programStart: '2026-01-05' },
+        profile: {
+          weight: 83,
+          birthYear: 1982,
+          programStart: defaultStart
+        },
         shiftHistory: [
           { effectiveDate: '2026-01-01', pattern: '1-3' }
         ],
@@ -990,25 +1010,33 @@
         pauses: [],
         movements: JSON.parse(JSON.stringify(DEFAULT_MOVEMENTS))
       };
-
       if (!raw || typeof raw !== 'object') return base;
-      base.updatedAt = raw.updatedAt || Date.now();
+
+      base.updatedAt = Number(raw.updatedAt) || Date.now();
       base.globalTrack = (raw.globalTrack === 'hybrid') ? 'hybrid' : 'crossfit';
-      if (raw.profile) {
+
+      if (raw.profile && typeof raw.profile === 'object') {
         base.profile.weight = Number(raw.profile.weight) || 83;
         base.profile.birthYear = Number(raw.profile.birthYear) || 1982;
-        base.profile.programStart = raw.profile.programStart || '2026-01-05';
+        base.profile.programStart = isValidYMD(raw.profile.programStart) ? raw.profile.programStart : defaultStart;
       }
+
       if (Array.isArray(raw.shiftHistory) && raw.shiftHistory.length > 0) {
-        base.shiftHistory = raw.shiftHistory.slice().sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+        const cleanRules = raw.shiftHistory
+          .filter(r => r && isValidYMD(r.effectiveDate) && typeof r.pattern === 'string')
+          .sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+        if (cleanRules.length > 0) base.shiftHistory = cleanRules;
       }
+
       if (raw.logs && typeof raw.logs === 'object') base.logs = raw.logs;
       if (raw.fatigue && typeof raw.fatigue === 'object') base.fatigue = raw.fatigue;
       if (raw.dayTracks && typeof raw.dayTracks === 'object') base.dayTracks = raw.dayTracks;
       if (raw.adjustments && typeof raw.adjustments === 'object') base.adjustments = raw.adjustments;
-      if (Array.isArray(raw.pauses)) base.pauses = raw.pauses;
+      if (Array.isArray(raw.pauses)) {
+        base.pauses = raw.pauses.filter(p => p && isValidYMD(p.startDate) && isValidYMD(p.resumeDate));
+      }
       if (Array.isArray(raw.movements) && raw.movements.length > 0) {
-        base.movements = raw.movements;
+        base.movements = raw.movements.filter(m => m && m.id && m.name);
       }
       return base;
     }
@@ -1031,7 +1059,9 @@
 
     function saveState(skipCloud) {
       appState.updatedAt = Date.now();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
       if (!skipCloud && fbUser && fbDb) {
         pushToCloud();
       }
@@ -1048,16 +1078,18 @@
 
     /* =========================================================
        SHIFT & PAUSE ENGINE
-    ========================================================= */
+       ========================================================= */
     function getShiftInfo(ymd) {
       const rules = appState.shiftHistory.slice().sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
-      let activeRule = rules[0];
+      let activeRule = rules[0] || { effectiveDate: '2026-01-01', pattern: '1-3' };
       for (const r of rules) {
         if (r.effectiveDate <= ymd) activeRule = r;
         else break;
       }
-      const parts = activeRule.pattern.split('-').map(Number);
-      const cycleLen = (parts[0] || 1) + (parts[1] || 3);
+      const parts = String(activeRule.pattern || '1-3').split('-').map(Number);
+      const onDays = Math.max(1, parts[0] || 1);
+      const offDays = Math.max(1, parts[1] || 3);
+      const cycleLen = onDays + offDays;
       const diff = diffDaysYMD(activeRule.effectiveDate, ymd);
       const mod = ((diff % cycleLen) + cycleLen) % cycleLen;
 
@@ -1076,7 +1108,7 @@
     function getCumulativeOffset(ymd) {
       let offset = 0;
       for (const [d, adj] of Object.entries(appState.adjustments)) {
-        if (d < ymd && adj.strategy === 'cascade') offset -= 1;
+        if (d < ymd && adj && adj.strategy === 'cascade') offset -= 1;
       }
       for (const p of appState.pauses) {
         if (p.strategy === 'shift') {
@@ -1102,17 +1134,16 @@
 
     /* =========================================================
        PERIODIZATION & DUAL WORKOUT GENERATOR
-    ========================================================= */
+       ========================================================= */
     function getProgramContext(ymd) {
       const offsetDays = getCumulativeOffset(ymd);
       const effectiveYmd = addDaysYMD(ymd, offsetDays);
       const totalDays = Math.max(0, diffDaysYMD(appState.profile.programStart, effectiveYmd));
       const totalWeeks = Math.floor(totalDays / 7);
-
       const yearNum = Math.floor(totalWeeks / 48) + 1;
-      const weekOfYear = (totalWeeks % 48) + 1; // 1..48
-      const cycleNum = Math.floor((weekOfYear - 1) / 12) + 1; // 1..4
-      const weekInCycle = ((weekOfYear - 1) % 12) + 1; // 1..12
+      const weekOfYear = (totalWeeks % 48) + 1;
+      const cycleNum = Math.floor((weekOfYear - 1) / 12) + 1;
+      const weekInCycle = ((weekOfYear - 1) % 12) + 1;
 
       const cycleNames = [
         'Base Estructural i Aeròbica',
@@ -1155,7 +1186,7 @@
         weekOfYear,
         cycleNum,
         weekInCycle,
-        cycleName: cycleNames[cycleNum - 1],
+        cycleName: cycleNames[cycleNum - 1] || cycleNames[0],
         phaseType,
         phaseLabel,
         intensityPct: Math.min(95, Math.round(intensityPct))
@@ -1164,7 +1195,7 @@
 
     function getPrVal(id, fallback) {
       const m = appState.movements.find(x => x.id === id);
-      return m ? Number(m.value) : fallback;
+      return m ? (Number(m.value) || fallback) : fallback;
     }
 
     function round25(kg) {
@@ -1200,7 +1231,6 @@
       const pu = getPrVal('weighted_pullup', 64);
       const pct = ctx.intensityPct / 100;
 
-      // POST-GUARDIA (Day 1 after guard)
       if (shift.type === 'post') {
         const fatigue = appState.fatigue[ymd] || 'normal';
         if (fatigue === 'hard') {
@@ -1212,27 +1242,22 @@
           }];
         }
         if (track === 'hybrid') {
-          return [
-            {
-              tag: 'Motor Aeròbic · Zona 2',
-              load: '40 min · RPE 6',
-              title: 'Base Aeròbica + Estabilitat de Core',
-              desc: '• 35 min carrera suau o SkiErg/Rem @ 135-145 bpm.\n• 3 rondes sense pressa: 40m Farmer Carry (2x24 kg) + 45s Plank + 15 Band Pull-Aparts.'
-            }
-          ];
+          return [{
+            tag: 'Motor Aeròbic · Zona 2',
+            load: '40 min · RPE 6',
+            title: 'Base Aeròbica + Estabilitat de Core',
+            desc: '• 35 min carrera suau o SkiErg/Rem @ 135-145 bpm.\n• 3 rondes sense pressa: 40m Farmer Carry (2x24 kg) + 45s Plank + 15 Band Pull-Aparts.'
+          }];
         }
-        return [
-          {
-            tag: 'Aeròbic + Tècnica Lleugera',
-            load: '35-40 min · RPE 6',
-            title: 'Post-Guàrdia: Flux Aeròbic i Gimnàstics',
-            desc: '• 25 min Rem / BikeErg @ Zona 2 (135-145 bpm).\n• 12 min EMOM tècnic: Min 1: 3-4 Strict Pull-Ups controlats · Min 2: 20s Handstand Hold · Min 3: 10 Cossack Squats.'
-          }
-        ];
+        return [{
+          tag: 'Aeròbic + Tècnica Lleugera',
+          load: '35-40 min · RPE 6',
+          title: 'Post-Guàrdia: Flux Aeròbic i Gimnàstics',
+          desc: '• 25 min Rem / BikeErg @ Zona 2 (135-145 bpm).\n• 12 min EMOM tècnic:\n  Min 1: 3-4 Strict Pull-Ups controlats\n  Min 2: 20s Handstand Hold\n  Min 3: 10 Cossack Squats.'
+        }];
       }
 
-      // TRAINING DAYS (Descans 2, 3, 4)
-      const dayIdx = shift.dayIndex; // 2, 3, 4...
+      const dayIdx = shift.dayIndex;
 
       if (track === 'crossfit') {
         if (dayIdx === 2) {
@@ -1244,7 +1269,7 @@
               tag: 'Bloc A · Força Tren Inferior',
               load: `${setsReps} @ ${sqLoad} kg (${ctx.intensityPct}%)`,
               title: 'Back Squat',
-              desc: `Descans 2:30-3 min entre sèries. Baixada controlada (2s) i pujada explosiva.`
+              desc: 'Descans 2:30-3 min entre sèries. Baixada controlada (2s) i pujada explosiva.'
             },
             {
               tag: 'Bloc B · Empenta i Tracció',
@@ -1262,7 +1287,6 @@
             }
           ];
         }
-
         if (dayIdx === 3) {
           const olyName = ctx.weekOfYear % 2 === 1 ? 'Snatch (Arrancada)' : 'Clean & Jerk (Dos Temps)';
           const olyRef = ctx.weekOfYear % 2 === 1 ? sn : cj;
@@ -1279,7 +1303,7 @@
               tag: 'Bloc B · Cadena Posterior',
               load: `3x5 @ ${dlLoad} kg`,
               title: 'Deadlift (Pes Mort)',
-              desc: `Reset complet a cada repetició. Mantenir tensió dorsal.`
+              desc: 'Reset complet a cada repetició. Mantenir tensió dorsal.'
             },
             {
               tag: 'Bloc C · Metcon Alta Intensitat',
@@ -1289,8 +1313,6 @@
             }
           ];
         }
-
-        // Descans 4 (per a cadències 1-4 o 1-5)
         return [
           {
             tag: 'Bloc A · Gimnàstics i Core',
@@ -1307,7 +1329,6 @@
         ];
       }
 
-      // TRACK HÍBRID (Sense moviments complexos, estil Hyrox)
       if (dayIdx === 2) {
         const sqLoad = round25(sq * pct);
         const spLoad = round25(sp * (pct - 0.02));
@@ -1326,7 +1347,6 @@
           }
         ];
       }
-
       if (dayIdx === 3) {
         const dlLoad = round25(dl * pct);
         return [
@@ -1344,21 +1364,17 @@
           }
         ];
       }
-
-      // Descans 4 Híbrid
-      return [
-        {
-          tag: 'Bloc A · Llindar Ergòmetres',
-          load: 'Intervals 5x4 min',
-          title: 'Alternança SkiErg / Rem / Carrera',
-          desc: '5 blocs de 4 min treball / 90s descans:\n• Bloc 1 i 4: Carrera a ritme 5K\n• Bloc 2 i 5: SkiErg + 15 Wall Balls cada minut\n• Bloc 3: Rem Concept2 sostingut'
-        }
-      ];
+      return [{
+        tag: 'Bloc A · Llindar Ergòmetres',
+        load: 'Intervals 5x4 min',
+        title: 'Alternança SkiErg / Rem / Carrera',
+        desc: '5 blocs de 4 min treball / 90s descans:\n• Bloc 1 i 4: Carrera a ritme 5K\n• Bloc 2 i 5: SkiErg + 15 Wall Balls cada minut\n• Bloc 3: Rem Concept2 sostingut'
+      }];
     }
 
     /* =========================================================
        RENDERING: TODAY VIEW
-    ========================================================= */
+       ========================================================= */
     function renderToday() {
       const todayYmd = toYMD(new Date());
       const dateLabel = document.getElementById('todayDateLabel');
@@ -1372,13 +1388,11 @@
       if (weekLabel) {
         weekLabel.textContent = `Setmana ${ctx.weekOfYear}/48 · ${ctx.phaseLabel}`;
       }
-
       const macroPill = document.getElementById('todayMacroPill');
       if (macroPill) {
         macroPill.textContent = `✦ Any ${ctx.yearNum} · Cicle ${ctx.cycleNum} · ${ctx.cycleName} ⓘ`;
       }
 
-      // Shift badge
       const badgeWrap = document.getElementById('todayShiftBadgeWrap');
       const activePause = getActivePauseForDate(selectedDate);
       if (badgeWrap) {
@@ -1390,7 +1404,6 @@
         }
       }
 
-      // Day track segmented buttons
       const btnCF = document.getElementById('dayTrackCF');
       const btnHY = document.getElementById('dayTrackHY');
       if (btnCF) btnCF.classList.toggle('active', activeTrack === 'crossfit');
@@ -1401,7 +1414,6 @@
         overrideNotice.style.display = appState.dayTracks[selectedDate] ? 'block' : 'none';
       }
 
-      // Post-guard panel
       const postPanel = document.getElementById('postGuardPanel');
       if (postPanel) {
         postPanel.style.display = (!activePause && shift.type === 'post') ? 'block' : 'none';
@@ -1412,7 +1424,6 @@
         if (bHard) bHard.className = fat === 'hard' ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-outlined';
       }
 
-      // Pause banner
       const pauseBanner = document.getElementById('activePauseBanner');
       if (pauseBanner) {
         if (activePause) {
@@ -1424,7 +1435,6 @@
         }
       }
 
-      // Workout blocks
       const blocksWrap = document.getElementById('workoutBlocksContainer');
       if (blocksWrap) {
         if (activePause) {
@@ -1447,17 +1457,14 @@
         }
       }
 
-      // Undo adjustment button
       const undoWrap = document.getElementById('undoAdjustWrap');
       if (undoWrap) {
         undoWrap.style.display = appState.adjustments[selectedDate] ? 'block' : 'none';
       }
 
-      // Session logs
       const log = appState.logs[selectedDate] || { completed: false, notes: '' };
       const notesEl = document.getElementById('sessionNotes');
       if (notesEl) notesEl.value = log.notes || '';
-
       const btnComplete = document.getElementById('btnToggleComplete');
       if (btnComplete) {
         if (log.completed) {
@@ -1472,7 +1479,7 @@
 
     /* =========================================================
        RENDERING: CALENDAR VIEW
-    ========================================================= */
+       ========================================================= */
     function renderCalendar() {
       const titleEl = document.getElementById('calMonthTitle');
       const gridEl = document.getElementById('calDaysGrid');
@@ -1488,7 +1495,7 @@
         macroPill.textContent = `✦ Any ${ctx.yearNum} · Cicle ${ctx.cycleNum} · ${ctx.cycleName} ⓘ`;
       }
 
-      const startDow = (firstDay.getDay() + 6) % 7; // Monday = 0
+      const startDow = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
       const todayYmd = toYMD(new Date());
 
@@ -1496,7 +1503,6 @@
       for (let i = 0; i < startDow; i++) {
         html += `<div class="cal-cell empty"></div>`;
       }
-
       for (let d = 1; d <= daysInMonth; d++) {
         const ymd = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const shift = getShiftInfo(ymd);
@@ -1542,17 +1548,17 @@
 
     /* =========================================================
        RENDERING: PRS & MASTER PERCENTILES
-    ========================================================= */
+       ========================================================= */
     function computeMasterPercentile(mov) {
       const bw = appState.profile.weight || 83;
       const age = new Date().getFullYear() - (appState.profile.birthYear || 1982);
       const ageFactor = age >= 40 ? 1 + ((age - 35) * 0.008) : 1;
 
-      if (mov.lowerBetter && mov.stdRef) {
+      if (mov.lowerBetter && mov.stdRef && mov.value > 0) {
         const score = (mov.stdRef / mov.value) * 82 * Math.sqrt(ageFactor);
         return Math.max(15, Math.min(99, Math.round(score)));
       }
-      if (mov.unit === 'kg' && mov.stdRatio) {
+      if (mov.unit === 'kg' && mov.stdRatio && bw > 0) {
         const effectiveRatio = (mov.value / bw) * ageFactor;
         const pct = (effectiveRatio / mov.stdRatio) * 85;
         return Math.max(15, Math.min(99, Math.round(pct)));
@@ -1590,6 +1596,7 @@
 
       const listEl = document.getElementById('prListContainer');
       if (!listEl) return;
+
       const filtered = currentPrFilter === 'all'
         ? appState.movements
         : appState.movements.filter(m => m.category === currentPrFilter);
@@ -1627,10 +1634,10 @@
       document.getElementById('prNewValue').value = m.value;
       document.getElementById('prNewDate').value = toYMD(new Date());
 
-      const hist = (m.history || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+      const hist = (m.history || []).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
       const chartEl = document.getElementById('prHistoryChart');
       if (hist.length >= 2) {
-        const vals = hist.map(h => Number(h.value));
+        const vals = hist.map(h => Number(h.value) || 0);
         const minV = Math.min(...vals) * 0.95;
         const maxV = Math.max(...vals) * 1.03 || 1;
         const pts = hist.map((h, i) => {
@@ -1660,7 +1667,10 @@
       if (!m) return;
       const val = Number(document.getElementById('prNewValue').value);
       const dt = document.getElementById('prNewDate').value || toYMD(new Date());
-      if (!val || val <= 0) { showToast('Introdueix un valor vàlid'); return; }
+      if (!val || val <= 0) {
+        showToast('Introdueix un valor vàlid');
+        return;
+      }
       m.value = val;
       if (!Array.isArray(m.history)) m.history = [];
       m.history.push({ date: dt, value: val });
@@ -1682,7 +1692,10 @@
       const category = document.getElementById('newMovCat').value;
       const unit = document.getElementById('newMovUnit').value;
       const val = Number(document.getElementById('newMovVal').value);
-      if (!name || !val) { showToast('Completa nom i marca inicial'); return; }
+      if (!name || !val) {
+        showToast('Completa nom i marca inicial');
+        return;
+      }
       appState.movements.push({
         id: 'mov_' + Date.now(),
         name,
@@ -1700,7 +1713,7 @@
 
     /* =========================================================
        INTERACTIONS & CONTROLS
-    ========================================================= */
+       ========================================================= */
     function switchTab(tabName) {
       document.querySelectorAll('.view-section').forEach(s => {
         s.classList.remove('active');
@@ -1720,10 +1733,21 @@
       if (tabName === 'prs') renderPRs();
     }
 
+    function closeAllModals() {
+      document.querySelectorAll('.modal-backdrop').forEach(m => {
+        m.style.display = 'none';
+      });
+    }
+
     function openModal(id) {
+      closeAllModals();
       const el = document.getElementById(id);
       if (!el) return;
-      if (id === 'modalShift') renderShiftHistory();
+      if (id === 'modalShift') {
+        const startInp = document.getElementById('shiftProgramStartInput');
+        if (startInp) startInp.value = appState.profile.programStart;
+        renderShiftHistory();
+      }
       if (id === 'modalProfile') {
         document.getElementById('profWeight').value = appState.profile.weight;
         document.getElementById('profBirthYear').value = appState.profile.birthYear;
@@ -1740,6 +1764,10 @@
     function backdropClose(ev, id) {
       if (ev.target && ev.target.id === id) closeModal(id);
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllModals();
+    });
 
     function setGlobalTrack(track) {
       appState.globalTrack = track;
@@ -1799,14 +1827,17 @@
     document.addEventListener('change', (e) => {
       if (e.target && e.target.id === 'sessionNotes') {
         const prev = appState.logs[selectedDate] || { completed: false, notes: '' };
-        appState.logs[selectedDate] = { completed: prev.completed, notes: e.target.value };
+        appState.logs[selectedDate] = {
+          completed: prev.completed,
+          notes: e.target.value
+        };
         saveState();
       }
     });
 
     /* =========================================================
        SHIFT RULES, ADJUSTMENTS & PROGRAM PAUSE
-    ========================================================= */
+       ========================================================= */
     function renderShiftHistory() {
       document.getElementById('shiftEffectiveDate').value = selectedDate;
       const list = document.getElementById('shiftHistoryList');
@@ -1821,10 +1852,23 @@
       `).join('');
     }
 
+    function saveProgramStartFromShiftModal() {
+      const dt = document.getElementById('shiftProgramStartInput').value;
+      if (!isValidYMD(dt)) {
+        showToast('Selecciona una data vàlida');
+        return;
+      }
+      appState.profile.programStart = dt;
+      saveState();
+      renderToday();
+      renderCalendar();
+      showToast(`Inici del programa desat: ${dt}`);
+    }
+
     function saveShiftRule() {
       const dt = document.getElementById('shiftEffectiveDate').value;
       const pat = document.getElementById('shiftPatternSelect').value;
-      if (!dt) return;
+      if (!isValidYMD(dt)) return;
       appState.shiftHistory = appState.shiftHistory.filter(r => r.effectiveDate !== dt);
       appState.shiftHistory.push({ effectiveDate: dt, pattern: pat });
       appState.shiftHistory.sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
@@ -1876,7 +1920,7 @@
       const resumeDate = document.getElementById('pauseResumeDate').value;
       const radio = document.querySelector('input[name="pauseStrategy"]:checked');
       const strategy = radio ? radio.value : 'shift';
-      if (!resumeDate || resumeDate <= selectedDate) {
+      if (!isValidYMD(resumeDate) || resumeDate <= selectedDate) {
         showToast('La data de represa ha de ser posterior a la data actual');
         return;
       }
@@ -1907,7 +1951,8 @@
     function saveProfile() {
       appState.profile.weight = Number(document.getElementById('profWeight').value) || 83;
       appState.profile.birthYear = Number(document.getElementById('profBirthYear').value) || 1982;
-      appState.profile.programStart = document.getElementById('profProgramStart').value || '2026-01-05';
+      const startVal = document.getElementById('profProgramStart').value;
+      if (isValidYMD(startVal)) appState.profile.programStart = startVal;
       saveState();
       closeModal('modalProfile');
       updateHeaderUI();
@@ -1933,7 +1978,7 @@
 
     /* =========================================================
        JSON BACKUP & RESTORE
-    ========================================================= */
+       ========================================================= */
     function downloadJsonBackup() {
       const dataStr = JSON.stringify(appState, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
@@ -1950,10 +1995,19 @@
 
     function copyJsonBackup() {
       const dataStr = JSON.stringify(appState, null, 2);
+      const txtEl = document.getElementById('jsonPasteInput');
+      if (txtEl) {
+        txtEl.value = dataStr;
+        txtEl.select();
+        try {
+          document.execCommand('copy');
+          showToast('JSON copiat al porta-retalls');
+          return;
+        } catch (e) {}
+      }
       if (navigator.clipboard) {
         navigator.clipboard.writeText(dataStr).then(() => showToast('JSON copiat al porta-retalls'));
       } else {
-        document.getElementById('jsonPasteInput').value = dataStr;
         showToast('JSON mostrat al quadre de text');
       }
     }
@@ -1995,15 +2049,14 @@
     }
 
     /* =========================================================
-       FIREBASE CLOUD SYNC (LAZY & NON-BLOCKING)
-    ========================================================= */
-    const SESSION_HINT_KEY = 'flama_google_session_hint';
+       FIREBASE CLOUD SYNC (SAFE TIMEOUT & PERSISTENT SESSION)
+       ========================================================= */
     let fbApp = null;
     let fbAuth = null;
     let fbDb = null;
     let fbUser = null;
     let fbSdkLoaded = false;
-    let activePersistenceMode = 'LOCAL';
+    let fbSdkLoading = false;
 
     function getActiveFirebaseConfig() {
       try {
@@ -2017,7 +2070,7 @@
       try {
         const parsed = JSON.parse(document.getElementById('firebaseConfigInput').value);
         localStorage.setItem('flama_firebase_custom_cfg', JSON.stringify(parsed));
-        showToast('Configuració personalitzada desada. Recarrega la pàgina.');
+        showToast('Configuració personalitzada desada.');
       } catch (e) {
         showToast('Error: JSON de configuració no vàlid');
       }
@@ -2031,19 +2084,35 @@
 
     function loadFirebaseScripts(callback, silent) {
       if (fbSdkLoaded && window.firebase) {
-        callback();
+        if (callback) callback();
         return;
       }
+      if (fbSdkLoading) return;
+      fbSdkLoading = true;
+
       const scripts = [
         'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
         'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js',
         'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'
       ];
       let idx = 0;
+      let aborted = false;
+
+      const timeoutId = setTimeout(() => {
+        if (!fbSdkLoaded) {
+          aborted = true;
+          fbSdkLoading = false;
+          if (!silent) showAuthError('Temps d’espera exhaurit carregant Firebase SDK.');
+        }
+      }, 4500);
+
       function next() {
+        if (aborted) return;
         if (idx >= scripts.length) {
+          clearTimeout(timeoutId);
           fbSdkLoaded = true;
-          callback();
+          fbSdkLoading = false;
+          if (callback) callback();
           return;
         }
         const s = document.createElement('script');
@@ -2051,6 +2120,9 @@
         s.async = true;
         s.onload = next;
         s.onerror = () => {
+          clearTimeout(timeoutId);
+          aborted = true;
+          fbSdkLoading = false;
           if (!silent) showAuthError('No s’ha pogut carregar Firebase SDK (sense connexió).');
         };
         document.head.appendChild(s);
@@ -2058,25 +2130,7 @@
       next();
     }
 
-    async function applyAuthPersistence(authInstance) {
-      if (!authInstance || !window.firebase || !firebase.auth || !firebase.auth.Auth) return;
-      const P = firebase.auth.Auth.Persistence;
-      try {
-        await authInstance.setPersistence(P.LOCAL);
-        activePersistenceMode = 'LOCAL';
-      } catch (errLocal) {
-        try {
-          await authInstance.setPersistence(P.SESSION);
-          activePersistenceMode = 'SESSION';
-        } catch (errSession) {
-          activePersistenceMode = 'NONE';
-        }
-      }
-      updateCloudUI();
-    }
-
-    function initFirebaseClient(onReady, options) {
-      const silent = !!(options && options.silent);
+    function initFirebaseClient(onReady, silent) {
       loadFirebaseScripts(() => {
         try {
           const cfg = getActiveFirebaseConfig();
@@ -2088,24 +2142,27 @@
           fbAuth = firebase.auth();
           fbDb = firebase.firestore();
 
-          applyAuthPersistence(fbAuth).finally(() => {
-            fbAuth.getRedirectResult().catch((err) => {
-              if (err && err.code && !silent) showAuthError(`Error retorn Google: ${err.code}`);
-            });
-
-            fbAuth.onAuthStateChanged((user) => {
-              fbUser = user;
-              if (user) {
-                try { localStorage.setItem(SESSION_HINT_KEY, '1'); } catch (e) {}
-              }
-              updateCloudUI();
-              if (user) {
-                pullFromCloud();
-              }
-            });
-
-            if (onReady) onReady();
+          fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {
+            fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(() => {});
           });
+
+          fbAuth.getRedirectResult().catch((err) => {
+            if (!silent && err && err.code) showAuthError(`Error retorn Google: ${err.code}`);
+          });
+
+          fbAuth.onAuthStateChanged((user) => {
+            fbUser = user;
+            try {
+              if (user) localStorage.setItem(AUTH_HINT_KEY, '1');
+              else localStorage.removeItem(AUTH_HINT_KEY);
+            } catch (e) {}
+            updateCloudUI();
+            if (user) {
+              pullFromCloud();
+            }
+          });
+
+          if (onReady) onReady();
         } catch (e) {
           if (!silent) showAuthError('Error inicialitzant Firebase: ' + e.message);
         }
@@ -2123,8 +2180,7 @@
     function signInWithGoogle() {
       const box = document.getElementById('firebaseAuthErrorBox');
       if (box) box.style.display = 'none';
-      initFirebaseClient(async () => {
-        await applyAuthPersistence(fbAuth);
+      initFirebaseClient(() => {
         const provider = new firebase.auth.GoogleAuthProvider();
         provider.setCustomParameters({ prompt: 'select_account' });
         fbAuth.signInWithPopup(provider).catch((err) => {
@@ -2134,42 +2190,26 @@
             showAuthError(`Error Google: ${err.code || err.message}`);
           }
         });
-      }, { silent: false });
+      }, false);
     }
 
     function signOutGoogle() {
-      try { localStorage.removeItem(SESSION_HINT_KEY); } catch (e) {}
+      try { localStorage.removeItem(AUTH_HINT_KEY); } catch (e) {}
       if (fbAuth) {
         fbAuth.signOut().then(() => {
           fbUser = null;
           updateCloudUI();
           showToast('Sessió tancada');
         });
-      } else {
-        fbUser = null;
-        updateCloudUI();
       }
     }
 
     function updateCloudUI() {
       const chip = document.getElementById('btnCloudChip');
       const statusTxt = document.getElementById('cloudStatusText');
-      const persTxt = document.getElementById('cloudPersistenceStatus');
       const outBox = document.getElementById('cloudLoggedOutBox');
       const inBox = document.getElementById('cloudLoggedInBox');
       const emailEl = document.getElementById('cloudUserEmail');
-      let hasHint = false;
-      try { hasHint = localStorage.getItem(SESSION_HINT_KEY) === '1'; } catch (e) {}
-
-      if (persTxt) {
-        if (activePersistenceMode === 'LOCAL') {
-          persTxt.textContent = 'Persistència: LOCAL (es manté entre recàrregues)';
-        } else if (activePersistenceMode === 'SESSION') {
-          persTxt.textContent = 'Persistència: SESSION (només pestanya actual)';
-        } else {
-          persTxt.textContent = 'Persistència: restringida pel navegador';
-        }
-      }
 
       if (fbUser) {
         if (chip) { chip.textContent = '☁ Núvol OK'; chip.className = 'chip-btn cloud-connected'; }
@@ -2179,11 +2219,7 @@
         if (emailEl) emailEl.textContent = `Compte: ${fbUser.email || fbUser.displayName}`;
       } else {
         if (chip) { chip.textContent = '☁ Local'; chip.className = 'chip-btn'; }
-        if (statusTxt) {
-          statusTxt.textContent = hasHint
-            ? 'Mode local actiu (restauració de sessió pendent o sense connexió)'
-            : 'Mode local actiu (sense sessió iniciada)';
-        }
+        if (statusTxt) statusTxt.textContent = 'Mode local actiu (sense sessió iniciada)';
         if (outBox) outBox.style.display = 'block';
         if (inBox) inBox.style.display = 'none';
       }
@@ -2192,7 +2228,7 @@
     function pushToCloud() {
       if (!fbUser || !fbDb) return;
       const chip = document.getElementById('btnCloudChip');
-      if (chip) { chip.textContent = '☁ Pasant...'; chip.className = 'chip-btn cloud-syncing'; }
+      if (chip) { chip.textContent = '☁ Desant...'; chip.className = 'chip-btn cloud-syncing'; }
 
       fbDb.collection('users').doc(fbUser.uid).collection('appData').doc('main')
         .set(appState, { merge: true })
@@ -2234,14 +2270,19 @@
 
     /* =========================================================
        INIT
-    ========================================================= */
+       ========================================================= */
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('firebaseConfigInput').value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
+      closeAllModals();
+      const cfgInput = document.getElementById('firebaseConfigInput');
+      if (cfgInput) cfgInput.value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
       updateHeaderUI();
-      updateCloudUI();
       renderToday();
       renderPRs();
-      initFirebaseClient(null, { silent: true });
+      try {
+        if (localStorage.getItem(AUTH_HINT_KEY) === '1') {
+          initFirebaseClient(null, true);
+        }
+      } catch (e) {}
     });
   </script>
 </body>
