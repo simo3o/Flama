@@ -60,7 +60,6 @@
       overflow-x: hidden;
     }
 
-    /* Top App Bar */
     .top-app-bar {
       position: sticky;
       top: 0;
@@ -126,7 +125,11 @@
       transition: background 0.15s;
     }
 
-    .chip-btn:active { background: var(--md-sys-color-surface-container-high); }
+    .chip-btn.active {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: var(--md-sys-color-primary);
+    }
 
     .chip-btn.cloud-connected {
       background: var(--md-sys-color-success-container);
@@ -140,7 +143,6 @@
       border-color: transparent;
     }
 
-    /* Segmented Track Selector */
     .segmented-control {
       display: inline-flex;
       background: var(--md-sys-color-surface-container-high);
@@ -167,7 +169,6 @@
       box-shadow: var(--elevation-1);
     }
 
-    /* Container & Views */
     .container {
       max-width: 780px;
       margin: 0 auto;
@@ -177,7 +178,6 @@
     .view-section { display: none; }
     .view-section.active { display: block; }
 
-    /* Cards */
     .card {
       background: var(--md-sys-color-surface-container-low);
       border: 1px solid var(--md-sys-color-outline-variant);
@@ -216,7 +216,6 @@
       color: var(--md-sys-color-on-surface-variant);
     }
 
-    /* Date Nav Bar */
     .date-nav {
       display: flex;
       align-items: center;
@@ -259,7 +258,6 @@
       color: var(--md-sys-color-on-surface-variant);
     }
 
-    /* Macrocycle Pill */
     .macro-pill {
       display: inline-flex;
       align-items: center;
@@ -275,7 +273,6 @@
       margin-bottom: 10px;
     }
 
-    /* Status Banners */
     .shift-badge {
       display: inline-flex;
       align-items: center;
@@ -291,7 +288,6 @@
     .shift-train { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
     .shift-pause { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 
-    /* Buttons */
     .btn {
       border: none;
       border-radius: var(--radius-full);
@@ -323,7 +319,6 @@
       margin-top: 10px;
     }
 
-    /* Workout Blocks */
     .w-block {
       background: var(--md-sys-color-surface);
       border-left: 4px solid var(--md-sys-color-primary);
@@ -377,7 +372,6 @@
       white-space: pre-line;
     }
 
-    /* Forms & Inputs */
     .form-group { margin-bottom: 11px; }
     .form-label {
       display: block;
@@ -404,7 +398,6 @@
       gap: 10px;
     }
 
-    /* Calendar Grid */
     .cal-header {
       display: flex;
       justify-content: space-between;
@@ -456,7 +449,6 @@
     .dot-hy { background: var(--md-sys-color-tertiary); }
     .dot-pause { background: var(--md-sys-color-secondary); }
 
-    /* PR Cards & Bars */
     .pr-item {
       background: var(--md-sys-color-surface);
       border: 1px solid var(--md-sys-color-outline-variant);
@@ -508,7 +500,6 @@
     .ratio-num { font-size: 0.95rem; font-weight: 800; margin: 2px 0; }
     .ratio-ref { font-size: 0.7rem; color: var(--md-sys-color-success); font-weight: 600; }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -548,7 +539,6 @@
       color: var(--md-sys-color-on-secondary-container);
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -582,7 +572,6 @@
 
     .modal-title { font-size: 1.05rem; font-weight: 800; }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 82px;
@@ -608,7 +597,6 @@
 </head>
 <body>
 
-  <!-- Top App Bar -->
   <header class="top-app-bar">
     <div class="app-bar-row">
       <div class="brand-title">
@@ -625,13 +613,12 @@
         <button type="button" class="seg-btn active" id="globalTrackCF" onclick="setGlobalTrack('crossfit')">🏋️ CrossFit</button>
         <button type="button" class="seg-btn" id="globalTrackHY" onclick="setGlobalTrack('hybrid')">⚡ Híbrid</button>
       </div>
-      <span class="small-note" id="profileSummaryBadge">83 kg · Màster 40-44</span>
+      <span class="small-note" id="profileSummaryBadge">83 kg · 44 anys</span>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- VIEW: AVUI -->
     <section id="view-today" class="view-section active">
       <div class="date-nav">
         <button type="button" class="icon-btn" onclick="changeDay(-1)" aria-label="Dia anterior">‹</button>
@@ -661,7 +648,6 @@
           <button type="button" class="chip-btn" style="margin-left:6px; padding:2px 8px;" onclick="clearDayTrack()">↩ Tornar al defecte</button>
         </div>
 
-        <!-- Post-guard fatigue selector -->
         <div id="postGuardPanel" style="display:none; background:var(--md-sys-color-surface-container); padding:10px; border-radius:12px; margin-bottom:10px;">
           <div class="form-label">Protocol Post-Guàrdia (estat de recuperació):</div>
           <div class="pill-row">
@@ -670,7 +656,6 @@
           </div>
         </div>
 
-        <!-- Pause status banner -->
         <div id="activePauseBanner" style="display:none; background:var(--md-sys-color-secondary-container); color:var(--md-sys-color-on-secondary-container); padding:12px; border-radius:12px; margin-bottom:10px;">
           <div style="font-weight:800; font-size:0.9rem;" id="pauseBannerTitle">⏸ Programa en pausa</div>
           <div style="font-size:0.82rem; margin:4px 0 8px;" id="pauseBannerDesc"></div>
@@ -679,7 +664,6 @@
 
         <div id="workoutBlocksContainer"></div>
 
-        <!-- Action controls -->
         <div class="action-row" id="workoutActionButtons">
           <button type="button" class="btn btn-outlined btn-sm" onclick="openAdjustModal()">⏸ No puc entrenar</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="openPauseModal()">⏸ Pausar programa</button>
@@ -691,7 +675,6 @@
 
         <div class="divider"></div>
 
-        <!-- Session Log -->
         <div class="form-group">
           <label class="form-label" for="sessionNotes">Notes de la sessió, pesos utilitzats o temps:</label>
           <textarea id="sessionNotes" class="form-control" rows="2" placeholder="Ex: Back Squat 4x5 @ 132 kg, Metcon 11:45 RX..."></textarea>
@@ -702,7 +685,6 @@
       </div>
     </section>
 
-    <!-- VIEW: CALENDARI -->
     <section id="view-calendar" class="view-section">
       <div class="card">
         <div class="cal-header">
@@ -730,7 +712,6 @@
       </div>
     </section>
 
-    <!-- VIEW: MARQUES I PRS -->
     <section id="view-prs" class="view-section">
       <div class="card">
         <div class="card-header">
@@ -759,7 +740,6 @@
       </div>
     </section>
 
-    <!-- VIEW: BACKUP I NÚVOL -->
     <section id="view-backup" class="view-section">
       <div class="card-elevated">
         <div class="card-header">
@@ -817,7 +797,6 @@
 
   </main>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <button type="button" class="nav-item active" id="nav-today" onclick="switchTab('today')">
       <span class="nav-icon">🏋️</span>
@@ -837,7 +816,6 @@
     </button>
   </nav>
 
-  <!-- MODAL: MACROCYCLES -->
   <div class="modal-backdrop" id="modalMacro" style="display:none;" onclick="backdropClose(event, 'modalMacro')">
     <div class="modal-card">
       <div class="modal-head">
@@ -845,32 +823,31 @@
         <button type="button" class="icon-btn" onclick="closeModal('modalMacro')">✕</button>
       </div>
       <p class="small-note" style="margin-bottom:10px;">
-        El programa funciona com un motor perpetu multi-any dividit en 4 cicles trimestrals de 12 setmanes (48 setmanes/any), sincronitzat amb els teus torns de guàrdia 24h:
+        Motor perpetu multi-any dividit en 4 cicles trimestrals de 12 setmanes (48 setmanes/any), sincronitzat amb els torns de guàrdia 24h:
       </p>
       <div class="w-block">
         <div class="w-block-tag">Cicle 1 · Setmanes 1–12</div>
         <div class="w-block-title">Base Estructural i Capacitat Aeròbica</div>
-        <div class="w-block-desc">Volum moderat-alt (70–80% 1RM), control excèntric, construcció de base Zona 2 post-guàrdia i tècnica eficient. Setmanes 6 i 11 de descàrrega; Setmana 12 de test.</div>
+        <div class="w-block-desc">Volum moderat-alt (70–80% 1RM), control excèntric, base Zona 2 post-guàrdia i tècnica eficient. Setmanes 6 i 11 de descàrrega; Setmana 12 de test.</div>
       </div>
       <div class="w-block">
         <div class="w-block-tag">Cicle 2 · Setmanes 13–24</div>
         <div class="w-block-title">Força Màxima i Potència Específica</div>
-        <div class="w-block-desc">Progressió en onades (80–90% 1RM), transferència a potència (Olímpics en CrossFit / Sled & Carries en Híbrid) i intervals llargs al llindar.</div>
+        <div class="w-block-desc">Progressió en onades (80–90% 1RM), transferència a potència i intervals llargs al llindar.</div>
       </div>
       <div class="w-block block-hy">
         <div class="w-block-tag">Cicle 3 · Setmanes 25–36</div>
         <div class="w-block-title">Tolerància Lactàtica i Ritme de Competició</div>
-        <div class="w-block-desc">Intensificació metabòlica, treball sota fatiga (Compromised Running / Metcons densos) i manteniment de força sub-màxima.</div>
+        <div class="w-block-desc">Intensificació metabòlica, treball sota fatiga i manteniment de força sub-màxima.</div>
       </div>
       <div class="w-block block-rec">
         <div class="w-block-tag">Cicle 4 · Setmanes 37–48</div>
         <div class="w-block-title">Pic de Rendiment, Simulacres i Consolidació</div>
-        <div class="w-block-desc">Realització de pics de força (90–95% 1RM), simulacres complets de competició/oposició i descàrrega final de consolidació anual.</div>
+        <div class="w-block-desc">Pics de força (90–95% 1RM), simulacres complets i descàrrega final de consolidació anual.</div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: SHIFT CADENCE -->
   <div class="modal-backdrop" id="modalShift" style="display:none;" onclick="backdropClose(event, 'modalShift')">
     <div class="modal-card">
       <div class="modal-head">
@@ -902,7 +879,6 @@
     </div>
   </div>
 
-  <!-- MODAL: NO PUC ENTRENAR -->
   <div class="modal-backdrop" id="modalAdjust" style="display:none;" onclick="backdropClose(event, 'modalAdjust')">
     <div class="modal-card">
       <div class="modal-head">
@@ -929,7 +905,6 @@
     </div>
   </div>
 
-  <!-- MODAL: PAUSAR PROGRAMA -->
   <div class="modal-backdrop" id="modalPauseProgram" style="display:none;" onclick="backdropClose(event, 'modalPauseProgram')">
     <div class="modal-card">
       <div class="modal-head">
@@ -968,7 +943,6 @@
     </div>
   </div>
 
-  <!-- MODAL: PROFILE -->
   <div class="modal-backdrop" id="modalProfile" style="display:none;" onclick="backdropClose(event, 'modalProfile')">
     <div class="modal-card">
       <div class="modal-head">
@@ -993,7 +967,6 @@
     </div>
   </div>
 
-  <!-- MODAL: UPDATE PR -->
   <div class="modal-backdrop" id="modalPrDetail" style="display:none;" onclick="backdropClose(event, 'modalPrDetail')">
     <div class="modal-card">
       <div class="modal-head">
@@ -1018,7 +991,6 @@
     </div>
   </div>
 
-  <!-- MODAL: ADD MOVEMENT -->
   <div class="modal-backdrop" id="modalAddMovement" style="display:none;" onclick="backdropClose(event, 'modalAddMovement')">
     <div class="modal-card">
       <div class="modal-head">
@@ -1059,9 +1031,6 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    /* =========================================================
-       CONSTANTS & DEFAULT FIREBASE CONFIG (flama-7f1f2)
-    ========================================================= */
     const STORAGE_KEY = 'flama_hibrid_v4';
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCZebdg0v4fRLEr93PmlswXUWQo7ZhZJPw",
@@ -1088,9 +1057,6 @@
       { id: 'wall_balls_100', name: '100 Wall Balls 9kg (segons)', category: 'Híbrid', unit: 'sec', value: 255, stdRef: 240, lowerBetter: true, history: [{ date: '2026-01-10', value: 255 }] }
     ];
 
-    /* =========================================================
-       DATE HELPERS (LOCAL TIMEZONE SAFE)
-    ========================================================= */
     function toYMD(dateObj) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -1099,8 +1065,9 @@
     }
 
     function parseYMD(ymd) {
-      const [y, m, d] = ymd.split('-').map(Number);
-      return new Date(y, m - 1, d, 12, 0, 0);
+      const parts = String(ymd || '').split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return new Date(2026, 0, 5, 12, 0, 0);
+      return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
     }
 
     function addDaysYMD(ymd, delta) {
@@ -1121,17 +1088,13 @@
     }
 
     function formatSeconds(sec) {
-      const s = Math.round(sec);
+      const s = Math.max(0, Math.round(Number(sec) || 0));
       const mins = Math.floor(s / 60);
       const rem = String(s % 60).padStart(2, '0');
       return `${mins}:${rem}`;
     }
 
-    /* =========================================================
-       STATE MANAGEMENT & SANITIZATION
-    ========================================================= */
     function sanitizeState(raw) {
-      const today = toYMD(new Date());
       const base = {
         updatedAt: Date.now(),
         globalTrack: 'crossfit',
@@ -1153,23 +1116,27 @@
 
       if (!raw || typeof raw !== 'object') return base;
 
-      base.updatedAt = raw.updatedAt || Date.now();
+      base.updatedAt = Number(raw.updatedAt) || Date.now();
       base.globalTrack = (raw.globalTrack === 'hybrid') ? 'hybrid' : 'crossfit';
-      if (raw.profile) {
+      if (raw.profile && typeof raw.profile === 'object') {
         base.profile.weight = Number(raw.profile.weight) || 83;
         base.profile.birthYear = Number(raw.profile.birthYear) || 1982;
         base.profile.programStart = raw.profile.programStart || '2026-01-05';
       }
       if (Array.isArray(raw.shiftHistory) && raw.shiftHistory.length > 0) {
-        base.shiftHistory = raw.shiftHistory.slice().sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+        base.shiftHistory = raw.shiftHistory
+          .filter(r => r && r.effectiveDate && r.pattern)
+          .slice()
+          .sort((a, b) => String(a.effectiveDate).localeCompare(String(b.effectiveDate)));
+        if (base.shiftHistory.length === 0) base.shiftHistory = [{ effectiveDate: '2026-01-01', pattern: '1-3' }];
       }
       if (raw.logs && typeof raw.logs === 'object') base.logs = raw.logs;
       if (raw.fatigue && typeof raw.fatigue === 'object') base.fatigue = raw.fatigue;
       if (raw.dayTracks && typeof raw.dayTracks === 'object') base.dayTracks = raw.dayTracks;
       if (raw.adjustments && typeof raw.adjustments === 'object') base.adjustments = raw.adjustments;
-      if (Array.isArray(raw.pauses)) base.pauses = raw.pauses;
+      if (Array.isArray(raw.pauses)) base.pauses = raw.pauses.filter(p => p && p.startDate && p.resumeDate);
       if (Array.isArray(raw.movements) && raw.movements.length > 0) {
-        base.movements = raw.movements;
+        base.movements = raw.movements.filter(m => m && m.id && m.name);
       }
       return base;
     }
@@ -1190,9 +1157,17 @@
     let currentPrFilter = 'all';
     let activePrModalId = null;
 
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let fbUser = null;
+    let fbSdkLoaded = false;
+
     function saveState(skipCloud) {
       appState.updatedAt = Date.now();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
       if (!skipCloud && fbUser && fbDb) {
         pushToCloud();
       }
@@ -1207,18 +1182,15 @@
       window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
     }
 
-    /* =========================================================
-       SHIFT & PAUSE ENGINE
-    ========================================================= */
     function getShiftInfo(ymd) {
-      const rules = appState.shiftHistory.slice().sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+      const rules = appState.shiftHistory.slice().sort((a, b) => String(a.effectiveDate).localeCompare(String(b.effectiveDate)));
       let activeRule = rules[0];
       for (const r of rules) {
         if (r.effectiveDate <= ymd) activeRule = r;
         else break;
       }
-      const parts = activeRule.pattern.split('-').map(Number);
-      const cycleLen = (parts[0] || 1) + (parts[1] || 3);
+      const parts = String(activeRule.pattern || '1-3').split('-').map(Number);
+      const cycleLen = Math.max(2, (parts[0] || 1) + (parts[1] || 3));
       const diff = diffDaysYMD(activeRule.effectiveDate, ymd);
       const mod = ((diff % cycleLen) + cycleLen) % cycleLen;
 
@@ -1237,14 +1209,14 @@
     function getCumulativeOffset(ymd) {
       let offset = 0;
       for (const [d, adj] of Object.entries(appState.adjustments)) {
-        if (d < ymd && adj.strategy === 'cascade') offset -= 1;
+        if (d < ymd && adj && adj.strategy === 'cascade') offset -= 1;
       }
       for (const p of appState.pauses) {
         if (p.strategy === 'shift') {
           if (ymd >= p.resumeDate) {
-            offset -= diffDaysYMD(p.startDate, p.resumeDate);
+            offset -= Math.max(0, diffDaysYMD(p.startDate, p.resumeDate));
           } else if (ymd > p.startDate) {
-            offset -= diffDaysYMD(p.startDate, ymd);
+            offset -= Math.max(0, diffDaysYMD(p.startDate, ymd));
           }
         }
       }
@@ -1261,18 +1233,15 @@
       return false;
     }
 
-    /* =========================================================
-       PERIODIZATION & DUAL WORKOUT GENERATOR
-    ========================================================= */
     function getProgramContext(ymd) {
       const offsetDays = getCumulativeOffset(ymd);
       const effectiveYmd = addDaysYMD(ymd, offsetDays);
       const totalDays = Math.max(0, diffDaysYMD(appState.profile.programStart, effectiveYmd));
       const totalWeeks = Math.floor(totalDays / 7);
       const yearNum = Math.floor(totalWeeks / 48) + 1;
-      const weekOfYear = (totalWeeks % 48) + 1; // 1..48
-      const cycleNum = Math.floor((weekOfYear - 1) / 12) + 1; // 1..4
-      const weekInCycle = ((weekOfYear - 1) % 12) + 1; // 1..12
+      const weekOfYear = (totalWeeks % 48) + 1;
+      const cycleNum = Math.floor((weekOfYear - 1) / 12) + 1;
+      const weekInCycle = ((weekOfYear - 1) % 12) + 1;
 
       const cycleNames = [
         'Base Estructural i Aeròbica',
@@ -1324,11 +1293,11 @@
 
     function getPrVal(id, fallback) {
       const m = appState.movements.find(x => x.id === id);
-      return m ? Number(m.value) : fallback;
+      return m ? Number(m.value) || fallback : fallback;
     }
 
     function round25(kg) {
-      return Math.round(kg / 2.5) * 2.5;
+      return Math.round(Number(kg || 0) / 2.5) * 2.5;
     }
 
     function buildWorkoutBlocks(ymd, track, shift, ctx) {
@@ -1337,9 +1306,7 @@
           tag: 'Torn Operatiu 24h',
           load: 'Descans actiu',
           title: 'Guàrdia al Parc de Bombers',
-          desc: 'Prioritat operativa i gestió de descans.
-• Mobilitat articular suau 10-12 min si la guàrdia ho permet.
-• Hidratació i ingesta proteica regular.'
+          desc: 'Prioritat operativa i gestió de descans.\n• Mobilitat articular suau 10-12 min si la guàrdia ho permet.\n• Hidratació i ingesta proteica regular.'
         }];
       }
 
@@ -1362,7 +1329,6 @@
       const pu = getPrVal('weighted_pullup', 64);
       const pct = ctx.intensityPct / 100;
 
-      // POST-GUARDIA (Day 1 after guard)
       if (shift.type === 'post') {
         const fatigue = appState.fatigue[ymd] || 'normal';
         if (fatigue === 'hard') {
@@ -1370,35 +1336,26 @@
             tag: 'Recuperació Sistema Nerviós',
             load: 'Zona 1-2 · RPE 5',
             title: 'Protocol Post-Guàrdia Dura (<4h son)',
-            desc: '1. Mobilitat toràcica i malucs: 12 min flux continu.
-2. Ergòmetre suau (Rem o SkiErg): 25-30 min @ 125-135 bpm (ritme conversacional).
-3. Respiració diafragmàtica 5 min en acabar.'
+            desc: '1. Mobilitat toràcica i malucs: 12 min flux continu.\n2. Ergòmetre suau (Rem o SkiErg): 25-30 min @ 125-135 bpm (ritme conversacional).\n3. Respiració diafragmàtica 5 min en acabar.'
           }];
         }
         if (track === 'hybrid') {
-          return [
-            {
-              tag: 'Motor Aeròbic · Zona 2',
-              load: '40 min · RPE 6',
-              title: 'Base Aeròbica + Estabilitat de Core',
-              desc: '• 35 min carrera suau o SkiErg/Rem @ 135-145 bpm.
-• 3 rondes sense pressa: 40m Farmer Carry (2x24 kg) + 45s Plank + 15 Band Pull-Aparts.'
-            }
-          ];
+          return [{
+            tag: 'Motor Aeròbic · Zona 2',
+            load: '40 min · RPE 6',
+            title: 'Base Aeròbica + Estabilitat de Core',
+            desc: '• 35 min carrera suau o SkiErg/Rem @ 135-145 bpm.\n• 3 rondes sense pressa: 40m Farmer Carry (2x24 kg) + 45s Plank + 15 Band Pull-Aparts.'
+          }];
         }
-        return [
-          {
-            tag: 'Aeròbic + Tècnica Lleugera',
-            load: '35-40 min · RPE 6',
-            title: 'Post-Guàrdia: Flux Aeròbic i Gimnàstics',
-            desc: '• 25 min Rem / BikeErg @ Zona 2 (135-145 bpm).
-• 12 min EMOM tècnic: Min 1: 3-4 Strict Pull-Ups controlats · Min 2: 20s Handstand Hold · Min 3: 10 Cossack Squats.'
-          }
-        ];
+        return [{
+          tag: 'Aeròbic + Tècnica Lleugera',
+          load: '35-40 min · RPE 6',
+          title: 'Post-Guàrdia: Flux Aeròbic i Gimnàstics',
+          desc: '• 25 min Rem / BikeErg @ Zona 2 (135-145 bpm).\n• 12 min EMOM tècnic: Min 1: 3-4 Strict Pull-Ups controlats · Min 2: 20s Handstand Hold · Min 3: 10 Cossack Squats.'
+        }];
       }
 
-      // TRAINING DAYS (Descans 2, 3, 4)
-      const dayIdx = shift.dayIndex; // 2, 3, 4...
+      const dayIdx = shift.dayIndex;
 
       if (track === 'crossfit') {
         if (dayIdx === 2) {
@@ -1410,28 +1367,21 @@
               tag: 'Bloc A · Força Tren Inferior',
               load: `${setsReps} @ ${sqLoad} kg (${ctx.intensityPct}%)`,
               title: 'Back Squat',
-              desc: `Descans 2:30-3 min entre sèries. Baixada controlada (2s) i pujada explosiva.`
+              desc: 'Descans 2:30-3 min entre sèries. Baixada controlada (2s) i pujada explosiva.'
             },
             {
               tag: 'Bloc B · Empenta i Tracció',
               load: `4x6 @ ${bpLoad} kg`,
               title: 'Bench Press + Weighted Pull-Ups',
-              desc: `• Bench Press: 4 sèries x 6 reps @ ${bpLoad} kg.
-• Superset: 4x5 Dominades llastades (+${round25(pu * (pct - 0.15))} kg).`
+              desc: `• Bench Press: 4 sèries x 6 reps @ ${bpLoad} kg.\n• Superset: 4x5 Dominades llastades (+${round25(pu * (pct - 0.15))} kg).`
             },
             {
               tag: 'Bloc C · Metcon CrossFit',
               load: ctx.phaseType === 'deload' ? '10 min RPE 7' : '14-16 min AMRAP',
               title: ctx.cycleNum % 2 === 1 ? 'Couple Aeròbic-Gimnàstic' : 'Triplet Mixt',
               desc: ctx.cycleNum % 2 === 1
-                ? 'AMRAP 15 min:
-• 400m Carrera
-• 15 Toes-to-Bar
-• 12 Dumbbell Thrusters (2x22.5 kg)'
-                : '4 Rondes per temps:
-• 500m Rem
-• 12 Chest-to-Bar Pull-Ups
-• 15 Box Jumps (60 cm)'
+                ? 'AMRAP 15 min:\n• 400m Carrera\n• 15 Toes-to-Bar\n• 12 Dumbbell Thrusters (2x22.5 kg)'
+                : '4 Rondes per temps:\n• 500m Rem\n• 12 Chest-to-Bar Pull-Ups\n• 15 Box Jumps (60 cm)'
             }
           ];
         }
@@ -1452,44 +1402,33 @@
               tag: 'Bloc B · Cadena Posterior',
               load: `3x5 @ ${dlLoad} kg`,
               title: 'Deadlift (Pes Mort)',
-              desc: `Reset complet a cada repetició. Mantenir tensió dorsal.`
+              desc: 'Reset complet a cada repetició. Mantenir tensió dorsal.'
             },
             {
               tag: 'Bloc C · Metcon Alta Intensitat',
               load: 'For Time · Cap 12 min',
               title: 'Potència i Llindar',
-              desc: '21 - 15 - 9 repeticions:
-• Power Cleans (60 kg)
-• Burpees Over Bar
-• 30 Double Unders després de cada ronda'
+              desc: '21 - 15 - 9 repeticions:\n• Power Cleans (60 kg)\n• Burpees Over Bar\n• 30 Double Unders després de cada ronda'
             }
           ];
         }
 
-        // Descans 4 (per a cadències 1-4 o 1-5)
         return [
           {
             tag: 'Bloc A · Gimnàstics i Core',
             load: 'EMOM 16 min',
             title: 'Habilitat i Resistència Muscular',
-            desc: 'Min 1: 8-10 Ring Dips / HSPU estrictes
-Min 2: 32 kg Kettlebell Swings (15 reps)
-Min 3: 45s Hollow Hold
-Min 4: Descans'
+            desc: 'Min 1: 8-10 Ring Dips / HSPU estrictes\nMin 2: 32 kg Kettlebell Swings (15 reps)\nMin 3: 45s Hollow Hold\nMin 4: Descans'
           },
           {
             tag: 'Bloc B · Condicionament Llindar',
             load: '4 rondes · 2 min descans',
             title: 'Intervals Mixtos',
-            desc: 'Cada ronda per temps:
-• 400m Carrera ràpida
-• 15 Wall Balls (9 kg)
-• 10 Burpee Box Jump Overs'
+            desc: 'Cada ronda per temps:\n• 400m Carrera ràpida\n• 15 Wall Balls (9 kg)\n• 10 Burpee Box Jump Overs'
           }
         ];
       }
 
-      // TRACK HÍBRID (Sense moviments complexos, estil Hyrox)
       if (dayIdx === 2) {
         const sqLoad = round25(sq * pct);
         const spLoad = round25(sp * (pct - 0.02));
@@ -1498,17 +1437,13 @@ Min 4: Descans'
             tag: 'Bloc A · Força Funcional',
             load: `4x5 @ ${sqLoad} kg (${ctx.intensityPct}%)`,
             title: 'Back Squat + Strict Press',
-            desc: `• Back Squat: 4x5 @ ${sqLoad} kg (descans 2:30 min).
-• Strict Press: 4x6 @ ${spLoad} kg + 12 Rem amb mancuerna per braç.`
+            desc: `• Back Squat: 4x5 @ ${sqLoad} kg (descans 2:30 min).\n• Strict Press: 4x6 @ ${spLoad} kg + 12 Rem amb mancuerna per braç.`
           },
           {
             tag: 'Bloc B · Compromised Running',
             load: '4 Sèries · RPE 8-8.5',
             title: 'Carrera sota fatiga de tren inferior',
-            desc: '4 rondes sense pausa entre estacions (descans 2 min entre rondes):
-• 250m SkiErg fort
-• 20 Walking Lunges amb sac (20 kg)
-• 800m Carrera a ritme de competició (10K pace)'
+            desc: '4 rondes sense pausa entre estacions (descans 2 min entre rondes):\n• 250m SkiErg fort\n• 20 Walking Lunges amb sac (20 kg)\n• 800m Carrera a ritme de competició (10K pace)'
           }
         ];
       }
@@ -1520,40 +1455,27 @@ Min 4: Descans'
             tag: 'Bloc A · Tracció i Empenta Pesada',
             load: `4x5 @ ${dlLoad} kg (${ctx.intensityPct}%)`,
             title: 'Deadlift + Sled Push/Pull',
-            desc: `• Deadlift: 4x5 @ ${dlLoad} kg (descans 2:30 min).
-• Potència lineal: 5x25m Sled Push pesat (o 20 Heavy KB Swings 32 kg + 40m Farmer Carry 2x32 kg).`
+            desc: `• Deadlift: 4x5 @ ${dlLoad} kg (descans 2:30 min).\n• Potència lineal: 5x25m Sled Push pesat (o 20 Heavy KB Swings 32 kg + 40m Farmer Carry 2x32 kg).`
           },
           {
             tag: 'Bloc B · Simulacre d’Estacions Híbrid',
             load: ctx.phaseType === 'test' ? 'Simulacre complet' : '3-4 Rondes · Tempo',
             title: 'Motor Aeròbic i Resistència Muscular',
-            desc: '3 Rondes:
-• 600m Carrera
-• 500m Rem Concept2
-• 30 Wall Balls (9 kg)
-• 20m Burpee Broad Jumps
-Descans 90s entre rondes.'
+            desc: '3 Rondes:\n• 600m Carrera\n• 500m Rem Concept2\n• 30 Wall Balls (9 kg)\n• 20m Burpee Broad Jumps\nDescans 90s entre rondes.'
           }
         ];
       }
 
-      // Descans 4 Híbrid
       return [
         {
           tag: 'Bloc A · Llindar Ergòmetres',
           load: 'Intervals 5x4 min',
           title: 'Alternança SkiErg / Rem / Carrera',
-          desc: '5 blocs de 4 min treball / 90s descans:
-• Bloc 1 i 4: Carrera a ritme 5K
-• Bloc 2 i 5: SkiErg + 15 Wall Balls cada minut
-• Bloc 3: Rem Concept2 sostingut'
+          desc: '5 blocs de 4 min treball / 90s descans:\n• Bloc 1 i 4: Carrera a ritme 5K\n• Bloc 2 i 5: SkiErg + 15 Wall Balls cada minut\n• Bloc 3: Rem Concept2 sostingut'
         }
       ];
     }
 
-    /* =========================================================
-       RENDERING: TODAY VIEW
-    ========================================================= */
     function renderToday() {
       const todayYmd = toYMD(new Date());
       const dateLabel = document.getElementById('todayDateLabel');
@@ -1573,7 +1495,6 @@ Descans 90s entre rondes.'
         macroPill.textContent = `✦ Any ${ctx.yearNum} · Cicle ${ctx.cycleNum} · ${ctx.cycleName} ⓘ`;
       }
 
-      // Shift badge
       const badgeWrap = document.getElementById('todayShiftBadgeWrap');
       const activePause = getActivePauseForDate(selectedDate);
       if (badgeWrap) {
@@ -1585,7 +1506,6 @@ Descans 90s entre rondes.'
         }
       }
 
-      // Day track segmented buttons
       const btnCF = document.getElementById('dayTrackCF');
       const btnHY = document.getElementById('dayTrackHY');
       if (btnCF) btnCF.classList.toggle('active', activeTrack === 'crossfit');
@@ -1596,7 +1516,6 @@ Descans 90s entre rondes.'
         overrideNotice.style.display = appState.dayTracks[selectedDate] ? 'block' : 'none';
       }
 
-      // Post-guard panel
       const postPanel = document.getElementById('postGuardPanel');
       if (postPanel) {
         postPanel.style.display = (!activePause && shift.type === 'post') ? 'block' : 'none';
@@ -1607,7 +1526,6 @@ Descans 90s entre rondes.'
         if (bHard) bHard.className = fat === 'hard' ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-outlined';
       }
 
-      // Pause banner
       const pauseBanner = document.getElementById('activePauseBanner');
       if (pauseBanner) {
         if (activePause) {
@@ -1619,7 +1537,6 @@ Descans 90s entre rondes.'
         }
       }
 
-      // Workout blocks
       const blocksWrap = document.getElementById('workoutBlocksContainer');
       if (blocksWrap) {
         if (activePause) {
@@ -1642,13 +1559,11 @@ Descans 90s entre rondes.'
         }
       }
 
-      // Undo adjustment button
       const undoWrap = document.getElementById('undoAdjustWrap');
       if (undoWrap) {
         undoWrap.style.display = appState.adjustments[selectedDate] ? 'block' : 'none';
       }
 
-      // Session logs
       const log = appState.logs[selectedDate] || { completed: false, notes: '' };
       const notesEl = document.getElementById('sessionNotes');
       if (notesEl) notesEl.value = log.notes || '';
@@ -1665,9 +1580,6 @@ Descans 90s entre rondes.'
       }
     }
 
-    /* =========================================================
-       RENDERING: CALENDAR VIEW
-    ========================================================= */
     function renderCalendar() {
       const titleEl = document.getElementById('calMonthTitle');
       const gridEl = document.getElementById('calDaysGrid');
@@ -1683,7 +1595,7 @@ Descans 90s entre rondes.'
         macroPill.textContent = `✦ Any ${ctx.yearNum} · Cicle ${ctx.cycleNum} · ${ctx.cycleName} ⓘ`;
       }
 
-      const startDow = (firstDay.getDay() + 6) % 7; // Monday = 0
+      const startDow = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
       const todayYmd = toYMD(new Date());
 
@@ -1735,9 +1647,6 @@ Descans 90s entre rondes.'
       renderCalendar();
     }
 
-    /* =========================================================
-       RENDERING: PRS & MASTER PERCENTILES
-    ========================================================= */
     function computeMasterPercentile(mov) {
       const bw = appState.profile.weight || 83;
       const age = new Date().getFullYear() - (appState.profile.birthYear || 1982);
@@ -1896,9 +1805,6 @@ Descans 90s entre rondes.'
       showToast('Exercici afegit al catàleg');
     }
 
-    /* =========================================================
-       INTERACTIONS & CONTROLS
-    ========================================================= */
     function switchTab(tabName) {
       document.querySelectorAll('.view-section').forEach(s => {
         s.classList.remove('active');
@@ -2003,9 +1909,6 @@ Descans 90s entre rondes.'
       }
     });
 
-    /* =========================================================
-       SHIFT RULES, ADJUSTMENTS & PROGRAM PAUSE
-    ========================================================= */
     function renderShiftHistory() {
       document.getElementById('shiftEffectiveDate').value = selectedDate;
       const list = document.getElementById('shiftHistoryList');
@@ -2132,9 +2035,6 @@ Descans 90s entre rondes.'
       if (profBadge) profBadge.textContent = `${appState.profile.weight} kg · ${age} anys`;
     }
 
-    /* =========================================================
-       JSON BACKUP & RESTORE
-    ========================================================= */
     function downloadJsonBackup() {
       const dataStr = JSON.stringify(appState, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
@@ -2194,15 +2094,6 @@ Descans 90s entre rondes.'
         showToast('Error: format JSON invàlid');
       }
     }
-
-    /* =========================================================
-       FIREBASE CLOUD SYNC (LAZY & NON-BLOCKING)
-    ========================================================= */
-    let fbApp = null;
-    let fbAuth = null;
-    let fbDb = null;
-    let fbUser = null;
-    let fbSdkLoaded = false;
 
     function getActiveFirebaseConfig() {
       try {
@@ -2382,11 +2273,9 @@ Descans 90s entre rondes.'
       showToast('Sincronització executada');
     }
 
-    /* =========================================================
-       INIT
-    ========================================================= */
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('firebaseConfigInput').value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
+      const cfgInput = document.getElementById('firebaseConfigInput');
+      if (cfgInput) cfgInput.value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
       updateHeaderUI();
       renderToday();
       renderPRs();
