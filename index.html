@@ -928,6 +928,7 @@
       { id: 'weighted_pullup', name: 'Weighted Pull-Up (1RM Llast)', category: 'Gimnàstics', unit: 'kg', value: 64, stdRatio: 0.65, history: [{ date: '2026-01-10', value: 64 }] },
       { id: 'snatch', name: 'Snatch (Arrancada)', category: 'Olímpics', unit: 'kg', value: 85, stdRatio: 1.12, history: [{ date: '2026-01-10', value: 85 }] },
       { id: 'clean_jerk', name: 'Clean & Jerk (Dos Temps)', category: 'Olímpics', unit: 'kg', value: 110, stdRatio: 1.38, history: [{ date: '2026-01-10', value: 110 }] },
+      { id: 'power_clean', name: 'Power Clean', category: 'Olímpics', unit: 'kg', value: 105, stdRatio: 1.28, history: [{ date: '2026-01-10', value: 105 }] },
       { id: 'run_5k', name: '5K Carrera (segons)', category: 'Híbrid', unit: 'sec', value: 1215, stdRef: 1180, lowerBetter: true, history: [{ date: '2026-01-10', value: 1215 }] },
       { id: 'skierg_1k', name: '1000m SkiErg (segons)', category: 'Híbrid', unit: 'sec', value: 218, stdRef: 210, lowerBetter: true, history: [{ date: '2026-01-10', value: 218 }] },
       { id: 'row_2k', name: '2000m Rem Concept2 (segons)', category: 'Híbrid', unit: 'sec', value: 425, stdRef: 415, lowerBetter: true, history: [{ date: '2026-01-10', value: 425 }] },
@@ -1091,10 +1092,11 @@
       const cycleLen = onDays + offDays;
       const diff = diffDaysYMD(activeRule.effectiveDate, ymd);
       const mod = ((diff % cycleLen) + cycleLen) % cycleLen;
+      const guardBlockIndex = Math.max(0, Math.floor(diff / cycleLen));
 
-      if (mod === 0) return { type: 'guard', dayIndex: 0, pattern: activeRule.pattern, label: '🚒 Guàrdia 24h' };
-      if (mod === 1) return { type: 'post', dayIndex: 1, pattern: activeRule.pattern, label: '🌅 Post-Guàrdia (Descans 1)' };
-      return { type: 'train', dayIndex: mod, pattern: activeRule.pattern, label: `💪 Descans ${mod} · Entrenament` };
+      if (mod === 0) return { type: 'guard', dayIndex: 0, guardBlockIndex, pattern: activeRule.pattern, label: `🚒 Guàrdia 24h · Bloc #${guardBlockIndex + 1}` };
+      if (mod === 1) return { type: 'post', dayIndex: 1, guardBlockIndex, pattern: activeRule.pattern, label: `🌅 Post-Guàrdia (Descans 1) · Bloc #${guardBlockIndex + 1}` };
+      return { type: 'train', dayIndex: mod, guardBlockIndex, pattern: activeRule.pattern, label: `💪 Descans ${mod} · Bloc #${guardBlockIndex + 1}` };
     }
 
     function getActivePauseForDate(ymd) {
@@ -1132,47 +1134,55 @@
     }
 
     /* =========================================================
-       PERIODIZATION & DUAL WORKOUT GENERATOR
+       PERIODIZATION & ALGORITHMIC GENERATOR (WODPROOF STYLE + Z2)
        ========================================================= */
     function getProgramContext(ymd) {
       const offsetDays = getCumulativeOffset(ymd);
       const effectiveYmd = addDaysYMD(ymd, offsetDays);
       const totalDays = Math.max(0, diffDaysYMD(appState.profile.programStart, effectiveYmd));
-      const totalWeeks = Math.floor(totalDays / 7);
-      const yearNum = Math.floor(totalWeeks / 48) + 1;
-      const weekOfYear = (totalWeeks % 48) + 1;
-      const cycleNum = Math.floor((weekOfYear - 1) / 12) + 1;
-      const weekInCycle = ((weekOfYear - 1) % 12) + 1;
+      const shift = getShiftInfo(ymd);
 
-      const cycleNames = [
-        'Base Estructural i Aeròbica',
-        'Força Màxima i Potència',
-        'Tolerància Lactàtica i Ritme',
-        'Pic de Rendiment i Consolidació'
+      // Cada bloc de guàrdia + descansos avança el motor de periodització (5 cicles x 12 setmanes = 60 setmanes)
+      const totalWeeks = Math.floor(totalDays / 7);
+      const macroRound = Math.floor(totalWeeks / 60) + 1;
+      const weekInMacro = (totalWeeks % 60) + 1; // 1..60
+      const cycleNum = Math.floor((weekInMacro - 1) / 12) + 1; // 1..5
+      const weekInCycle = ((weekInMacro - 1) % 12) + 1; // 1..12
+
+      const cycleMeta = [
+        { name: 'Base Estructural, Halterofília i Z2', focus: 'Control tècnic, volum moderat i capil·larització aeròbica' },
+        { name: 'Motor Aeròbic, Força Sub-Màxima i Z2', focus: 'Intervals d’Engine (Run/Row/Bike), força i accesoris KB/DB' },
+        { name: 'Potència Olímpica i Tolerància Lactàtica', focus: 'Complexes d’halterofília al 80-85% i metcons de llindar' },
+        { name: 'Força Màxima i Compromised Endurance', focus: 'Onades pesades (85-90%) i treball sota fatiga acumulada' },
+        { name: 'Pic de Rendiment, Simulacres i Z2', focus: 'Realització de pics (90-95%), simulacres i consolidació' }
       ];
 
       let phaseType = 'accumulation';
       let phaseLabel = 'Acumulació';
-      let intensityPct = 76;
+      let intensityPct = 75;
 
       if (weekInCycle === 6 || weekInCycle === 11) {
         phaseType = 'deload';
         phaseLabel = 'Descàrrega (Deload)';
-        intensityPct = 62;
+        intensityPct = 64;
       } else if (weekInCycle === 12) {
         phaseType = 'test';
-        phaseLabel = 'Setmana de Test / Simulacre';
+        phaseLabel = 'Test 1RM / Simulacre';
         intensityPct = 92;
+      } else if (weekInCycle === 2) {
+        phaseType = 'peak_early';
+        phaseLabel = 'Test Tècnic 1RM & Sprints';
+        intensityPct = 88;
       } else if (weekInCycle >= 8) {
         phaseType = 'peak';
         phaseLabel = 'Pic / Realització';
-        intensityPct = 86 + (cycleNum * 1.5);
+        intensityPct = 85 + (cycleNum * 1.2);
       } else if (weekInCycle >= 4) {
         phaseType = 'intensification';
         phaseLabel = 'Intensificació';
-        intensityPct = 80 + (cycleNum * 1.2);
+        intensityPct = 79 + (cycleNum * 1);
       } else {
-        intensityPct = 73 + (weekInCycle * 1.5) + (cycleNum * 1);
+        intensityPct = 72 + (weekInCycle * 1.5) + (cycleNum * 0.8);
       }
 
       if (isSoftReturnDay(ymd)) {
@@ -1180,12 +1190,18 @@
         phaseLabel += ' · Adaptació tornada';
       }
 
+      const info = cycleMeta[cycleNum - 1] || cycleMeta[0];
+
       return {
-        yearNum,
-        weekOfYear,
+        effectiveYmd,
+        totalDays,
+        macroRound,
+        weekInMacro,
         cycleNum,
         weekInCycle,
-        cycleName: cycleNames[cycleNum - 1] || cycleNames[0],
+        guardBlockIndex: shift.guardBlockIndex,
+        cycleName: `Cicle ${cycleNum}/5 · ${info.name}`,
+        cycleFocus: info.focus,
         phaseType,
         phaseLabel,
         intensityPct: Math.min(95, Math.round(intensityPct))
@@ -1201,13 +1217,108 @@
       return Math.round(kg / 2.5) * 2.5;
     }
 
+    // Generador determinista pseudoaleatori per combinar estímuls sense repetir mai la mateixa plantilla entre guàrdies
+    function pickBySeed(arr, seed) {
+      const idx = ((Math.abs(Math.floor(seed)) % arr.length) + arr.length) % arr.length;
+      return arr[idx];
+    }
+
+    function getPeriodizedScheme(ctx, seed) {
+      if (ctx.phaseType === 'deload') {
+        return {
+          oly: `EMOM 10 min · 2 reps @ ${round25(68)}% (tècnica fluida)`,
+          str: '4x4 @ 70-72% (descans 90s, sense fallada)',
+          pctFactor: 0.68
+        };
+      }
+      if (ctx.phaseType === 'test' || ctx.phaseType === 'peak_early') {
+        return {
+          oly: 'In 15 min: Build to 1RM tècnic sòlid',
+          str: 'In 18 min: Build to 1RM (o 3RM pesat)',
+          pctFactor: 0.92
+        };
+      }
+      if (ctx.phaseType === 'peak') {
+        const strWaves = ['5x2', '4x2', '3x2', '3x1 + 2x3 back-off'];
+        const olyWaves = ['Every 90s x 12 min: 1+1 @ 82-88%', '3x3 @ 75%, 3x2 @ 82%, 2x1 @ 90%', '8x1 @ 82-86% every 90s'];
+        return {
+          oly: pickBySeed(olyWaves, seed),
+          str: `${pickBySeed(strWaves, seed + 1)} @ ${ctx.intensityPct}%`,
+          pctFactor: ctx.intensityPct / 100
+        };
+      }
+      if (ctx.phaseType === 'intensification') {
+        const strWaves = ['4x5', '5x4', '4x4', '2x4 · 2x3 · 2x2'];
+        const olyWaves = ['Every 90s x 12 min: 2 reps @ 78-82%', '6x2 @ 80% (no touch & go)', 'Every 75s x 10 min: Complex (1+1) @ 75-82%'];
+        return {
+          oly: pickBySeed(olyWaves, seed),
+          str: `${pickBySeed(strWaves, seed + 2)} @ ${ctx.intensityPct}%`,
+          pctFactor: ctx.intensityPct / 100
+        };
+      }
+      const accStr = ['6x4', '5x5', '3x6', '2x4 · 2x3 · 2x2'];
+      const accOly = ['Every 75s x 10 min: 1 rep @ 65-80%', 'Every 90s x 12 min: 3 reps @ 70-75%', 'EMOM 10 min: 2 High Hang / Hang @ 70-75%'];
+      return {
+        oly: pickBySeed(accOly, seed),
+        str: `${pickBySeed(accStr, seed + 1)} @ ${ctx.intensityPct}%`,
+        pctFactor: ctx.intensityPct / 100
+      };
+    }
+
+    function buildZone2Block(seed, track, isPostHard) {
+      if (isPostHard) {
+        const hardOpts = [
+          '25-30 min Rem Concept2 @ 125-135 bpm (20 spm) + 8 min mobilitat toràcica i malucs.',
+          '25-30 min BikeErg o caminada ràpida en pendent @ 125-135 bpm + 5 min respiració diafragmàtica.',
+          '25 min SkiErg suau @ 125-135 bpm + 10 min estiraments de cadena posterior.'
+        ];
+        return {
+          tag: 'Zona 2 Baixa · Recuperació SNC',
+          load: '25-30 min · Z1-Z2 (<135 bpm)',
+          title: 'Descàrrega Post-Guàrdia (<4h son)',
+          desc: `• ${pickBySeed(hardOpts, seed)}\n• Sense impacte articular ni esforços glucolítics.`
+        };
+      }
+
+      const z2Circuits = [
+        {
+          title: 'Aerobic Conditioning · Circuit Mixt Z2',
+          load: '35-40 min · Zona 2 (132-144 bpm)',
+          desc: 'Treball continu en Zona 2 (repetir cicle fins al temps límit):\n• 500m Carrera suau\n• 40 cal Rem Concept2\n• 30 Air Squats controlats\n• 45s Plank Hold + 2 TGU per braç (16 kg)'
+        },
+        {
+          title: 'Motor Monoestructural Zona 2 (Run / Row / Ski)',
+          load: '40 min · Zona 2 Conversacional',
+          desc: '• 40 min alternant cada 10 min: Rem Concept2 / SkiErg / BikeErg / Trote suau.\n• Mantenir respiració nasal i freqüència cardíaca estable en Zona 2.'
+        },
+        {
+          title: 'Base Aeròbica + Carries & Core Estàtic (Z2)',
+          load: '35-40 min · Zona 2',
+          desc: 'Flux continu sense pujar pulsacions:\n• 800m Carrera suau\n• 50 cal SkiErg o BikeErg\n• 50m 2 KB Carry (1 Overhead + 1 Front Rack @ 16-20 kg)\n• 45s Hollow Body Hold'
+        },
+        {
+          title: 'Endurance Z2 + Equilibri Invertit i Tècnica',
+          load: '35 min · Zona 2',
+          desc: 'Cicles continus a ritme aeròbic:\n• 30 cal Rem\n• 400m Carrera\n• 25 ft Handstand Walk (o 20s Handstand Hold)\n• 20 Box Step-Ups (50 cm)'
+        }
+      ];
+
+      const chosen = pickBySeed(z2Circuits, seed);
+      return {
+        tag: track === 'hybrid' ? 'Motor Aeròbic · Zona 2' : 'Aerobic Conditioning · Zona 2',
+        load: chosen.load,
+        title: chosen.title,
+        desc: chosen.desc
+      };
+    }
+
     function buildWorkoutBlocks(ymd, track, shift, ctx) {
       if (shift.type === 'guard') {
         return [{
           tag: 'Torn Operatiu 24h',
-          load: 'Descans actiu',
+          load: 'Guàrdia · Prioritat Servei',
           title: 'Guàrdia al Parc de Bombers',
-          desc: 'Prioritat operativa i gestió de descans.\n• Mobilitat articular suau 10-12 min si la guàrdia ho permet.\n• Hidratació i ingesta proteica regular.'
+          desc: '• Gestió d’energia i descans operatiu.\n• Opcional si hi ha marge: 10-12 min de mobilitat articular i descompressió lumbar.'
         }];
       }
 
@@ -1221,154 +1332,348 @@
         }];
       }
 
-      const sq = getPrVal('back_squat', 160);
-      const dl = getPrVal('deadlift', 200);
-      const bp = getPrVal('bench_press', 125);
-      const sp = getPrVal('strict_press', 78);
-      const sn = getPrVal('snatch', 85);
-      const cj = getPrVal('clean_jerk', 110);
-      const pu = getPrVal('weighted_pullup', 64);
-      const pct = ctx.intensityPct / 100;
+      // Llavor única combinant el bloc de guàrdia, el cicle i la setmana
+      const baseSeed = (shift.guardBlockIndex * 7) + (ctx.cycleNum * 13) + ctx.weekInCycle;
 
+      /* ===================================================================
+         DESCANS 1: POST-GUÀRDIA -> ZONA 2 + SUPORT TÈCNIC / GIMNÀSTICS SUAUS
+         =================================================================== */
       if (shift.type === 'post') {
         const fatigue = appState.fatigue[ymd] || 'normal';
-        if (fatigue === 'hard') {
-          return [{
-            tag: 'Recuperació Sistema Nerviós',
-            load: 'Zona 1-2 · RPE 5',
-            title: 'Protocol Post-Guàrdia Dura (<4h son)',
-            desc: '1. Mobilitat toràcica i malucs: 12 min flux continu.\n2. Ergòmetre suau (Rem o SkiErg): 25-30 min @ 125-135 bpm (ritme conversacional).\n3. Respiració diafragmàtica 5 min en acabar.'
-          }];
+        const isHard = fatigue === 'hard';
+        const z2Block = buildZone2Block(baseSeed, track, isHard);
+
+        if (isHard) {
+          return [
+            z2Block,
+            {
+              tag: 'Mobilitat i Reset',
+              load: '10 min · Recuperació',
+              title: 'Alliberament Miofascial i Respiració',
+              desc: '• 10 min de mobilitat de malucs, turmells i cintura escapular.\n• Prioritzar hidratació i descans nocturn.'
+            }
+          ];
         }
-        if (track === 'hybrid') {
-          return [{
-            tag: 'Motor Aeròbic · Zona 2',
-            load: '40 min · RPE 6',
-            title: 'Base Aeròbica + Estabilitat de Core',
-            desc: '• 35 min carrera suau o SkiErg/Rem @ 135-145 bpm.\n• 3 rondes sense pressa: 40m Farmer Carry (2x24 kg) + 45s Plank + 15 Band Pull-Aparts.'
-          }];
-        }
-        return [{
-          tag: 'Aeròbic + Tècnica Lleugera',
-          load: '35-40 min · RPE 6',
-          title: 'Post-Guàrdia: Flux Aeròbic i Gimnàstics',
-          desc: '• 25 min Rem / BikeErg @ Zona 2 (135-145 bpm).\n• 12 min EMOM tècnic:\n  Min 1: 3-4 Strict Pull-Ups controlats\n  Min 2: 20s Handstand Hold\n  Min 3: 10 Cossack Squats.'
-        }];
+
+        const postSupport = track === 'hybrid'
+          ? [
+              '• 3 rondes no per temps: 40m Farmer Carry (2x24 kg) + 12 Single-Leg RDL lleugers + 45s Side Plank c/costat.',
+              '• 3 rondes no per temps: 30m Overhead KB Carry (2x16 kg) + 15 Band Pull-Aparts + 12 Dead Bugs lents.',
+              '• 4 rondes suaus: 20m Sled Drag lleuger o Walking Lunges sense pes + 40s Hollow Hold.'
+            ]
+          : [
+              '• 3 rondes no per temps: 4-6 Strict Pull-Ups controlats + 15s Ring Support Hold + 10 Cossack Squats.',
+              '• EMOM 9 min (tècnica pura): Min 1: 3 Strict Ring Dips · Min 2: 20s Handstand Hold · Min 3: 30 Double Unders relaxats.',
+              '• 3 rondes no per temps: 8-10 Tempo Ring Rows (3s baixada) + 12 GHD / AbMat Sit-Ups + 10 Scapular Pull-Ups.'
+            ];
+
+        return [
+          z2Block,
+          {
+            tag: 'Complement Post-Guàrdia',
+            load: '12-15 min · RPE 6',
+            title: track === 'hybrid' ? 'Estabilitat Postural i Carries Lleugers' : 'Gimnàstics Estrictes i Control Escapular',
+            desc: pickBySeed(postSupport, baseSeed + 1)
+          }
+        ];
       }
 
-      const dayIdx = shift.dayIndex;
+      /* ===================================================================
+         CÀLCULS DE CÀRREGUES REALS SOBRE PRs
+         =================================================================== */
+      const scheme = getPeriodizedScheme(ctx, baseSeed);
+      const p = scheme.pctFactor;
+      const snVal = getPrVal('snatch', 85);
+      const cjVal = getPrVal('clean_jerk', 110);
+      const pcVal = getPrVal('power_clean', 105);
+      const sqVal = getPrVal('back_squat', 160);
+      const fsqVal = getPrVal('front_squat', 135);
+      const dlVal = getPrVal('deadlift', 200);
+      const bpVal = getPrVal('bench_press', 125);
+      const spVal = getPrVal('strict_press', 78);
+      const puVal = getPrVal('weighted_pullup', 64);
 
+      /* ===================================================================
+         DESCANS 2: SESSIÓ PRINCIPAL A (WEIGHTLIFTING + STRENGTH + SHORT METCON)
+         =================================================================== */
+      if (shift.dayIndex === 2) {
+        if (track === 'crossfit') {
+          // 1. Bloc d'Halterofília + Drill tècnic (estil Wodproof Day 1 / Day 4)
+          const olyMovements = [
+            {
+              name: 'Snatch (Arrancada)',
+              refKg: round25(snVal * p),
+              drill: 'EMOM 8 min @ 55-60%: tria entre 3 Snatch Pull / 2 Snatch Balance + OHS / HPS + HPS (deep catch) + Snatch.'
+            },
+            {
+              name: 'Clean & Jerk (Dos Temps)',
+              refKg: round25(cjVal * p),
+              drill: 'EMOM 8 min @ 55-60%: 3 Jerk des de rack (3s pausa recepció) / 3 High Hang Clean / 1 Front Squat progressiu.'
+            },
+            {
+              name: 'Power Snatch + Overhead Squat',
+              refKg: round25(snVal * Math.min(0.9, p)),
+              drill: 'EMOM 8 min @ 60%: 2 Behind-the-Neck Snatch Push Press + 2 OHS (o 2 Hang Snatch amb 2s pausa).'
+            },
+            {
+              name: 'Power Clean + Push Jerk',
+              refKg: round25(pcVal * p),
+              drill: 'EMOM 8 min @ 60%: 3 High Hang Power Clean + 2 Split/Push Jerk enfocant velocitat sota barra.'
+            }
+          ];
+          const olyPick = pickBySeed(olyMovements, baseSeed);
+
+          // 2. Bloc de Força Principal + Strength Set accessori (estil Wodproof Day 2)
+          const strCombos = [
+            {
+              title: 'Back Squat + Shoulder Press',
+              main: `• Back Squat: ${scheme.str} (~${round25(sqVal * p)} kg)\n• Shoulder Press: ${scheme.str} (~${round25(spVal * p)} kg)`,
+              acc: 'Strength Set (3 rondes NFT, descans 60-90s):\n• 8 Romanian Deadlift (RDL)\n• 8 Bench Press\n• 8 Front Rack Reverse Lunges per cama'
+            },
+            {
+              title: 'Front Squat + Push Press',
+              main: `• Front Squat: ${scheme.str} (~${round25(fsqVal * p)} kg)\n• Push Press: ${scheme.str} (~${round25(spVal * (p + 0.06))} kg)`,
+              acc: 'Strength Set (3 rondes NFT, descans 60-90s):\n• 8 Single-Leg Deadlift amb 2 KB per cama\n• 12 Dumbbell Bench Press\n• 16 Alternating Front Rack Lunges'
+            },
+            {
+              title: 'Deadlift + Bench Press',
+              main: `• Deadlift (no touch & go): ${scheme.str} (~${round25(dlVal * p)} kg)\n• Bench Press: ${scheme.str} (~${round25(bpVal * p)} kg)`,
+              acc: 'Strength Set (4 rondes NFT, descans 60s):\n• 6 Strict Weighted Pull-Ups (+${round25(puVal * (p - 0.15))} kg)\n• 8 Barbell Good Mornings'
+            },
+            {
+              title: 'Back Squat + Weighted Pull-Ups',
+              main: `• Back Squat: ${scheme.str} (~${round25(sqVal * p)} kg)\n• Weighted Strict Pull-Ups: 4x5 (+${round25(puVal * (p - 0.12))} kg)`,
+              acc: 'Strength Set (3 rondes NFT):\n• 8 Incline Dumbbell Bench Press\n• 8 Back Rack Barbell Reverse Lunges per cama\n• 15 Weighted Sit-Ups'
+            }
+          ];
+          const strPick = pickBySeed(strCombos, baseSeed + 2);
+
+          // 3. Metcon Curt / Sprint (8-12 min)
+          const shortMetcons = [
+            {
+              load: 'AMRAP 8 min · Alta Intensitat',
+              title: 'Thrusters & Burpee Box Jump Overs',
+              desc: 'AMRAP 8 min:\n• 8 Thrusters (52.5 kg)\n• 10 Burpee Box Jump Overs (60 cm)'
+            },
+            {
+              load: '5 Ronds Sprint · 3 min descans',
+              title: 'All-Out Barbell & Gimnàstics',
+              desc: '5 rondes al 100% (descans 3 min entre rondes):\n• 6 Power Cleans (70-80 kg)\n• 9 Toes-to-Bar\n• 12 Bar-Facing Burpees'
+            },
+            {
+              load: '6x AMRAP 1 min · 3 min descans',
+              title: 'Intervals Anaeròbics Alàctics/Làctics',
+              desc: '6 blocs d’1 min AMRAP (3 min pausa):\n• 5 Push Press (60 kg)\n• 10 Pull-Ups\n• Màxims Lateral Burpees Over Barbell en el temps restant'
+            },
+            {
+              load: '3 RFT · Time Cap 10 min',
+              title: 'Couple de Potència i Salt',
+              desc: '3 rondes per temps:\n• 90 Double Unders\n• 21 Kettlebell Swings (24-32 kg)\n• 12 Hang Power Snatches (42.5 kg)'
+            },
+            {
+              load: 'Every 4 min x 5 Ronds (20 min)',
+              title: 'Intervals Estil Wodproof Cicle 2',
+              desc: 'Cada 4 min x 5 rondes (sprint + recuperació):\n• 9 Thrusters (60 kg)\n• 15 cal Rem Concept2\n• 6 Bar Muscle-Ups (o 10 C2B)'
+            }
+          ];
+          const metconPick = pickBySeed(shortMetcons, baseSeed + 3);
+
+          return [
+            {
+              tag: `Bloc 1 · Weightlifting (Cicle ${ctx.cycleNum} · Set. ${ctx.weekInCycle})`,
+              load: `${scheme.oly} · Ref ~${olyPick.refKg} kg`,
+              title: olyPick.name,
+              desc: `${olyPick.drill}`
+            },
+            {
+              tag: 'Bloc 2 · Strength & Accessory',
+              load: `${ctx.intensityPct}% · ${ctx.phaseLabel}`,
+              title: strPick.title,
+              desc: `${strPick.main}\n\n${strPick.acc}`
+            },
+            {
+              tag: 'Bloc 3 · Short Metcon',
+              load: metconPick.load,
+              title: metconPick.title,
+              desc: metconPick.desc
+            }
+          ];
+        }
+
+        // TRACK HÍBRID - DESCANS 2 (Força funcional + Potència + Compromised Running)
+        const hyStrengths = [
+          {
+            title: 'Back Squat + Strict Press + RDL',
+            desc: `• Back Squat: ${scheme.str} (~${round25(sqVal * p)} kg)\n• Strict Press: ${scheme.str} (~${round25(spVal * p)} kg)\n• Accessori: 3x8 Romanian Deadlift + 3x16 Front Rack Lunges`
+          },
+          {
+            title: 'Deadlift + Bench Press + Carries',
+            desc: `• Deadlift: ${scheme.str} (~${round25(dlVal * p)} kg)\n• Bench Press: ${scheme.str} (~${round25(bpVal * p)} kg)\n• Accessori: 4x40m Farmer Carry pesat (2x32 kg) + 4x6 Weighted Pull-Ups`
+          },
+          {
+            title: 'Front Squat + Push Press + Unilateral',
+            desc: `• Front Squat: ${scheme.str} (~${round25(fsqVal * p)} kg)\n• Push Press: ${scheme.str} (~${round25(spVal * (p + 0.06))} kg)\n• Accessori: 3x8 Single-Leg DL (2 KB) + 3x10/cama Bulgarian Split Squats`
+          }
+        ];
+        const hyCompromised = [
+          {
+            load: '4 Rondes · 2 min descans',
+            title: 'Compromised Running + SkiErg + Lunges',
+            desc: '4 rondes sense pausa entre estacions:\n• 250m SkiErg fort\n• 20 Walking Lunges amb sac (20 kg)\n• 800m Carrera a ritme de competició (10K pace)'
+          },
+          {
+            load: '5 Rondes · 90s descans',
+            title: 'Sled Push/Pull + Carrera Ràpida',
+            desc: '5 rondes:\n• 25m Sled Push pesat (o 25 Heavy KB Swings 32 kg)\n• 25m Sled Pull (o 15 Bent-Over Rows 70 kg)\n• 400m Carrera a ritme 5K'
+          },
+          {
+            load: '4x AMRAP 5 min · 90s descans',
+            title: 'Intervals Hyrox Estacions',
+            desc: '4 blocs de 5 min:\n• Buy-in: 600m Carrera\n• Temps restant AMRAP: 15 Wall Balls (9 kg) + 10 Burpee Broad Jumps'
+          }
+        ];
+        const hsPick = pickBySeed(hyStrengths, baseSeed);
+        const hcPick = pickBySeed(hyCompromised, baseSeed + 1);
+
+        return [
+          {
+            tag: `Bloc 1 · Força Híbrida (Cicle ${ctx.cycleNum} · Set. ${ctx.weekInCycle})`,
+            load: `${ctx.intensityPct}% · ${ctx.phaseLabel}`,
+            title: hsPick.title,
+            desc: hsPick.desc
+          },
+          {
+            tag: 'Bloc 2 · Compromised Endurance',
+            load: hcPick.load,
+            title: hcPick.title,
+            desc: hcPick.desc
+          }
+        ];
+      }
+
+      /* ===================================================================
+         DESCANS 3+: SESSIÓ PRINCIPAL B (ENGINE / LONG METCON + GYMNASTICS + Z2)
+         =================================================================== */
       if (track === 'crossfit') {
-        if (dayIdx === 2) {
-          const sqLoad = round25(sq * pct);
-          const bpLoad = round25(bp * (pct - 0.02));
-          const setsReps = ctx.phaseType === 'deload' ? '3x4' : (ctx.phaseType === 'test' ? '1RM / 3RM Test' : '4x5');
-          return [
-            {
-              tag: 'Bloc A · Força Tren Inferior',
-              load: `${setsReps} @ ${sqLoad} kg (${ctx.intensityPct}%)`,
-              title: 'Back Squat',
-              desc: 'Descans 2:30-3 min entre sèries. Baixada controlada (2s) i pujada explosiva.'
-            },
-            {
-              tag: 'Bloc B · Empenta i Tracció',
-              load: `4x6 @ ${bpLoad} kg`,
-              title: 'Bench Press + Weighted Pull-Ups',
-              desc: `• Bench Press: 4 sèries x 6 reps @ ${bpLoad} kg.\n• Superset: 4x5 Dominades llastades (+${round25(pu * (pct - 0.15))} kg).`
-            },
-            {
-              tag: 'Bloc C · Metcon CrossFit',
-              load: ctx.phaseType === 'deload' ? '10 min RPE 7' : '14-16 min AMRAP',
-              title: ctx.cycleNum % 2 === 1 ? 'Couple Aeròbic-Gimnàstic' : 'Triplet Mixt',
-              desc: ctx.cycleNum % 2 === 1
-                ? 'AMRAP 15 min:\n• 400m Carrera\n• 15 Toes-to-Bar\n• 12 Dumbbell Thrusters (2x22.5 kg)'
-                : '4 Rondes per temps:\n• 500m Rem\n• 12 Chest-to-Bar Pull-Ups\n• 15 Box Jumps (60 cm)'
-            }
-          ];
-        }
-        if (dayIdx === 3) {
-          const olyName = ctx.weekOfYear % 2 === 1 ? 'Snatch (Arrancada)' : 'Clean & Jerk (Dos Temps)';
-          const olyRef = ctx.weekOfYear % 2 === 1 ? sn : cj;
-          const olyLoad = round25(olyRef * (pct - 0.03));
-          const dlLoad = round25(dl * (pct - 0.04));
-          return [
-            {
-              tag: 'Bloc A · Halterofília',
-              load: `5x2 @ ${olyLoad} kg`,
-              title: olyName,
-              desc: 'Prioritat velocitat sota la barra i recepció sòlida. Descans 2 min.'
-            },
-            {
-              tag: 'Bloc B · Cadena Posterior',
-              load: `3x5 @ ${dlLoad} kg`,
-              title: 'Deadlift (Pes Mort)',
-              desc: 'Reset complet a cada repetició. Mantenir tensió dorsal.'
-            },
-            {
-              tag: 'Bloc C · Metcon Alta Intensitat',
-              load: 'For Time · Cap 12 min',
-              title: 'Potència i Llindar',
-              desc: '21 - 15 - 9 repeticions:\n• Power Cleans (60 kg)\n• Burpees Over Bar\n• 30 Double Unders després de cada ronda'
-            }
-          ];
-        }
-        return [
+        // En Cicle 1: Long Metcon + Gimnàstics + Zona 2
+        // En Cicles 2-5: Engine (Run/Row/Bike) + KB/DB Accessory + Long Metcon/Gymnastics + Zona 2
+        const isCycle1 = ctx.cycleNum === 1;
+
+        const longMetconsAndEngines = isCycle1
+          ? [
+              {
+                tag: 'Bloc 1 · Long Metcon (Cicle 1)',
+                load: '6x AMRAP 4 min · 1 min descans',
+                title: 'Intervals Rotatius ABC (Rem, Gimnàstics i Barra)',
+                desc: 'Alterna A-B-C-A-B-C (4 min treball / 1 min pausa):\nA) 15 cal Rem + 15 Wall Balls + 9 Power Cleans (50 kg) + Max cal Rem\nB) 15 cal Rem + 12 Pull-Ups + 9 OHS (42.5 kg) + Max cal Rem\nC) 15 cal Rem + 12 Box Jumps + 10 STOH (42.5 kg) + Max cal Rem'
+              },
+              {
+                tag: 'Bloc 1 · Long Metcon (Cicle 1)',
+                load: '4x AMRAP 7 min · 90s descans',
+                title: 'Carrera + Gimnàstics + Thrusters',
+                desc: '4 blocs de 7 min AMRAP (90s pausa):\n• Buy-in: 800m Carrera\n• En el temps restant AMRAP: 6 HSPU + 9 Toes-to-Bar + 12 Thrusters (42.5 kg)'
+              },
+              {
+                tag: 'Bloc 1 · Long Metcon (Cicle 1)',
+                load: '3 Rondes · 2 min descans entre blocs',
+                title: 'Triplet Mixt d’Alta Capacitat',
+                desc: '• Bloc 1 (3 RFT): 400m Carrera + 20 T2B + 20 Alt DB Snatch (22.5 kg)\n• 2 min descans\n• Bloc 2 (3 RFT): 400m Carrera + 15 KB Swings (32 kg) + 15 HSPU\n• 2 min descans\n• Bloc 3 (3 RFT): 400m Carrera + 14 Thrusters (42.5 kg) + 7 Bar MU'
+              },
+              {
+                tag: 'Bloc 1 · Long Metcon (Cicle 1)',
+                load: 'EMOM 32 min (8 rondes ABCD)',
+                title: 'Capacitat Aeròbica-Muscular EMOM 32',
+                desc: 'Min 1: 5 Burpees + 10 Pull-Ups\nMin 2: 18 Alt Dumbbell Power Snatch (22.5 kg)\nMin 3: 50 Double Unders\nMin 4: 10m Front Rack Lunges (2x22.5 kg) + 10m Handstand Walk'
+              }
+            ]
+          : [
+              {
+                tag: `Bloc 1 · Engine Intervals (Cicle ${ctx.cycleNum})`,
+                load: 'Run / Row / Bike Intervals',
+                title: 'Treball de Motor Aeròbic i VO2max',
+                desc: '• Part A: 5x (90s ràpid @ 88% / 90s suau) — 3 min descans\n• Part B: 3x (4 min al llindar / 1 min recuperació)\n• Accesoris KB/DB (4 rondes NFT): 10 KB Sumo DL + 10 KB STOH + 45s Rack Hold + 60s Hollow Hold'
+              },
+              {
+                tag: `Bloc 1 · Engine + KB/DB Accessory (Cicle ${ctx.cycleNum})`,
+                load: 'Intervals Llargs + Accesoris',
+                title: 'Motor Mixt + Càrrega Unilateral',
+                desc: '• Engine: 4x (3 min on / 1 min off) + 2x (8 min on / 2 min off) alternant Carrera i Rem.\n• Accesoris (4 rondes NFT): 10 DB Hang Power Snatch + 10 DB Bent-Over Rows + 20m DB Overhead Carry'
+              },
+              {
+                tag: `Bloc 1 · Long Metcon (Cicle ${ctx.cycleNum})`,
+                load: 'For Time · 3 Parts',
+                title: 'Chipper Llarga Durada Estil Wodproof',
+                desc: '• 0-12 min: 5-4-3-2-1 Muscle-Ups + 21-18-15-12-9 Power Cleans (50→75 kg)\n• 12-24 min: 25-20-15-10 cal BikeErg + DB Box Step-Ups (2x22.5 kg)\n• 24-32 min: 21-15-9 Toes-to-Bar + Bar-Facing Burpees + Front Squats (60 kg)'
+              },
+              {
+                tag: `Bloc 1 · Engine & Conditioning (Cicle ${ctx.cycleNum})`,
+                load: '6x AMRAP 4 min · 2 min descans',
+                title: 'Intervals ABABAB d’Alta Intensitat',
+                desc: 'A) 6 Muscle-Ups (o 10 C2B) + 15 cal BikeErg + 45 Double Unders\nB) 6 Hang Power Snatch (42.5 kg) + 6 OHS (42.5 kg) + 15 cal BikeErg + 45 DU'
+              }
+            ];
+
+        const gymnasticsBlocks = [
           {
-            tag: 'Bloc A · Gimnàstics i Core',
-            load: 'EMOM 16 min',
-            title: 'Habilitat i Resistència Muscular',
-            desc: 'Min 1: 8-10 Ring Dips / HSPU estrictes\nMin 2: 32 kg Kettlebell Swings (15 reps)\nMin 3: 45s Hollow Hold\nMin 4: Descans'
+            title: 'Weighted Pull-Ups + Ring Dips + Suport Estàtic',
+            desc: '• Weighted Strict Pull-Ups: 4x5\n• Weighted Strict Ring Dips: 4x5\n• 4 rondes: 20s Ring Support Hold + 20s rest + 20s Chin-Over-Bar Hold + 20s rest'
           },
           {
-            tag: 'Bloc B · Condicionament Llindar',
-            load: '4 rondes · 2 min descans',
-            title: 'Intervals Mixtos',
-            desc: 'Cada ronda per temps:\n• 400m Carrera ràpida\n• 15 Wall Balls (9 kg)\n• 10 Burpee Box Jump Overs'
+            title: 'Strict Ring Muscle-Ups + Tempo Push/Pull',
+            desc: '• Strict Ring Muscle-Ups: 5x2-4 reps (o 5x4 Chest-to-Bar estrictes)\n• 4 rondes NFT: 8-10 Tempo Push-Ups (3s baixada) + 10-12 Tempo Ring Rows (3s baixada)'
+          },
+          {
+            title: 'Handstand Walk / Hold + Pistols + Core',
+            desc: '• 4 rondes NFT: 20-30s Handstand Hold + 8-10 Tempo Push-Ups + 15m Handstand Walk\n• 3 rondes NFT: 12 Alternating Pistol Squats + 15 GHD Sit-Ups'
           }
+        ];
+
+        const mainPick = pickBySeed(longMetconsAndEngines, baseSeed + 1);
+        const gymPick = pickBySeed(gymnasticsBlocks, baseSeed + 2);
+        const z2Finish = buildZone2Block(baseSeed + 3, track, false);
+        z2Finish.tag = 'Bloc 3 · Reforç Zona 2 (Base Aeròbica)';
+        z2Finish.load = '20-25 min · Z2 (130-142 bpm)';
+        z2Finish.title = 'Tancament Aeròbic Continu Zona 2';
+
+        return [
+          mainPick,
+          {
+            tag: 'Bloc 2 · Gymnastic Accessory Work',
+            load: '12-15 min · Control Tècnic',
+            title: gymPick.title,
+            desc: gymPick.desc
+          },
+          z2Finish
         ];
       }
 
-      if (dayIdx === 2) {
-        const sqLoad = round25(sq * pct);
-        const spLoad = round25(sp * (pct - 0.02));
-        return [
-          {
-            tag: 'Bloc A · Força Funcional',
-            load: `4x5 @ ${sqLoad} kg (${ctx.intensityPct}%)`,
-            title: 'Back Squat + Strict Press',
-            desc: `• Back Squat: 4x5 @ ${sqLoad} kg (descans 2:30 min).\n• Strict Press: 4x6 @ ${spLoad} kg + 12 Rem amb mancuerna per braç.`
-          },
-          {
-            tag: 'Bloc B · Compromised Running',
-            load: '4 Sèries · RPE 8-8.5',
-            title: 'Carrera sota fatiga de tren inferior',
-            desc: '4 rondes sense pausa entre estacions (descans 2 min entre rondes):\n• 250m SkiErg fort\n• 20 Walking Lunges amb sac (20 kg)\n• 800m Carrera a ritme de competició (10K pace)'
-          }
-        ];
-      }
-      if (dayIdx === 3) {
-        const dlLoad = round25(dl * pct);
-        return [
-          {
-            tag: 'Bloc A · Tracció i Empenta Pesada',
-            load: `4x5 @ ${dlLoad} kg (${ctx.intensityPct}%)`,
-            title: 'Deadlift + Sled Push/Pull',
-            desc: `• Deadlift: 4x5 @ ${dlLoad} kg (descans 2:30 min).\n• Potència lineal: 5x25m Sled Push pesat (o 20 Heavy KB Swings 32 kg + 40m Farmer Carry 2x32 kg).`
-          },
-          {
-            tag: 'Bloc B · Simulacre d’Estacions Híbrid',
-            load: ctx.phaseType === 'test' ? 'Simulacre complet' : '3-4 Rondes · Tempo',
-            title: 'Motor Aeròbic i Resistència Muscular',
-            desc: '3 Rondes:\n• 600m Carrera\n• 500m Rem Concept2\n• 30 Wall Balls (9 kg)\n• 20m Burpee Broad Jumps\nDescans 90s entre rondes.'
-          }
-        ];
-      }
-      return [{
-        tag: 'Bloc A · Llindar Ergòmetres',
-        load: 'Intervals 5x4 min',
-        title: 'Alternança SkiErg / Rem / Carrera',
-        desc: '5 blocs de 4 min treball / 90s descans:\n• Bloc 1 i 4: Carrera a ritme 5K\n• Bloc 2 i 5: SkiErg + 15 Wall Balls cada minut\n• Bloc 3: Rem Concept2 sostingut'
-      }];
+      // TRACK HÍBRID - DESCANS 3+ (Engine Llindar + Simulacre Estacions + Zona 2)
+      const hyDay3Options = [
+        {
+          tag: `Bloc 1 · Engine & Llindar (Cicle ${ctx.cycleNum})`,
+          load: '5x4 min · 90s descans',
+          title: 'Intervals Ergòmetres & Carrera 5K Pace',
+          desc: '5 blocs de 4 min treball / 90s recuperació:\n• Blocs 1 i 4: Carrera a ritme 5K\n• Blocs 2 i 5: SkiErg + 15 Wall Balls (9 kg) cada minut\n• Bloc 3: Rem Concept2 sostingut al 85%'
+        },
+        {
+          tag: `Bloc 1 · Simulacre Estacions Híbrid (Cicle ${ctx.cycleNum})`,
+          load: '3 Rondes · 2 min descans',
+          title: 'Transicions Carrera / Rem / Wall Balls / Burpees',
+          desc: '3 rondes a ritme de competició:\n• 800m Carrera\n• 500m Rem Concept2\n• 35 Wall Balls (9 kg)\n• 25m Burpee Broad Jumps'
+        },
+        {
+          tag: `Bloc 1 · Engine Piramidal (Cicle ${ctx.cycleNum})`,
+          load: 'Volum Mixt · Tempo',
+          title: 'Piràmide Carrera + SkiErg + Carries',
+          desc: '• 400m - 800m - 1200m - 800m - 400m Carrera\n• Entre cada tram de carrera: 300m SkiErg + 40m Farmer Carry (2x24 kg)'
+        }
+      ];
+      const hyPick3 = pickBySeed(hyDay3Options, baseSeed + 1);
+      const z2Hy = buildZone2Block(baseSeed + 2, 'hybrid', false);
+      z2Hy.tag = 'Bloc 2 · Reforç Zona 2 (Base Aeròbica)';
+      z2Hy.load = '25-30 min · Zona 2';
+
+      return [hyPick3, z2Hy];
     }
 
     /* =========================================================
@@ -1385,11 +1690,11 @@
       const activeTrack = appState.dayTracks[selectedDate] || appState.globalTrack;
 
       if (weekLabel) {
-        weekLabel.textContent = `Setmana ${ctx.weekOfYear}/48 · ${ctx.phaseLabel}`;
+        weekLabel.textContent = `Setmana ${ctx.weekInCycle}/12 · ${ctx.phaseLabel}`;
       }
       const macroPill = document.getElementById('todayMacroPill');
       if (macroPill) {
-        macroPill.textContent = `✦ Any ${ctx.yearNum} · Cicle ${ctx.cycleNum} · ${ctx.cycleName} ⓘ`;
+        macroPill.textContent = `✦ ${ctx.cycleName} · Set. ${ctx.weekInCycle}/12 ⓘ`;
       }
 
       const badgeWrap = document.getElementById('todayShiftBadgeWrap');
@@ -1491,7 +1796,7 @@
       const midMonthYmd = toYMD(new Date(calViewYear, calViewMonth, 15));
       const ctx = getProgramContext(midMonthYmd);
       if (macroPill) {
-        macroPill.textContent = `✦ Any ${ctx.yearNum} · Cicle ${ctx.cycleNum} · ${ctx.cycleName} ⓘ`;
+        macroPill.textContent = `✦ ${ctx.cycleName} · Set. ${ctx.weekInCycle}/12 ⓘ`;
       }
 
       const startDow = (firstDay.getDay() + 6) % 7;
