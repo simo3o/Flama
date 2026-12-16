@@ -1,0 +1,3621 @@
+<!DOCTYPE html>
+<html lang="ca" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#111318">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>CrossFit Reequilibrat &amp; Híbrid · Material Design 3</title>
+    <style>
+        /* =====================================================================
+           MATERIAL DESIGN 3 (MATERIAL YOU) · DESIGN TOKENS (DARK & LIGHT)
+           ===================================================================== */
+        :root {
+            --md-surface: #111318;
+            --md-surface-lowest: #0C0E13;
+            --md-surface-low: #171A20;
+            --md-surface-container: #1D2026;
+            --md-surface-high: #272B33;
+            --md-surface-highest: #323640;
+
+            --md-on-surface: #E2E2E9;
+            --md-on-surface-variant: #C4C6D0;
+            --md-outline: #8E9099;
+            --md-outline-variant: #44474F;
+
+            --md-primary: #A8C7FA;
+            --md-on-primary: #003063;
+            --md-primary-container: #00468C;
+            --md-on-primary-container: #D6E3FF;
+
+            --md-secondary: #BEC6DC;
+            --md-on-secondary: #283041;
+            --md-secondary-container: #3E4759;
+            --md-on-secondary-container: #DAE2F9;
+
+            --md-tertiary: #84D6C2;
+            --md-on-tertiary: #00382D;
+            --md-tertiary-container: #005142;
+            --md-on-tertiary-container: #A0F2DD;
+
+            --md-hybrid: #BA9FF9;
+            --md-on-hybrid: #281056;
+            --md-hybrid-container: #3F2770;
+            --md-on-hybrid-container: #E9DDFF;
+
+            --md-amber: #FFB951;
+            --md-on-amber: #452B00;
+            --md-amber-container: #633F00;
+            --md-on-amber-container: #FFDDB3;
+
+            --md-error: #FFB4AB;
+            --md-on-error: #690005;
+            --md-error-container: #93000A;
+            --md-on-error-container: #FFDAD6;
+
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+            --shape-xl: 28px;
+            --shape-lg: 20px;
+            --shape-md: 16px;
+            --shape-sm: 12px;
+            --shape-full: 9999px;
+
+            --elev-1: 0 1px 3px 1px rgba(0, 0, 0, 0.28), 0 1px 2px 0 rgba(0, 0, 0, 0.42);
+            --elev-2: 0 2px 6px 2px rgba(0, 0, 0, 0.34), 0 1px 2px 0 rgba(0, 0, 0, 0.48);
+            --elev-3: 0 10px 28px 4px rgba(0, 0, 0, 0.55), 0 2px 6px 0 rgba(0, 0, 0, 0.6);
+        }
+
+        html[data-theme="light"] {
+            --md-surface: #F8F9FF;
+            --md-surface-lowest: #FFFFFF;
+            --md-surface-low: #F2F3FA;
+            --md-surface-container: #ECEEF4;
+            --md-surface-high: #E5E7EE;
+            --md-surface-highest: #DFE1E8;
+
+            --md-on-surface: #191C20;
+            --md-on-surface-variant: #44474F;
+            --md-outline: #74777F;
+            --md-outline-variant: #C4C6D0;
+
+            --md-primary: #1A5FA6;
+            --md-on-primary: #FFFFFF;
+            --md-primary-container: #D6E3FF;
+            --md-on-primary-container: #001B3E;
+
+            --md-secondary: #565E71;
+            --md-on-secondary: #FFFFFF;
+            --md-secondary-container: #DAE2F9;
+            --md-on-secondary-container: #131C2B;
+
+            --md-tertiary: #066B58;
+            --md-on-tertiary: #FFFFFF;
+            --md-tertiary-container: #A0F2DD;
+            --md-on-tertiary-container: #002019;
+
+            --md-hybrid: #5C3FA0;
+            --md-on-hybrid: #FFFFFF;
+            --md-hybrid-container: #E9DDFF;
+            --md-on-hybrid-container: #1E054E;
+
+            --md-amber: #825500;
+            --md-on-amber: #FFFFFF;
+            --md-amber-container: #FFDDB3;
+            --md-on-amber-container: #291800;
+
+            --md-error: #BA1A1A;
+            --md-on-error: #FFFFFF;
+            --md-error-container: #FFDAD6;
+            --md-on-error-container: #410002;
+
+            --elev-1: 0 1px 3px 1px rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.12);
+            --elev-2: 0 2px 6px 2px rgba(0, 0, 0, 0.10), 0 1px 2px 0 rgba(0, 0, 0, 0.14);
+            --elev-3: 0 10px 28px 4px rgba(0, 0, 0, 0.20), 0 2px 6px 0 rgba(0, 0, 0, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--md-surface);
+            color: var(--md-on-surface);
+            font-family: var(--font-sans);
+            line-height: 1.48;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        main.container {
+            padding-top: 14px;
+            padding-bottom: 96px;
+        }
+
+        @media (min-width: 768px) {
+            main.container { padding-bottom: 36px; }
+        }
+
+        .mono { font-family: var(--font-mono); }
+        .hidden { display: none !important; }
+        .w-full { width: 100%; }
+
+        /* =====================================================================
+           TOP APP BAR M3
+           ===================================================================== */
+        header.m3-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background-color: var(--md-surface-low);
+            border-bottom: 1px solid var(--md-outline-variant);
+            padding: 10px 0;
+        }
+
+        .top-bar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--shape-md);
+            background-color: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-avatar.is-hybrid {
+            background-color: var(--md-hybrid-container);
+            color: var(--md-on-hybrid-container);
+        }
+
+        .brand-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            margin: 0;
+            color: var(--md-on-surface);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            font-family: var(--font-mono);
+            color: var(--md-on-surface-variant);
+            margin: 1px 0 0 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        /* =====================================================================
+           BUTTONS, CHIPS, BADGES & INPUTS M3
+           ===================================================================== */
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            border-radius: var(--shape-full);
+            padding: 8px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--md-surface-high);
+            color: var(--md-on-surface);
+            transition: transform 0.1s ease, filter 0.15s ease, background-color 0.15s ease;
+        }
+
+        button:active { transform: scale(0.97); }
+
+        .btn-filled {
+            background-color: var(--md-primary);
+            color: var(--md-on-primary);
+            box-shadow: var(--elev-1);
+        }
+
+        .btn-tonal {
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+        }
+
+        .btn-primary-tonal {
+            background-color: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+        }
+
+        .btn-hybrid-tonal {
+            background-color: var(--md-hybrid-container);
+            color: var(--md-on-hybrid-container);
+        }
+
+        .btn-tertiary-tonal {
+            background-color: var(--md-tertiary-container);
+            color: var(--md-on-tertiary-container);
+        }
+
+        .btn-amber-tonal {
+            background-color: var(--md-amber-container);
+            color: var(--md-on-amber-container);
+        }
+
+        .btn-error-tonal {
+            background-color: var(--md-error-container);
+            color: var(--md-on-error-container);
+        }
+
+        .btn-outlined {
+            background-color: transparent;
+            color: var(--md-primary);
+            border: 1px solid var(--md-outline);
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border-radius: var(--shape-full);
+            background-color: var(--md-surface-high);
+            color: var(--md-on-surface-variant);
+            font-size: 14px;
+        }
+
+        .macro-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: var(--shape-full);
+            font-size: 11.5px;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            background-color: var(--md-primary-container);
+            color: var(--md-on-primary-container);
+            border: 1px solid rgba(168, 199, 250, 0.35);
+        }
+
+        .macro-pill-btn.is-hybrid {
+            background-color: var(--md-hybrid-container);
+            color: var(--md-on-hybrid-container);
+            border-color: rgba(186, 159, 249, 0.4);
+        }
+
+        .m3-segmented {
+            display: inline-flex;
+            border-radius: var(--shape-full);
+            border: 1px solid var(--md-outline);
+            overflow: hidden;
+            background-color: var(--md-surface-low);
+        }
+
+        .m3-seg-btn {
+            border-radius: 0;
+            padding: 8px 13px;
+            font-size: 12px;
+            background-color: transparent;
+            color: var(--md-on-surface-variant);
+            border-right: 1px solid var(--md-outline);
+        }
+
+        .m3-seg-btn:last-child { border-right: none; }
+
+        .m3-seg-btn.active {
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+        }
+
+        .m3-seg-btn.active-hybrid {
+            background-color: var(--md-hybrid-container);
+            color: var(--md-on-hybrid-container);
+        }
+
+        .m3-chip {
+            border-radius: var(--shape-full);
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: var(--md-surface-low);
+            color: var(--md-on-surface-variant);
+            border: 1px solid var(--md-outline-variant);
+        }
+
+        .m3-chip.active {
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+            border-color: transparent;
+        }
+
+        .m3-chip.active::before {
+            content: "✓";
+            font-weight: 800;
+            margin-right: 3px;
+        }
+
+        .m3-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: var(--shape-full);
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+        }
+
+        .badge-primary { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+        .badge-hybrid { background: var(--md-hybrid-container); color: var(--md-on-hybrid-container); }
+        .badge-tertiary { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+        .badge-amber { background: var(--md-amber-container); color: var(--md-on-amber-container); }
+        .badge-error { background: var(--md-error-container); color: var(--md-on-error-container); }
+        .badge-secondary { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+
+        input, select, textarea {
+            font-family: inherit;
+            background-color: var(--md-surface-lowest);
+            color: var(--md-on-surface);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--shape-sm);
+            padding: 9px 11px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--md-primary);
+        }
+
+        .field-label {
+            display: block;
+            font-size: 10.5px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--md-on-surface-variant);
+            margin-bottom: 5px;
+        }
+
+        /* =====================================================================
+           NAVIGATION BAR M3 (FIXED BOTTOM ON MOBILE, TOP ON DESKTOP)
+           ===================================================================== */
+        nav.m3-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 35;
+            background-color: var(--md-surface-container);
+            border-top: 1px solid var(--md-outline-variant);
+            padding: 6px 8px 8px 8px;
+        }
+
+        @media (min-width: 768px) {
+            nav.m3-nav {
+                position: static;
+                border-top: none;
+                border-bottom: 1px solid var(--md-outline-variant);
+                background-color: var(--md-surface-low);
+                padding: 8px 0;
+            }
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+        }
+
+        .nav-item {
+            flex-direction: column;
+            gap: 3px;
+            padding: 4px 2px;
+            border-radius: var(--shape-md);
+            background: transparent;
+            color: var(--md-on-surface-variant);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 16px;
+            border-radius: var(--shape-full);
+            font-size: 16px;
+        }
+
+        .nav-item.active {
+            color: var(--md-on-surface);
+            font-weight: 800;
+        }
+
+        .nav-item.active .nav-pill {
+            background-color: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+        }
+
+        @media (min-width: 768px) {
+            .nav-item {
+                flex-direction: row;
+                padding: 8px 14px;
+                border-radius: var(--shape-full);
+                font-size: 13px;
+            }
+            .nav-item.active {
+                background-color: var(--md-secondary-container);
+                color: var(--md-on-secondary-container);
+            }
+            .nav-pill {
+                padding: 0;
+                background: transparent !important;
+            }
+        }
+
+        /* =====================================================================
+           CARDS & WHITEBOARD M3
+           ===================================================================== */
+        .m3-card {
+            background-color: var(--md-surface-container);
+            border-radius: var(--shape-xl);
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--elev-1);
+        }
+
+        @media (min-width: 640px) {
+            .m3-card { padding: 20px 22px; }
+        }
+
+        .m3-card-elevated {
+            background-color: var(--md-surface-high);
+            box-shadow: var(--elev-2);
+        }
+
+        .m3-inner {
+            background-color: var(--md-surface-low);
+            border-radius: var(--shape-md);
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border: 1px solid var(--md-outline-variant);
+        }
+
+        .wb-item-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .wb-item-title {
+            font-size: 12px;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            color: var(--md-primary);
+        }
+
+        .wb-item-title.is-hybrid {
+            color: var(--md-hybrid);
+        }
+
+        .wb-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-size: 13.5px;
+        }
+
+        .wb-list li {
+            position: relative;
+            padding-left: 15px;
+            margin-bottom: 5px;
+        }
+
+        .wb-list li::before {
+            content: "•";
+            position: absolute;
+            left: 2px;
+            font-weight: 800;
+            color: var(--md-tertiary);
+        }
+
+        .hl-kg {
+            font-family: var(--font-mono);
+            font-weight: 800;
+            color: var(--md-on-tertiary-container);
+            background-color: var(--md-tertiary-container);
+            padding: 1px 6px;
+            border-radius: 6px;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+        @media (min-width: 640px) {
+            .grid-2 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* Monthly Calendar Grid */
+        .month-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 6px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--md-on-surface-variant);
+        }
+
+        .month-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .cal-day-cell {
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            min-height: 62px;
+            padding: 7px 6px;
+            border-radius: var(--shape-sm);
+            text-align: left;
+            background-color: var(--md-surface-low);
+            border: 1px solid var(--md-outline-variant);
+        }
+
+        .cal-day-empty {
+            min-height: 62px;
+            border-radius: var(--shape-sm);
+            background-color: transparent;
+            opacity: 0.3;
+        }
+
+        .cal-guardia { background-color: var(--md-error-container); color: var(--md-on-error-container); border-color: transparent; }
+        .cal-post { background-color: var(--md-tertiary-container); color: var(--md-on-tertiary-container); border-color: transparent; }
+        .cal-heavy { background-color: var(--md-primary-container); color: var(--md-on-primary-container); border-color: transparent; }
+        .cal-metcon { background-color: var(--md-secondary-container); color: var(--md-on-secondary-container); border-color: transparent; }
+        .cal-hybrid-day { background-color: var(--md-hybrid-container); color: var(--md-on-hybrid-container); border-color: transparent; }
+        .cal-paused { background-color: var(--md-surface-highest); color: var(--md-on-surface-variant); border-color: var(--md-outline); }
+        .cal-adjusted { box-shadow: inset 0 0 0 2px var(--md-amber); }
+        .cal-selected { outline: 2.5px solid var(--md-primary); outline-offset: 1px; }
+
+        /* =====================================================================
+           MODALS (STRICTLY DISPLAY: NONE WHEN CLOSED -> NEVER BLOCK TOUCHES)
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(0, 0, 0, 0.74);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            overflow-y: auto;
+        }
+
+        .m3-modal-dialog {
+            background-color: var(--md-surface-high);
+            color: var(--md-on-surface);
+            border-radius: var(--shape-xl);
+            max-width: 550px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: var(--elev-3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--md-outline-variant);
+        }
+
+        .cycle-guide-card {
+            background-color: var(--md-surface-low);
+            border: 1px solid var(--md-outline-variant);
+            border-radius: var(--shape-md);
+            padding: 12px 14px;
+            margin-bottom: 9px;
+        }
+
+        .cycle-guide-card.is-current {
+            border: 2px solid var(--md-primary);
+            background-color: var(--md-surface-container);
+        }
+
+        /* Snackbar */
+        .m3-snackbar {
+            position: fixed;
+            bottom: 86px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 70;
+            background-color: var(--md-on-surface);
+            color: var(--md-surface);
+            padding: 11px 18px;
+            border-radius: var(--shape-sm);
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: var(--elev-3);
+            max-width: 90vw;
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .m3-snackbar.show { opacity: 1; }
+
+        @media (min-width: 768px) {
+            .m3-snackbar { bottom: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         TOP APP BAR M3
+         ===================================================================== -->
+    <header class="m3-top-bar">
+        <div class="container top-bar-inner">
+            <div class="brand-wrap">
+                <div id="brandAvatar" class="brand-avatar">CF∞</div>
+                <div style="min-width:0;">
+                    <h1 id="brandTitle" class="brand-title">CrossFit Reequilibrat</h1>
+                    <p id="headerSub" class="brand-sub">Atleta Màster · Guàrdies 1-3 · 48 Setmanes ∞</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <button type="button" id="btnGlobalTrackPill" class="btn-primary-tonal" onclick="toggleGlobalTrack()" title="Canviar Track per defecte (CrossFit / Híbrid Hyrox)">
+                    <span id="globalTrackPillText" class="mono">🏋️ CrossFit</span>
+                </button>
+                <button type="button" id="btnCloudPill" class="btn-tonal" onclick="jumpToFirebaseConfig()" title="Estat Firebase Cloud">
+                    <span id="cloudPillText" class="mono">☁ Local</span>
+                </button>
+                <button type="button" class="btn-icon" onclick="openModal('modalMacroGuide')" title="Guia dels Macrocicles Anuals">?</button>
+                <button type="button" class="btn-icon" onclick="toggleTheme()" title="Tema Clar / Fosc">🌓</button>
+                <button type="button" class="btn-amber-tonal" onclick="openModal('modalCadence')" title="Configurar cadència de guàrdies">
+                    <span>⚙</span>
+                    <span id="headerCadencePill" class="mono">1-3</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         NAVIGATION BAR M3
+         ===================================================================== -->
+    <nav class="m3-nav" aria-label="Navegació principal">
+        <div class="container nav-grid">
+            <button type="button" class="nav-item active" data-tab="today" onclick="switchTab('today')">
+                <span class="nav-pill">📋</span>
+                <span>Avui</span>
+            </button>
+            <button type="button" class="nav-item" data-tab="calendar" onclick="switchTab('calendar')">
+                <span class="nav-pill">📅</span>
+                <span>Calendari</span>
+            </button>
+            <button type="button" class="nav-item" data-tab="prs" onclick="switchTab('prs')">
+                <span class="nav-pill">🏆</span>
+                <span>Marques i PRs</span>
+            </button>
+            <button type="button" class="nav-item" data-tab="backup" onclick="switchTab('backup')">
+                <span class="nav-pill">💾</span>
+                <span>Backup</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         MAIN VIEWS
+         ===================================================================== -->
+    <main class="container">
+
+        <!-- =========================================================
+             VIEW 1: AVUI (view-today)
+             ========================================================= -->
+        <section id="view-today" class="view-section" style="display:block;">
+
+            <!-- Date & Macrocycle Navigator Card -->
+            <div class="m3-card">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+                    <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:255px;">
+                        <button type="button" class="btn-icon" onclick="stepDay(-1)" title="Dia anterior">◀</button>
+                        <div style="flex:1; text-align:center;">
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px;">
+                                <button type="button" id="btnActiveMacroBadge" class="macro-pill-btn" onclick="openModal('modalMacroGuide')" title="Prem per veure l'explicació dels 4 macrocicles anuals">
+                                    <span>✦</span>
+                                    <span id="badgeCycle">Any 1 · Cicle 1 · Base Estructural</span>
+                                    <span style="opacity:0.75;">ⓘ</span>
+                                </button>
+                                <span id="labelWeekRole" class="mono" style="font-size:13px; font-weight:800;">Setmana 1 · Post-Guàrdia</span>
+                            </div>
+                            <div id="labelDateHuman" style="font-size:12px; color:var(--md-on-surface-variant); margin-top:4px;">Dilluns, 4 de Gener 2027</div>
+                        </div>
+                        <button type="button" class="btn-icon" onclick="stepDay(1)" title="Dia següent">▶</button>
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center;">
+                        <select id="selTodayYear" class="mono" style="font-weight:700;" onchange="jumpToYear(this.value)"></select>
+                        <input type="date" id="inpJumpDate" min="2027-01-03" class="mono" style="font-size:12px;" onchange="jumpToDateStr(this.value)">
+                        <button type="button" class="btn-primary-tonal" onclick="jumpToToday()">Avui</button>
+                    </div>
+                </div>
+
+                <!-- Active 1RM Percentiles Strip -->
+                <div id="todayPercentilesStrip" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; padding-top:10px; border-top:1px solid var(--md-outline-variant);"></div>
+            </div>
+
+            <!-- Post-Guàrdia Fatigue Protocol -->
+            <div id="boxPostGuardia" class="m3-card hidden" style="background-color:var(--md-tertiary-container); color:var(--md-on-tertiary-container);">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+                    <div>
+                        <strong style="font-size:12.5px; display:block;">🩺 Protocol Post-Guàrdia (Autoregulació)</strong>
+                        <span style="font-size:12px; opacity:0.9;">Ajusta el volum de Zona 2 i accessoris segons les hores dormides a la guàrdia.</span>
+                    </div>
+                    <div class="m3-segmented">
+                        <button type="button" id="btnFatNormal" class="m3-seg-btn active" onclick="setPostGuardiaMode('normal')">Descans Normal (&gt;5h)</button>
+                        <button type="button" id="btnFatHard" class="m3-seg-btn" onclick="setPostGuardiaMode('hard')">Guàrdia Dura (&lt;4h)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Readjusted Session Banner -->
+            <div id="boxAdjustedBanner" class="m3-card hidden" style="background-color:var(--md-amber-container); color:var(--md-on-amber-container);">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+                    <div>
+                        <span class="m3-badge badge-amber">Reajustat</span>
+                        <strong id="adjBannerTitle" style="font-size:13px; margin-left:6px;">Sessió Reequilibrada</strong>
+                        <p id="adjBannerDesc" style="font-size:12px; margin:4px 0 0 0; opacity:0.92;"></p>
+                    </div>
+                    <button type="button" id="btnUndoAdj" class="btn-filled" onclick="undoReadjustment()">↩ Desfer reajustament</button>
+                </div>
+            </div>
+
+            <!-- Active Program Pause Banner -->
+            <div id="boxPausedProgramBanner" class="m3-card hidden" style="background-color:var(--md-secondary-container); color:var(--md-on-secondary-container); border:1px solid var(--md-outline);">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+                    <div>
+                        <span class="m3-badge badge-amber">⏸ Programa en Pausa</span>
+                        <strong id="pauseBannerTitle" style="font-size:13.5px; margin-left:6px;">Pausa Activa</strong>
+                        <p id="pauseBannerDesc" style="font-size:12px; margin:4px 0 0 0; opacity:0.92;"></p>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                        <button type="button" class="btn-tonal" onclick="openModal('modalPauseProgram')">✎ Editar Pausa</button>
+                        <button type="button" class="btn-filled" onclick="resumePausedProgramNow()">▶ Reprendre Ara</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Whiteboard Card -->
+            <div class="m3-card m3-card-elevated">
+                <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--md-outline-variant);">
+                    <div style="flex:1; min-width:220px;">
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                            <span id="wbTag" class="mono" style="font-size:11px; font-weight:800; color:var(--md-primary);">POST-GUÀRDIA</span>
+                            <span id="wbTrackBadge" class="m3-badge badge-primary">🏋️ CrossFit</span>
+                            <span id="wbOverrideBadge" class="m3-badge badge-amber hidden">Canvi puntual</span>
+                            <button type="button" id="btnRevertDayTrack" class="btn-outlined hidden" style="padding:2px 8px; font-size:10.5px;" onclick="resetDayTrackOverride()">↩ Tornar al defecte</button>
+                            <span id="wbAdjustedBadge" class="m3-badge badge-amber hidden">Reajustat</span>
+                            <span id="wbPausedBadge" class="m3-badge badge-secondary hidden">⏸ En pausa</span>
+                            <span id="wbLoggedBadge" class="m3-badge badge-tertiary hidden">✓ Completada</span>
+                        </div>
+                        <h2 id="wbTitle" style="font-size:18px; font-weight:800; margin:5px 0 0 0;">Sessió d'Entrenament</h2>
+                    </div>
+
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                        <div id="boxDayTrackSwitcher" class="m3-segmented" title="Tria el track per a la sessió d'avui">
+                            <button type="button" id="btnDayTrackCF" class="m3-seg-btn active" onclick="setDayTrackOverride('crossfit')">🏋️ CrossFit</button>
+                            <button type="button" id="btnDayTrackHY" class="m3-seg-btn" onclick="setDayTrackOverride('hybrid')">⚡ Híbrid / Hyrox</button>
+                        </div>
+                        <button type="button" id="btnCantTrain" class="btn-error-tonal" onclick="openModal('modalSkip')">⏸ No puc entrenar</button>
+                        <button type="button" id="btnPauseProgram" class="btn-amber-tonal" onclick="openModal('modalPauseProgram')">⏸ Pausar programa</button>
+                    </div>
+                </div>
+
+                <div id="wbBlocksContainer"></div>
+            </div>
+
+            <!-- Session Log & Quick PR Card -->
+            <div class="m3-card">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+                    <h3 style="margin:0; font-size:15px; font-weight:800;">📝 Registre de la Sessió i Marques</h3>
+                    <button type="button" class="btn-tertiary-tonal" onclick="openAddPRModal('')">+ Desar Marca / PR</button>
+                </div>
+
+                <div class="grid-3" style="margin-bottom:10px;">
+                    <div>
+                        <label class="field-label" for="logStatus">Estat de la sessió</label>
+                        <select id="logStatus" class="w-full">
+                            <option value="completed">✓ Completada al 100%</option>
+                            <option value="adapted">⚡ Completada (Adaptada / Post-Guàrdia)</option>
+                            <option value="skipped">⏸ No entrenat / Descans</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="logRpe">Esforç percebut (RPE 1–10)</label>
+                        <input type="number" id="logRpe" min="1" max="10" step="0.5" placeholder="Ex: 8.0" class="w-full mono">
+                    </div>
+                    <div>
+                        <label class="field-label" for="logDuration">Durada / Temps Metcon</label>
+                        <input type="text" id="logDuration" placeholder="Ex: 11:45 o 55 min" class="w-full mono">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label class="field-label" for="logNotes">Notes, pesos aixecats i sensacions</label>
+                    <textarea id="logNotes" rows="2" class="w-full" placeholder="Anota càrregues reals, sensacions articulars, qualitat del son..."></textarea>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px;">
+                    <button type="button" id="btnDeleteLog" class="btn-outlined hidden" onclick="deleteDayLog()">Esborrar registre</button>
+                    <button type="button" class="btn-filled" onclick="saveDayLog()">✓ Guardar Registre de Sessió</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 2: CALENDARI PERPETU (view-calendar)
+             ========================================================= -->
+        <section id="view-calendar" class="view-section" style="display:none;">
+            <div class="m3-card">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+                    <div>
+                        <h2 style="margin:0; font-size:17px; font-weight:800;">📅 Calendari Perpetu Multi-Any</h2>
+                        <div style="margin-top:5px;">
+                            <button type="button" id="btnCalMacroBadge" class="macro-pill-btn" onclick="openModal('modalMacroGuide')">
+                                <span>✦</span>
+                                <span id="calMacroLabel">Any 1 · Cicle 1 · Base Estructural</span>
+                                <span>ⓘ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <button type="button" class="btn-icon" onclick="stepCalMonth(-1)" title="Mes anterior">◀</button>
+                        <select id="selCalMonth" style="font-weight:700;" onchange="setCalMonthYear()">
+                            <option value="0">Gener</option>
+                            <option value="1">Febrer</option>
+                            <option value="2">Març</option>
+                            <option value="3">Abril</option>
+                            <option value="4">Maig</option>
+                            <option value="5">Juny</option>
+                            <option value="6">Juliol</option>
+                            <option value="7">Agost</option>
+                            <option value="8">Setembre</option>
+                            <option value="9">Octubre</option>
+                            <option value="10">Novembre</option>
+                            <option value="11">Desembre</option>
+                        </select>
+                        <select id="selCalYear" class="mono" style="font-weight:700;" onchange="setCalMonthYear()"></select>
+                        <button type="button" class="btn-icon" onclick="stepCalMonth(1)" title="Mes següent">▶</button>
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; font-size:11px;">
+                    <span class="m3-badge badge-error">🚒 Guàrdia 24h</span>
+                    <span class="m3-badge badge-tertiary">🩺 Post-Guàrdia</span>
+                    <span class="m3-badge badge-primary">🏋️ CrossFit / Força</span>
+                    <span class="m3-badge badge-hybrid">⚡ Híbrid / Hyrox</span>
+                    <span class="m3-badge badge-amber">🔄 Reajustat / ⏸ Pausa</span>
+                </div>
+
+                <div class="month-weekdays">
+                    <div>DL</div><div>DT</div><div>DC</div><div>DJ</div><div>DV</div><div>DS</div><div>DG</div>
+                </div>
+                <div id="calMonthGrid" class="month-grid"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: MARQUES, PERCENTILS MÀSTER I PRs (view-prs)
+             ========================================================= -->
+        <section id="view-prs" class="view-section" style="display:none;">
+
+            <!-- Athlete Biometrics Card -->
+            <div class="m3-card">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+                    <div>
+                        <h2 style="margin:0; font-size:16px; font-weight:800;">🧬 Perfil Biomètric i Percentils Màster (IWF / IPF)</h2>
+                        <p style="margin:3px 0 0 0; font-size:12px; color:var(--md-on-surface-variant);">Percentils ajustats automàticament per edat (coeficients Màster) i pes corporal.</p>
+                    </div>
+                    <span id="bioAgePill" class="m3-badge badge-primary">44 anys · 83 kg</span>
+                </div>
+
+                <div class="grid-3" style="margin-bottom:10px;">
+                    <div>
+                        <label class="field-label" for="inpBioWeight">Pes Corporal (kg)</label>
+                        <input type="number" id="inpBioWeight" step="0.5" min="40" max="180" class="w-full mono">
+                    </div>
+                    <div>
+                        <label class="field-label" for="inpBioBirthYear">Any de Naixement</label>
+                        <input type="number" id="inpBioBirthYear" min="1940" max="2012" class="w-full mono">
+                    </div>
+                    <div style="display:flex; align-items:flex-end;">
+                        <button type="button" class="btn-filled w-full" onclick="saveBiometrics()">✓ Actualitzar Perfil</button>
+                    </div>
+                </div>
+
+                <!-- Structural Balance Ratios -->
+                <div id="structuralBalanceGrid" class="grid-2" style="margin-top:10px;"></div>
+            </div>
+
+            <!-- Master Percentiles Table -->
+            <div class="m3-card">
+                <h3 style="margin:0 0 10px 0; font-size:15px; font-weight:800;">📊 Percentils Màster dels 8 Aixecaments Base</h3>
+                <div id="masterPercentilesList" class="grid-2"></div>
+            </div>
+
+            <!-- Extensible PR Catalog + SVG Chart -->
+            <div class="m3-card">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+                    <h3 style="margin:0; font-size:16px; font-weight:800;">🏆 Catàleg Extensible de Marques i PRs</h3>
+                    <button type="button" class="btn-filled" onclick="openAddPRModal('')">+ Afegir Moviment / Marca</button>
+                </div>
+
+                <!-- Filters -->
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;" id="prCategoryChips">
+                    <button type="button" class="m3-chip active" data-cat="all" onclick="setPRCategory('all')">Tots</button>
+                    <button type="button" class="m3-chip" data-cat="strength" onclick="setPRCategory('strength')">Força</button>
+                    <button type="button" class="m3-chip" data-cat="olympic" onclick="setPRCategory('olympic')">Olímpics</button>
+                    <button type="button" class="m3-chip" data-cat="gymnastics" onclick="setPRCategory('gymnastics')">Gimnàstics</button>
+                    <button type="button" class="m3-chip" data-cat="cardio" onclick="setPRCategory('cardio')">Carrera &amp; Hyrox</button>
+                    <button type="button" class="m3-chip" data-cat="custom" onclick="setPRCategory('custom')">Personalitzats</button>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <input type="text" id="inpPRSearch" class="w-full" placeholder="Cercar moviment (ex: Snatch, 5K, Wall Balls, Pull-up...)" oninput="filterPRs()">
+                </div>
+
+                <!-- Evolution SVG Chart -->
+                <div class="m3-inner" style="margin-bottom:14px;">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+                        <strong style="font-size:12.5px;">📈 Corba de Progressió Històrica</strong>
+                        <select id="selChartMovement" style="font-size:12px;" onchange="renderPRChart()"></select>
+                    </div>
+                    <div id="prChartContainer" style="width:100%; overflow-x:auto;"></div>
+                </div>
+
+                <!-- PR Cards Grid -->
+                <div id="prCardsGrid" class="grid-2"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 4: BACKUP & FIREBASE CLOUD SYNC (view-backup)
+             ========================================================= -->
+        <section id="view-backup" class="view-section" style="display:none;">
+
+            <!-- JSON Export / Import Card -->
+            <div class="m3-card">
+                <h2 style="margin:0 0 6px 0; font-size:16px; font-weight:800;">💾 Còpia de Seguretat Local (JSON Android / Escriptori)</h2>
+                <p style="margin:0 0 12px 0; font-size:12.5px; color:var(--md-on-surface-variant);">
+                    Exporta tots els registres, marques PR, cadències de guàrdies, reajustaments i pauses per conservar-los en actualitzar l'app.
+                </p>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                    <button type="button" class="btn-filled" onclick="downloadBackupJSON()">⬇ Descarregar Fitxer .JSON</button>
+                    <button type="button" class="btn-tonal" onclick="copyBackupJSON()">📋 Copiar JSON al Porta-retalls</button>
+                </div>
+
+                <div class="m3-inner">
+                    <strong style="font-size:13px; display:block; margin-bottom:6px;">⬆ Restaurar Base de Dades des de JSON</strong>
+                    <div style="margin-bottom:8px;">
+                        <input type="file" id="inpBackupFile" accept=".json,application/json" class="w-full" onchange="handleBackupFileSelect(event)">
+                    </div>
+                    <div style="margin-bottom:8px;">
+                        <textarea id="txtImportJSON" rows="3" class="w-full mono" style="font-size:11.5px;" placeholder="O enganxa aquí el contingut JSON copiat al porta-retalls..."></textarea>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                        <button type="button" class="btn-primary-tonal" onclick="previewImportJSON()">🔍 Previsualitzar i Validar</button>
+                    </div>
+
+                    <div id="boxImportPreview" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--md-outline-variant);">
+                        <p id="lblImportSummary" style="font-size:12px; margin:0 0 8px 0;"></p>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            <button type="button" class="btn-tertiary-tonal" onclick="applyBackupImport('merge')">Fusionar amb dades actuals</button>
+                            <button type="button" class="btn-error-tonal" onclick="applyBackupImport('overwrite')">Sobrescriure tot</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Firebase Cloud Sync Card -->
+            <div class="m3-card" id="cardFirebaseSync">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+                    <h2 style="margin:0; font-size:16px; font-weight:800;">☁ Sincronització Firebase Cloud Firestore</h2>
+                    <span id="fbStatusBadge" class="m3-badge badge-secondary">Sense configurar</span>
+                </div>
+                <p style="margin:0 0 12px 0; font-size:12px; color:var(--md-on-surface-variant);">
+                    L'app carrega sempre de forma instantània en local i sincronitza en segon pla amb el teu projecte Firebase quan hi ha connexió.
+                </p>
+
+                <div style="margin-bottom:10px;">
+                    <label class="field-label" for="txtFirebaseConfig">Enganxa l'objecte firebaseConfig (JS o JSON)</label>
+                    <textarea id="txtFirebaseConfig" rows="4" class="w-full mono" style="font-size:11.5px;" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", ... };'></textarea>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                    <button type="button" class="btn-filled" onclick="saveFirebaseConfigFromUI()">✓ Desar Configuració i Connectar</button>
+                    <button type="button" class="btn-outlined" onclick="clearFirebaseConfig()">Esborrar Configuració</button>
+                </div>
+
+                <div id="boxFirebaseAuth" class="m3-inner hidden">
+                    <div id="fbUserInfo" style="font-size:12.5px; margin-bottom:10px;">Estat: No autenticat</div>
+                    <div id="fbLoggedOutActions" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                        <button type="button" class="btn-primary-tonal" onclick="fbSignInGoogle()">🔑 Iniciar sessió amb Google</button>
+                        <input type="email" id="inpFbEmail" placeholder="Correu electrònic" style="font-size:12px;">
+                        <input type="password" id="inpFbPass" placeholder="Contrasenya" style="font-size:12px;">
+                        <button type="button" class="btn-tonal" onclick="fbSignInEmail()">Entrar amb Correu</button>
+                    </div>
+                    <div id="fbLoggedInActions" class="hidden" style="display:flex; flex-wrap:wrap; gap:8px;">
+                        <button type="button" class="btn-tertiary-tonal" onclick="fbForceSyncNow()">↻ Sincronitzar Ara</button>
+                        <button type="button" class="btn-outlined" onclick="fbSignOut()">Tancar Sessió</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         MODAL 1: MACROCYCLE GUIDE (modalMacroGuide)
+         ===================================================================== -->
+    <div id="modalMacroGuide" class="modal-backdrop" style="display:none;" onclick="if(event.target===this) closeModal('modalMacroGuide')">
+        <div class="m3-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span class="m3-badge badge-primary">Periodització Perpètua · 48 Setmanes / Any</span>
+                    <h3 style="margin:5px 0 0 0; font-size:16.5px;">✦ Estructura dels 4 Macrocicles Anuals</h3>
+                </div>
+                <button type="button" class="btn-icon" onclick="closeModal('modalMacroGuide')">✕</button>
+            </div>
+            <div id="macroGuideBody"></div>
+            <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+                <button type="button" class="btn-filled" onclick="closeModal('modalMacroGuide')">Entès</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: SHIFT CADENCE CONFIG (modalCadence)
+         ===================================================================== -->
+    <div id="modalCadence" class="modal-backdrop" style="display:none;" onclick="if(event.target===this) closeModal('modalCadence')">
+        <div class="m3-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span class="m3-badge badge-amber">Rotació de Guàrdies 24h</span>
+                    <h3 style="margin:5px 0 0 0; font-size:16.5px;">⚙ Configuració de Cadència de Torns</h3>
+                </div>
+                <button type="button" class="btn-icon" onclick="closeModal('modalCadence')">✕</button>
+            </div>
+
+            <div class="m3-inner" style="font-size:12px;">
+                Pots afegir un canvi de torn a partir d'una <strong>data efectiva</strong> (per exemple passar d'<strong>1-3</strong> a <strong>1-4</strong>). El passat conserva la seva cadència i el futur s'adapta automàticament.
+            </div>
+
+            <div class="grid-3" style="margin-bottom:10px;">
+                <div>
+                    <label class="field-label" for="inpShiftDate">Data Efectiva</label>
+                    <input type="date" id="inpShiftDate" min="2027-01-03" class="w-full mono">
+                </div>
+                <div>
+                    <label class="field-label" for="inpShiftWork">Dies Guàrdia</label>
+                    <input type="number" id="inpShiftWork" min="1" max="5" value="1" class="w-full mono">
+                </div>
+                <div>
+                    <label class="field-label" for="inpShiftRest">Dies Descans</label>
+                    <input type="number" id="inpShiftRest" min="1" max="7" value="4" class="w-full mono">
+                </div>
+            </div>
+
+            <div style="margin-bottom:12px;">
+                <button type="button" class="btn-filled w-full" onclick="addShiftRule()">+ Afegir Canvi de Cadència</button>
+            </div>
+
+            <strong class="field-label">Historial de Cadències Vigents:</strong>
+            <div id="shiftHistoryList" style="margin-bottom:12px;"></div>
+
+            <div style="display:flex; justify-content:flex-end;">
+                <button type="button" class="btn-outlined" onclick="closeModal('modalCadence')">Tancar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2A: SKIP DAY / NO PUC ENTRENAR (modalSkip)
+         ===================================================================== -->
+    <div id="modalSkip" class="modal-backdrop" style="display:none;" onclick="if(event.target===this) closeModal('modalSkip')">
+        <div class="m3-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span class="m3-badge badge-amber">Reajustament Intel·ligent</span>
+                    <h3 style="margin:5px 0 0 0; font-size:16.5px;">⏸ No puc entrenar avui</h3>
+                </div>
+                <button type="button" class="btn-icon" onclick="closeModal('modalSkip')">✕</button>
+            </div>
+
+            <p id="skipModalContext" style="font-size:12.5px; color:var(--md-on-surface-variant); margin-top:0;"></p>
+
+            <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+                <div class="m3-inner" style="margin-bottom:0;">
+                    <strong style="font-size:13px; color:var(--md-primary); display:block; margin-bottom:4px;">Mode A · Desplaçar i Condensar al Bloc (Recomanat)</strong>
+                    <p style="font-size:12px; margin:0 0 8px 0; color:var(--md-on-surface-variant);">
+                        Mou aquesta sessió al proper dia disponible dins del mateix bloc de descansos sense envair la següent guàrdia 24h.
+                    </p>
+                    <button type="button" class="btn-primary-tonal w-full" onclick="applySkipStrategy('cascade')">Aplicar Mode A (Desplaçar al Bloc)</button>
+                </div>
+
+                <div class="m3-inner" style="margin-bottom:0;">
+                    <strong style="font-size:13px; color:var(--md-tertiary); display:block; margin-bottom:4px;">Mode B · Fusionar Estímul al Següent Descans</strong>
+                    <p style="font-size:12px; margin:0 0 8px 0; color:var(--md-on-surface-variant);">
+                        Marca avui com a descans complet i injecta l'estímul principal de força/motor dins la següent sessió lliure reduint un 25% els accessoris.
+                    </p>
+                    <button type="button" class="btn-tertiary-tonal w-full" onclick="applySkipStrategy('merge')">Aplicar Mode B (Fusionar Estímul)</button>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end;">
+                <button type="button" class="btn-outlined" onclick="closeModal('modalSkip')">Cancel·lar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2B: PAUSE & RESUME PROGRAM (modalPauseProgram)
+         ===================================================================== -->
+    <div id="modalPauseProgram" class="modal-backdrop" style="display:none;" onclick="if(event.target===this) closeModal('modalPauseProgram')">
+        <div class="m3-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span class="m3-badge badge-amber">Pausa i Represa del Programa</span>
+                    <h3 style="margin:5px 0 0 0; font-size:16.5px;">⏸ Pausar programa d'entrenament</h3>
+                </div>
+                <button type="button" class="btn-icon" onclick="closeModal('modalPauseProgram')">✕</button>
+            </div>
+
+            <div class="m3-inner" style="font-size:12px; margin-bottom:12px;">
+                <strong style="color:var(--md-amber); display:block; margin-bottom:3px;">Ideal per a vacances, malaltia, lesió lleugera o viatges:</strong>
+                Indica el motiu, la data de represa prevista i com vols reincorporar-te al programa quan tornis.
+            </div>
+
+            <div class="grid-2" style="margin-bottom:12px;">
+                <div>
+                    <label class="field-label" for="selPauseReason">Motiu de la pausa</label>
+                    <select id="selPauseReason" class="w-full" onchange="toggleCustomPauseReason()">
+                        <option value="Vacances">🏖️ Vacances</option>
+                        <option value="Malaltia">🤒 Malaltia</option>
+                        <option value="Viatge / Desplaçament">✈️ Viatge / Desplaçament</option>
+                        <option value="Molèstia / Recuperació">🩺 Molèstia / Recuperació</option>
+                        <option value="Altres">📝 Altres</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label" for="inpPauseResumeDate">Data per reprendre</label>
+                    <input type="date" id="inpPauseResumeDate" min="2027-01-03" class="w-full mono">
+                </div>
+            </div>
+
+            <div id="boxCustomPauseReason" class="hidden" style="margin-bottom:12px;">
+                <label class="field-label" for="inpPauseCustomReason">Detall del motiu</label>
+                <input type="text" id="inpPauseCustomReason" class="w-full" placeholder="Ex: Refredat, viatge de feina...">
+            </div>
+
+            <div style="margin-bottom:12px;">
+                <span class="field-label">Estratègia en reprendre el programa:</span>
+                <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
+                    <label class="m3-inner" style="margin-bottom:0; display:flex; gap:10px; align-items:flex-start; cursor:pointer;">
+                        <input type="radio" name="pauseResumeMode" value="shift" checked style="margin-top:3px;">
+                        <div>
+                            <strong style="font-size:12.5px; color:var(--md-primary); display:block;">1. Continuar des d'on ho vaig deixar (desplaçar programa)</strong>
+                            <span style="font-size:11.5px; color:var(--md-on-surface-variant);">Conserva la seqüència de sessions i macrocicles pendent d'executar i la desplaça a partir de la data de represa amb adaptació suau inicial.</span>
+                        </div>
+                    </label>
+                    <label class="m3-inner" style="margin-bottom:0; display:flex; gap:10px; align-items:flex-start; cursor:pointer;">
+                        <input type="radio" name="pauseResumeMode" value="calendar" style="margin-top:3px;">
+                        <div>
+                            <strong style="font-size:12.5px; color:var(--md-tertiary); display:block;">2. Reincorporar segons el calendari/torn vigent amb adaptació suau de tornada</strong>
+                            <span style="font-size:11.5px; color:var(--md-on-surface-variant);">S'alinea amb la setmana/torn del calendari en la data de represa aplicant una adaptació suau progressiva els primers dies de tornada.</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-top:10px; border-top:1px solid var(--md-outline-variant);">
+                <button type="button" id="btnCancelActivePause" class="btn-error-tonal hidden" onclick="cancelActiveProgramPause()">✕ Cancel·lar pausa</button>
+                <div style="display:flex; gap:8px; margin-left:auto;">
+                    <button type="button" class="btn-outlined" onclick="closeModal('modalPauseProgram')">Tancar</button>
+                    <button type="button" class="btn-filled" onclick="saveProgramPause()">✓ Activar Pausa</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: ADD / EDIT PR (modalPR)
+         ===================================================================== -->
+    <div id="modalPR" class="modal-backdrop" style="display:none;" onclick="if(event.target===this) closeModal('modalPR')">
+        <div class="m3-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span class="m3-badge badge-tertiary">Registre de Rècord Personal</span>
+                    <h3 style="margin:5px 0 0 0; font-size:16.5px;">🏆 Nova Marca / Moviment</h3>
+                </div>
+                <button type="button" class="btn-icon" onclick="closeModal('modalPR')">✕</button>
+            </div>
+
+            <div style="margin-bottom:10px;">
+                <label class="field-label" for="selPRMovement">Moviment existent (o crea'n un de nou)</label>
+                <select id="selPRMovement" class="w-full" onchange="onPRMovementSelectChange()"></select>
+            </div>
+
+            <div id="boxNewMovementFields" class="hidden m3-inner">
+                <div class="grid-3">
+                    <div>
+                        <label class="field-label" for="inpNewMovName">Nom del Moviment</label>
+                        <input type="text" id="inpNewMovName" placeholder="Ex: Thruster 1RM" class="w-full">
+                    </div>
+                    <div>
+                        <label class="field-label" for="selNewMovCat">Categoria</label>
+                        <select id="selNewMovCat" class="w-full">
+                            <option value="strength">Força</option>
+                            <option value="olympic">Olímpics</option>
+                            <option value="gymnastics">Gimnàstics</option>
+                            <option value="cardio">Carrera &amp; Hyrox</option>
+                            <option value="custom" selected>Personalitzat</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="selNewMovUnit">Unitat</label>
+                        <select id="selNewMovUnit" class="w-full">
+                            <option value="kg">kg (Pes)</option>
+                            <option value="+kg">+kg (Llast)</option>
+                            <option value="reps">reps (Repeticions)</option>
+                            <option value="time">mm:ss (Temps)</option>
+                            <option value="m">m / cal</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:10px;">
+                <div>
+                    <label class="field-label" id="lblPRValue" for="inpPRValue">Valor / Marca</label>
+                    <input type="text" id="inpPRValue" placeholder="Ex: 162.5 o 03:45" class="w-full mono">
+                </div>
+                <div>
+                    <label class="field-label" for="inpPRDate">Data</label>
+                    <input type="date" id="inpPRDate" class="w-full mono">
+                </div>
+            </div>
+
+            <div style="margin-bottom:12px;">
+                <label class="field-label" for="inpPRNotes">Notes (opcional)</label>
+                <input type="text" id="inpPRNotes" class="w-full" placeholder="Ex: Test setmana 12, sense cinturó...">
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="btn-outlined" onclick="closeModal('modalPR')">Cancel·lar</button>
+                <button type="button" class="btn-filled" onclick="savePRRecord()">✓ Desar Marca</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 4: MOVEMENT HISTORY (modalHistory)
+         ===================================================================== -->
+    <div id="modalHistory" class="modal-backdrop" style="display:none;" onclick="if(event.target===this) closeModal('modalHistory')">
+        <div class="m3-modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span class="m3-badge badge-primary">Evolució Cronològica</span>
+                    <h3 id="histModalTitle" style="margin:5px 0 0 0; font-size:16.5px;">Historial de Marques</h3>
+                </div>
+                <button type="button" class="btn-icon" onclick="closeModal('modalHistory')">✕</button>
+            </div>
+            <div id="histModalList" style="margin-bottom:12px;"></div>
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+                <button type="button" id="btnHistAddMore" class="btn-tertiary-tonal">+ Afegir Marca</button>
+                <button type="button" class="btn-outlined" onclick="closeModal('modalHistory')">Tancar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Snackbar -->
+    <div id="m3Snackbar" class="m3-snackbar"></div>
+
+    <!-- =====================================================================
+         APPLICATION ENGINE (SELF-CONTAINED, BLINDED, NON-BLOCKING)
+         ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'crossfit_reequilibrat_v3';
+        const THEME_KEY = 'crossfit_theme_m3';
+        const FB_CFG_KEY = 'crossfit_firebase_cfg';
+        const ANCHOR_DATE_STR = '2027-01-03'; // Dia 0 = Diumenge 03/01/2027 (Guàrdia 24h)
+
+        const DEFAULT_CORE_MARKS = {
+            backSquat: 160,
+            frontSquat: 137.5,
+            benchPress: 125,
+            shoulderPress: 77.5,
+            deadlift: 200,
+            snatch: 90,
+            cleanJerk: 110,
+            pullUp: 64
+        };
+
+        const CORE_LABELS = {
+            backSquat: 'Back Squat',
+            frontSquat: 'Front Squat',
+            benchPress: 'Bench Press',
+            shoulderPress: 'Shoulder Press',
+            deadlift: 'Deadlift',
+            snatch: 'Snatch',
+            cleanJerk: 'Clean & Jerk',
+            pullUp: 'Strict Pull-up (+kg)'
+        };
+
+        const DEFAULT_MOVEMENTS = [
+            { id: 'backSquat', name: 'Back Squat (1RM)', category: 'strength', unit: 'kg', coreKey: 'backSquat', records: [{ date: '2027-01-01', value: 160, notes: 'Marca base inicial' }] },
+            { id: 'frontSquat', name: 'Front Squat (1RM)', category: 'strength', unit: 'kg', coreKey: 'frontSquat', records: [{ date: '2027-01-01', value: 137.5, notes: 'Marca base inicial' }] },
+            { id: 'benchPress', name: 'Bench Press (1RM)', category: 'strength', unit: 'kg', coreKey: 'benchPress', records: [{ date: '2027-01-01', value: 125, notes: 'Marca base inicial' }] },
+            { id: 'shoulderPress', name: 'Shoulder Press (1RM)', category: 'strength', unit: 'kg', coreKey: 'shoulderPress', records: [{ date: '2027-01-01', value: 77.5, notes: 'Marca base inicial' }] },
+            { id: 'deadlift', name: 'Deadlift (1RM)', category: 'strength', unit: 'kg', coreKey: 'deadlift', records: [{ date: '2027-01-01', value: 200, notes: 'Marca base inicial' }] },
+            { id: 'snatch', name: 'Snatch (1RM)', category: 'olympic', unit: 'kg', coreKey: 'snatch', records: [{ date: '2027-01-01', value: 90, notes: 'Marca base inicial' }] },
+            { id: 'cleanJerk', name: 'Clean & Jerk (1RM)', category: 'olympic', unit: 'kg', coreKey: 'cleanJerk', records: [{ date: '2027-01-01', value: 110, notes: 'Marca base inicial' }] },
+            { id: 'pullUp', name: 'Strict Pull-up (1RM Llast)', category: 'gymnastics', unit: '+kg', coreKey: 'pullUp', records: [{ date: '2027-01-01', value: 64, notes: 'Marca base inicial' }] },
+            { id: 'run1k', name: '1.000m Carrera (Hyrox)', category: 'cardio', unit: 'time', records: [{ date: '2027-01-01', value: 225, notes: '03:45 referència' }] },
+            { id: 'run5k', name: '5.000m Carrera', category: 'cardio', unit: 'time', records: [{ date: '2027-01-01', value: 1260, notes: '21:00 referència' }] },
+            { id: 'ski1k', name: '1.000m SkiErg', category: 'cardio', unit: 'time', records: [{ date: '2027-01-01', value: 220, notes: '03:40 referència' }] },
+            { id: 'row2k', name: '2.000m Row', category: 'cardio', unit: 'time', records: [{ date: '2027-01-01', value: 445, notes: '07:25 referència' }] },
+            { id: 'wallballs100', name: '100 Wall Balls (9 kg)', category: 'cardio', unit: 'time', records: [{ date: '2027-01-01', value: 270, notes: '04:30 referència' }] }
+        ];
+
+        const DEFAULT_SHIFT_HISTORY = [
+            { effectiveDate: '2027-01-03', workDays: 1, restDays: 3 }
+        ];
+
+        const MACRO_CYCLES = [
+            {
+                num: 1,
+                weeks: 'Setmanes 1 – 12',
+                name: 'Base Estructural & Capacitat Aeròbica',
+                focusCF: 'Hipertròfia funcional, estabilitat escapular, tècnica posicional d\'Snatch/C&J i base aeròbica Zona 2.',
+                focusHY: 'Força bilateral base, estabilitat de core/maluc, tècnica de Sled i construcció de motor aeròbic Zona 2.',
+                phases: 'Setm. 1-5 Acumulació · Setm. 6 Deload · Setm. 7-10 Progressió · Setm. 11 Deload · Setm. 12 Tests.'
+            },
+            {
+                num: 2,
+                weeks: 'Setmanes 13 – 24',
+                name: 'Força Màxima & Potència Aplicada',
+                focusCF: 'Augment de força absoluta (80-90% 1RM), complexos olímpics pesats i gimnàstics estrictes llastats.',
+                focusHY: 'Força màxima en Squat/Deadlift, Sled Push/Pull pesat, Carries llargs i intervals de llindar anaeròbic.',
+                phases: 'Setm. 13-17 Onades de força · Setm. 18 Deload · Setm. 19-22 Intensificació · Setm. 23 Deload · Setm. 24 Tests.'
+            },
+            {
+                num: 3,
+                weeks: 'Setmanes 25 – 36',
+                name: 'Capacitat Híbrida & Tolerància al Lactat',
+                focusCF: 'Transferència a Metcons de 12-20 min, cicles de barra amb fatiga i densitat gimnàstica.',
+                focusHY: 'Compromised Running (córrer després d\'estacions de força), transicions ràpides i simulacres parcials Hyrox.',
+                phases: 'Setm. 25-29 Densitat · Setm. 30 Deload · Setm. 31-34 Ritme competitiu · Setm. 35 Deload · Setm. 36 Tests.'
+            },
+            {
+                num: 4,
+                weeks: 'Setmanes 37 – 48',
+                name: 'Pic de Rendiment & Simulacres Anuals',
+                focusCF: 'Realització de força/olímpics (88-95% 1RM), WODs de competició i consolidació de nous rècords.',
+                focusHY: 'Simulacres complets Hyrox a ritme de cursa, gestió òptima de transicions i afilament pre-test.',
+                phases: 'Setm. 37-41 Pic específic · Setm. 42 Deload · Setm. 43-46 Realització · Setm. 47 Deload · Setm. 48 Tests Finals.'
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 1. STATE INITIALIZATION & SANITIZATION (BLINDED AGAINST CORRUPT DATA)
+        // ---------------------------------------------------------------------
+        function getDefaultState() {
+            return {
+                currentDayIndex: 1, // 2027-01-04 (Dia 2 Post-Guàrdia)
+                activeTab: 'today',
+                athleteName: 'Atleta Màster',
+                bodyWeight: 83,
+                birthYear: 1982,
+                activeTrack: 'crossfit', // 'crossfit' | 'hybrid'
+                dayTracks: {},
+                calMonth: 0,
+                calYearNum: 2027,
+                prCatFilter: 'all',
+                prSearch: '',
+                marks: Object.assign({}, DEFAULT_CORE_MARKS),
+                movements: JSON.parse(JSON.stringify(DEFAULT_MOVEMENTS)),
+                shiftHistory: JSON.parse(JSON.stringify(DEFAULT_SHIFT_HISTORY)),
+                logs: {},
+                fatigue: {},
+                adjustments: {},
+                programPause: null
+            };
+        }
+
+        function sanitizeState(raw) {
+            const base = getDefaultState();
+            if (!raw || typeof raw !== 'object') return base;
+
+            if (typeof raw.currentDayIndex === 'number' && !isNaN(raw.currentDayIndex)) {
+                base.currentDayIndex = Math.max(0, Math.floor(raw.currentDayIndex));
+            }
+            if (['today', 'calendar', 'prs', 'backup'].includes(raw.activeTab)) {
+                base.activeTab = raw.activeTab;
+            }
+            if (typeof raw.athleteName === 'string' && raw.athleteName.trim()) {
+                base.athleteName = raw.athleteName.trim();
+            }
+            if (typeof raw.bodyWeight === 'number' && raw.bodyWeight > 30 && raw.bodyWeight < 250) {
+                base.bodyWeight = raw.bodyWeight;
+            }
+            if (typeof raw.birthYear === 'number' && raw.birthYear >= 1930 && raw.birthYear <= 2015) {
+                base.birthYear = raw.birthYear;
+            }
+            if (raw.activeTrack === 'hybrid' || raw.activeTrack === 'crossfit') {
+                base.activeTrack = raw.activeTrack;
+            }
+            if (raw.dayTracks && typeof raw.dayTracks === 'object') {
+                base.dayTracks = Object.assign({}, raw.dayTracks);
+            }
+            if (typeof raw.calMonth === 'number' && raw.calMonth >= 0 && raw.calMonth <= 11) {
+                base.calMonth = raw.calMonth;
+            }
+            if (typeof raw.calYearNum === 'number' && raw.calYearNum >= 2027) {
+                base.calYearNum = raw.calYearNum;
+            }
+            if (raw.marks && typeof raw.marks === 'object') {
+                Object.keys(DEFAULT_CORE_MARKS).forEach(k => {
+                    if (typeof raw.marks[k] === 'number' && raw.marks[k] > 0) {
+                        base.marks[k] = raw.marks[k];
+                    }
+                });
+            }
+            if (Array.isArray(raw.movements) && raw.movements.length > 0) {
+                base.movements = raw.movements.map(m => ({
+                    id: String(m.id || ('mov_' + Date.now())),
+                    name: String(m.name || 'Moviment'),
+                    category: String(m.category || 'custom'),
+                    unit: String(m.unit || 'kg'),
+                    coreKey: m.coreKey || null,
+                    records: Array.isArray(m.records) ? m.records.filter(r => r && typeof r.value === 'number') : []
+                }));
+            }
+            if (Array.isArray(raw.shiftHistory) && raw.shiftHistory.length > 0) {
+                base.shiftHistory = raw.shiftHistory
+                    .filter(s => s && s.effectiveDate && s.workDays >= 1 && s.restDays >= 1)
+                    .sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+                if (base.shiftHistory.length === 0) {
+                    base.shiftHistory = JSON.parse(JSON.stringify(DEFAULT_SHIFT_HISTORY));
+                }
+            }
+            if (raw.logs && typeof raw.logs === 'object') base.logs = Object.assign({}, raw.logs);
+            if (raw.fatigue && typeof raw.fatigue === 'object') base.fatigue = Object.assign({}, raw.fatigue);
+            if (raw.adjustments && typeof raw.adjustments === 'object') base.adjustments = Object.assign({}, raw.adjustments);
+            else if (raw.reschedules && typeof raw.reschedules === 'object') base.adjustments = Object.assign({}, raw.reschedules);
+
+            if (raw.programPause && typeof raw.programPause === 'object' && raw.programPause.startDate && raw.programPause.resumeDate) {
+                base.programPause = {
+                    active: Boolean(raw.programPause.active),
+                    reason: String(raw.programPause.reason || 'Pausa del programa'),
+                    startDate: String(raw.programPause.startDate),
+                    startDayIdx: typeof raw.programPause.startDayIdx === 'number'
+                        ? raw.programPause.startDayIdx
+                        : Math.max(0, getIndexFromDate(parseISODate(raw.programPause.startDate))),
+                    resumeDate: String(raw.programPause.resumeDate),
+                    resumeDayIdx: typeof raw.programPause.resumeDayIdx === 'number'
+                        ? raw.programPause.resumeDayIdx
+                        : Math.max(0, getIndexFromDate(parseISODate(raw.programPause.resumeDate))),
+                    resumeMode: raw.programPause.resumeMode === 'calendar' ? 'calendar' : 'shift',
+                    resumedAt: raw.programPause.resumedAt || null
+                };
+            }
+
+            syncCoreMarksFromMovements(base);
+            return base;
+        }
+
+        function loadState() {
+            try {
+                const rawStr = localStorage.getItem(STORAGE_KEY);
+                if (!rawStr) return getDefaultState();
+                return sanitizeState(JSON.parse(rawStr));
+            } catch (e) {
+                return getDefaultState();
+            }
+        }
+
+        let state = loadState();
+        let pendingImportData = null;
+
+        function saveState(skipCloud) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+            if (!skipCloud && fbCtx.user && fbCtx.db) {
+                fbPushState();
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. DATE, SHIFT CADENCE & PERPETUAL CYCLE MATH
+        // ---------------------------------------------------------------------
+        function parseISODate(iso) {
+            const parts = String(iso || ANCHOR_DATE_STR).split('-').map(Number);
+            return new Date(parts[0] || 2027, (parts[1] || 1) - 1, parts[2] || 3, 12, 0, 0);
+        }
+
+        function toISODate(d) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function getDateFromIndex(idx) {
+            const anchor = parseISODate(ANCHOR_DATE_STR);
+            anchor.setDate(anchor.getDate() + idx);
+            return anchor;
+        }
+
+        function getIndexFromDate(d) {
+            const anchor = parseISODate(ANCHOR_DATE_STR);
+            const target = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12, 0, 0);
+            return Math.round((target.getTime() - anchor.getTime()) / 86400000);
+        }
+
+        function formatHumanDate(d) {
+            const days = ['Diumenge', 'Dilluns', 'Dimarts', 'Dimecres', 'Dijous', 'Divendres', 'Dissabte'];
+            const months = ['Gener', 'Febrer', 'Març', 'Abril', 'Maig', 'Juny', 'Juliol', 'Agost', 'Setembre', 'Octubre', 'Novembre', 'Desembre'];
+            return `${days[d.getDay()]}, ${d.getDate()} de ${months[d.getMonth()]} ${d.getFullYear()}`;
+        }
+
+        function getShiftRuleForDate(isoStr) {
+            let activeRule = state.shiftHistory[0] || { effectiveDate: ANCHOR_DATE_STR, workDays: 1, restDays: 3 };
+            for (let i = 0; i < state.shiftHistory.length; i++) {
+                if (state.shiftHistory[i].effectiveDate <= isoStr) {
+                    activeRule = state.shiftHistory[i];
+                } else {
+                    break;
+                }
+            }
+            return activeRule;
+        }
+
+        function getShiftStatusForIndex(dayIdx) {
+            const d = getDateFromIndex(dayIdx);
+            const iso = toISODate(d);
+            const rule = getShiftRuleForDate(iso);
+            const ruleStartIdx = Math.max(0, getIndexFromDate(parseISODate(rule.effectiveDate)));
+            const cycleLen = rule.workDays + rule.restDays;
+            const offset = Math.max(0, dayIdx - ruleStartIdx);
+            const posInCycle = offset % cycleLen;
+            const isWork = posInCycle < rule.workDays;
+            const restDayNum = isWork ? 0 : (posInCycle - rule.workDays + 1);
+            return {
+                rule,
+                cadenceStr: `${rule.workDays}-${rule.restDays}`,
+                isWork,
+                workDayNum: isWork ? (posInCycle + 1) : 0,
+                restDayNum,
+                totalRestDays: rule.restDays,
+                cycleLen
+            };
+        }
+
+        function getMacroInfo(dayIdx) {
+            const totalWeeks = Math.floor(dayIdx / 7);
+            const yearNum = Math.floor(totalWeeks / 48) + 1;
+            const weekOfYear = (totalWeeks % 48) + 1; // 1..48
+            const cycleNum = Math.floor((weekOfYear - 1) / 12) + 1; // 1..4
+            const weekInCycle = ((weekOfYear - 1) % 12) + 1; // 1..12
+            const cycleObj = MACRO_CYCLES[cycleNum - 1];
+            const isDeload = (weekInCycle === 6 || weekInCycle === 11);
+            const isTest = (weekInCycle === 12);
+            return {
+                yearNum,
+                weekOfYear,
+                cycleNum,
+                weekInCycle,
+                cycleObj,
+                isDeload,
+                isTest,
+                shortLabel: `Any ${yearNum} · Cicle ${cycleNum} · ${cycleObj.name.split('&')[0].trim()}`
+            };
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. MASTER PERCENTILES & STRUCTURAL BALANCE (IWF / IPF AGE + BW)
+        // ---------------------------------------------------------------------
+        function getMasterAgeCoeff(age) {
+            if (age <= 34) return 1.0;
+            const clamped = Math.min(75, Math.max(35, age));
+            return 1 + (clamped - 34) * 0.0115;
+        }
+
+        function normalCDF(z) {
+            const t = 1 / (1 + 0.2316419 * Math.abs(z));
+            const d = 0.3989423 * Math.exp(-z * z / 2);
+            const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+            return z > 0 ? 1 - p : p;
+        }
+
+        function calcMasterPercentile(liftKey, val, bw, age) {
+            const benchmarks = {
+                backSquat: { mean: 1.55, sd: 0.34 },
+                frontSquat: { mean: 1.30, sd: 0.29 },
+                benchPress: { mean: 1.18, sd: 0.26 },
+                shoulderPress: { mean: 0.74, sd: 0.17 },
+                deadlift: { mean: 1.90, sd: 0.40 },
+                snatch: { mean: 0.85, sd: 0.21 },
+                cleanJerk: { mean: 1.08, sd: 0.25 },
+                pullUp: { mean: 0.45, sd: 0.18 }
+            };
+            const b = benchmarks[liftKey] || { mean: 1.0, sd: 0.25 };
+            const coeff = getMasterAgeCoeff(age);
+            const relRatio = (val / Math.max(40, bw)) * coeff;
+            const z = (relRatio - b.mean) / b.sd;
+            const pct = Math.round(Math.max(1, Math.min(99.9, normalCDF(z) * 100)) * 10) / 10;
+            return pct;
+        }
+
+        function roundKg(val) {
+            return Math.round(val / 2.5) * 2.5;
+        }
+
+        function getAthleteAgeForDay(dayIdx) {
+            const y = getDateFromIndex(dayIdx).getFullYear();
+            return Math.max(18, y - state.birthYear);
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. DUAL PROCEDURAL WORKOUT ENGINE (CROSSFIT vs HYBRID / HYROX)
+        // ---------------------------------------------------------------------
+        function getEffectiveTrackForDay(dayIdx) {
+            const iso = toISODate(getDateFromIndex(dayIdx));
+            return state.dayTracks[iso] || state.activeTrack;
+        }
+
+        function buildRawWorkout(dayIdx) {
+            const dateObj = getDateFromIndex(dayIdx);
+            const iso = toISODate(dateObj);
+            const shift = getShiftStatusForIndex(dayIdx);
+            const macro = getMacroInfo(dayIdx);
+            const track = getEffectiveTrackForDay(dayIdx);
+            const yearBonusKg = (macro.yearNum - 1) * 2.5;
+
+            if (shift.isWork) {
+                return {
+                    dayIdx,
+                    dateObj,
+                    iso,
+                    shift,
+                    macro,
+                    track,
+                    isWork: true,
+                    roleTag: `GUÀRDIA 24H · TORN ${shift.cadenceStr}`,
+                    title: 'Servei de Guàrdia 24h · Recuperació i Mobilitat Passiva',
+                    activeLifts: [],
+                    blocks: [
+                        {
+                            name: 'GESTIÓ DE GUÀRDIA & SISTEMA NERVIÓS',
+                            items: [
+                                'Prioritat absoluta: hidratació (3-3.5 L/dia), ingesta proteica repartida i gestió del son entre avisos.',
+                                'Opcional (només si el torn és tranquil): 15-20 min de mobilitat articular suau (malucs, columna toràcica i turmells) + respiració diafragmàtica.',
+                                'Zero estrès metabòlic o càrregues pesades per arribar òptim al cicle d\'entrenament.'
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            if (track === 'hybrid') {
+                return buildHybridWorkout(dayIdx, dateObj, iso, shift, macro, yearBonusKg);
+            }
+            return buildCrossFitWorkout(dayIdx, dateObj, iso, shift, macro, yearBonusKg);
+        }
+
+        function buildCrossFitWorkout(dayIdx, dateObj, iso, shift, macro, yearBonusKg) {
+            const m = state.marks;
+            const fatMode = state.fatigue[iso] || 'normal';
+            const intensityFactor = macro.isDeload ? 0.82 : (macro.isTest ? 1.0 : (0.94 + macro.cycleNum * 0.015));
+            const restNum = shift.restDayNum;
+
+            // REST DAY 1: POST-GUÀRDIA
+            if (restNum === 1) {
+                const isHard = fatMode === 'hard';
+                const z2Mins = isHard ? 25 : (macro.isDeload ? 30 : 40);
+                return {
+                    dayIdx, dateObj, iso, shift, macro, track: 'crossfit', isWork: false,
+                    roleTag: `DESCANS 1 · POST-GUÀRDIA (${shift.cadenceStr})`,
+                    title: isHard ? 'Post-Guàrdia (Son <4h) · Recuperació Activa & Core' : 'Post-Guàrdia · Motor Aeròbic Zona 2 & Estabilitat',
+                    activeLifts: ['pullUp'],
+                    blocks: [
+                        {
+                            name: '1. MOTOR AERÒBIC ZONA 2 (65–72% FC Màx)',
+                            items: [
+                                `${z2Mins} min continus alternant SkiErg / Row / BikeErg o trote suau nasal (ritme conversacional, zero lactat).`,
+                                isHard ? 'Mode Guàrdia Dura activat: mantén pulsacions per sota de 130 bpm.' : 'Cicle ' + macro.cycleNum + ': cada 8 min inclou 30 segons de cadència viva controlada.'
+                            ]
+                        },
+                        {
+                            name: '2. ESTABILITAT ESCAPULAR, UNILATERAL & CORE',
+                            items: [
+                                `3 rondes controlades: 8 Bulgarian Split Squats/cama + 10 Ring Rows amb pausa + 35m Farmer Carry pesat.`,
+                                `Gimnàstics estrictes: ${isHard ? '3x4' : '4x5'} Strict Pull-ups amb <span class="hl-kg">+${roundKg(m.pullUp * 0.55 * intensityFactor)} kg</span> (o pes corporal estricte si fatiga).`
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            // REST DAY 2: SQUAT + PRESS + GYMNASTIC / SPRINT
+            if (restNum === 2) {
+                const isFront = (macro.weekOfYear % 2 === 0);
+                const squatKey = isFront ? 'frontSquat' : 'backSquat';
+                const squatName = isFront ? 'Front Squat' : 'Back Squat';
+                const pressKey = (macro.cycleNum % 2 === 1) ? 'benchPress' : 'shoulderPress';
+                const pressName = (macro.cycleNum % 2 === 1) ? 'Bench Press' : 'Shoulder Press';
+
+                const pctSquat = macro.isTest ? 1.0 : (macro.isDeload ? 0.68 : (0.76 + (macro.weekInCycle % 5) * 0.03));
+                const pctPress = macro.isTest ? 1.0 : (macro.isDeload ? 0.68 : (0.75 + (macro.weekInCycle % 5) * 0.03));
+                const setsReps = macro.isTest ? 'Test 1RM progressiu' : (macro.isDeload ? '3x5 @ RPE 6' : (macro.cycleNum >= 2 ? '5x3' : '4x6'));
+
+                return {
+                    dayIdx, dateObj, iso, shift, macro, track: 'crossfit', isWork: false,
+                    roleTag: `DESCANS 2 · FORÇA BÀSICA (${shift.cadenceStr})`,
+                    title: `${squatName} + ${pressName} & Condicionament Anaeròbic`,
+                    activeLifts: [squatKey, pressKey],
+                    blocks: [
+                        {
+                            name: `1. FORÇA TREN INFERIOR · ${squatName.toUpperCase()}`,
+                            coreKey: squatKey,
+                            items: [
+                                `${setsReps} ${squatName} a <span class="hl-kg">${roundKg(m[squatKey] * pctSquat)} kg</span> (${Math.round(pctSquat * 100)}% 1RM).`,
+                                'Descans 2:30-3:00 min entre sèries. Prioritza profunditat completa i velocitat concèntrica.'
+                            ]
+                        },
+                        {
+                            name: `2. EMPENTA TREN SUPERIOR · ${pressName.toUpperCase()}`,
+                            coreKey: pressKey,
+                            items: [
+                                `${setsReps} ${pressName} a <span class="hl-kg">${roundKg(m[pressKey] * pctPress)} kg</span> (${Math.round(pctPress * 100)}% 1RM).`,
+                                'Supersèrie accessòria: 3x10 Face Pulls o Band Pull-Aparts per salut d\'espatlla.'
+                            ]
+                        },
+                        {
+                            name: '3. METCON D\'ALTA INTENSITAT (8–12 MIN)',
+                            items: macro.isDeload
+                                ? ['EMOM 10 min suau: Min 1: 12 cal Row · Min 2: 8 Hand-Release Push-ups + 10 Air Squats.']
+                                : [
+                                    `4 rondes per temps (Time Cap 12 min): 12 Thrusters (<span class="hl-kg">${42.5 + yearBonusKg} kg</span>) + 12 Chest-to-Bar Pull-ups + 250m Row.`,
+                                    'Objectiu: mantenir rondes consistents sense anar a fallada muscular.'
+                                ]
+                        }
+                    ]
+                };
+            }
+
+            // REST DAY 3: OLYMPIC + DEADLIFT + HYBRID METCON
+            if (restNum === 3) {
+                const isSnatchWeek = (macro.weekOfYear % 2 === 1);
+                const olyKey = isSnatchWeek ? 'snatch' : 'cleanJerk';
+                const olyName = isSnatchWeek ? 'Snatch' : 'Clean & Jerk';
+                const pctOly = macro.isTest ? 1.0 : (macro.isDeload ? 0.65 : (0.74 + (macro.weekInCycle % 4) * 0.04));
+                const pctDead = macro.isTest ? 1.0 : (macro.isDeload ? 0.65 : (0.76 + (macro.weekInCycle % 4) * 0.035));
+
+                return {
+                    dayIdx, dateObj, iso, shift, macro, track: 'crossfit', isWork: false,
+                    roleTag: `DESCANS 3 · OLÍMPICS & POTÈNCIA (${shift.cadenceStr})`,
+                    title: `${olyName} + Deadlift & Metcon Mixt`,
+                    activeLifts: [olyKey, 'deadlift'],
+                    blocks: [
+                        {
+                            name: `1. HALTEROFÍLIA · ${olyName.toUpperCase()}`,
+                            coreKey: olyKey,
+                            items: [
+                                macro.isTest
+                                    ? `Test 1RM ${olyName} (aproximació progressiva fins a <span class="hl-kg">${m[olyKey]} kg+</span>).`
+                                    : `${macro.isDeload ? '4x2' : '6x2'} ${olyName} a <span class="hl-kg">${roundKg(m[olyKey] * pctOly)} kg</span> (${Math.round(pctOly * 100)}% 1RM).`,
+                                'Enfocament en recepció sòlida i extensió completa de maluc.'
+                            ]
+                        },
+                        {
+                            name: '2. CADENA POSTERIOR · DEADLIFT',
+                            coreKey: 'deadlift',
+                            items: [
+                                `${macro.isDeload ? '3x4' : '4x4'} Deadlift a <span class="hl-kg">${roundKg(m.deadlift * pctDead)} kg</span> (${Math.round(pctDead * 100)}% 1RM).`,
+                                'Reset complet a terra a cada repetició; esquena neutra.'
+                            ]
+                        },
+                        {
+                            name: '3. METCON CAPACITAT MIXTA (14–18 MIN)',
+                            items: [
+                                `AMRAP 15 min: 400m Run + 15 Kettlebell Swings (<span class="hl-kg">24 kg</span>) + 12 Box Jump Overs (60 cm) + 9 Power Cleans (<span class="hl-kg">${roundKg(m.cleanJerk * 0.55)} kg</span>).`,
+                                'Ritme sostenible al 85% per arribar recuperat a la guàrdia de demà.'
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            // REST DAY 4+ (ONLY WHEN CADENCE IS 1-4, 1-5, ETC.)
+            return {
+                dayIdx, dateObj, iso, shift, macro, track: 'crossfit', isWork: false,
+                roleTag: `DESCANS ${restNum} · HABILITAT & MOTOR (${shift.cadenceStr})`,
+                title: 'Torn Ampliat · Gimnàstics, Unilateral & Aeròbic Lleuger',
+                activeLifts: ['pullUp'],
+                blocks: [
+                    {
+                        name: '1. HABILITAT GIMNÀSTICA & CORE ANTI-ROTACIÓ',
+                        items: [
+                            'EMOM 12 min: Min 1: 4-6 Ring Muscle-ups o Strict Dips · Min 2: 10-12 Toes-to-Bar · Min 3: 30s Pallof Press/costat.',
+                            'Zero fatiga residual del sistema nerviós central abans de la guàrdia.'
+                        ]
+                    },
+                    {
+                        name: '2. MOTOR AERÒBIC & MOBILITAT DE DESCÀRREGA',
+                        items: [
+                            '25 min Ergòmetre mixt (10 min SkiErg + 15 min BikeErg) en Zona 2 baixa + 10 min estiraments de flexors de maluc i dorsal.'
+                        ]
+                    }
+                ]
+            };
+        }
+
+        function buildHybridWorkout(dayIdx, dateObj, iso, shift, macro, yearBonusKg) {
+            const m = state.marks;
+            const fatMode = state.fatigue[iso] || 'normal';
+            const restNum = shift.restDayNum;
+
+            // REST DAY 1: POST-GUÀRDIA HYBRID
+            if (restNum === 1) {
+                const isHard = fatMode === 'hard';
+                const mins = isHard ? 30 : 45;
+                return {
+                    dayIdx, dateObj, iso, shift, macro, track: 'hybrid', isWork: false,
+                    roleTag: `DESCANS 1 · POST-GUÀRDIA HÍBRID (${shift.cadenceStr})`,
+                    title: isHard ? 'Post-Guàrdia Híbrid · Zona 2 Suau & Mobilitat' : 'Post-Guàrdia Híbrid · Base Aeròbica & Carries',
+                    activeLifts: [],
+                    blocks: [
+                        {
+                            name: '1. MOTOR AERÒBIC ZONA 2 (BASE HYROX)',
+                            items: [
+                                `${mins} min continus: ${isHard ? 'BikeErg / Row suau' : '25 min Carrera suau Zona 2 + 20 min SkiErg / Row'}.`,
+                                'Freqüència cardíaca controlada (125–142 bpm), respiració nasal.'
+                            ]
+                        },
+                        {
+                            name: '2. CARRIES & ESTABILITAT DE TRONC',
+                            items: [
+                                '4 rondes sense pressa: 60m Farmer Carry (2x24/32 kg) + 10 Reverse Lunges/cama + 40s Plank amb arrossegament.'
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            // REST DAY 2: FUNCTIONAL STRENGTH + COMPROMISED RUNNING
+            if (restNum === 2) {
+                const isFront = (macro.weekOfYear % 2 === 0);
+                const squatKey = isFront ? 'frontSquat' : 'backSquat';
+                const squatName = isFront ? 'Front Squat' : 'Back Squat';
+                const pressKey = (macro.cycleNum % 2 === 1) ? 'benchPress' : 'shoulderPress';
+                const pressName = (macro.cycleNum % 2 === 1) ? 'Bench Press' : 'Shoulder Press';
+                const pct = macro.isDeload ? 0.68 : (0.76 + (macro.weekInCycle % 4) * 0.03);
+
+                return {
+                    dayIdx, dateObj, iso, shift, macro, track: 'hybrid', isWork: false,
+                    roleTag: `DESCANS 2 · FORÇA & COMPROMISED RUN (${shift.cadenceStr})`,
+                    title: `${squatName} + ${pressName} & Compromised Running`,
+                    activeLifts: [squatKey, pressKey],
+                    blocks: [
+                        {
+                            name: `1. FORÇA FUNCIONAL · ${squatName.toUpperCase()} & ${pressName.toUpperCase()}`,
+                            coreKey: squatKey,
+                            items: [
+                                `${macro.isDeload ? '3x5' : '4x6'} ${squatName} a <span class="hl-kg">${roundKg(m[squatKey] * pct)} kg</span>.`,
+                                `${macro.isDeload ? '3x5' : '4x6'} ${pressName} a <span class="hl-kg">${roundKg(m[pressKey] * pct)} kg</span>.`
+                            ]
+                        },
+                        {
+                            name: '2. COMPROMISED RUNNING (ESTÍMUL ESPECÍFIC HYROX)',
+                            items: macro.isDeload
+                                ? ['3 rondes controlades: 500m Run ritme 10K + 20 Wall Balls (9 kg) + 20m Sandbag Lunges (20 kg).']
+                                : [
+                                    `4 rondes a ritme de competició: 800m Run + 30 Wall Balls (<span class="hl-kg">9 kg</span>) + 25m Sandbag Lunges (<span class="hl-kg">${20 + yearBonusKg} kg</span>).`,
+                                    'Descans 90s entre rondes. Practica sortir a córrer immediatament amb les cames carregades.'
+                                ]
+                        }
+                    ]
+                };
+            }
+
+            // REST DAY 3: DEADLIFT + SLED / ERGOMETERS / HYROX ENGINE
+            if (restNum === 3) {
+                const pctDead = macro.isDeload ? 0.66 : (0.76 + (macro.weekInCycle % 4) * 0.035);
+                return {
+                    dayIdx, dateObj, iso, shift, macro, track: 'hybrid', isWork: false,
+                    roleTag: `DESCANS 3 · POTÈNCIA & MOTOR HYROX (${shift.cadenceStr})`,
+                    title: 'Deadlift + Sled Push/Pull & Intervals Ergòmetre',
+                    activeLifts: ['deadlift'],
+                    blocks: [
+                        {
+                            name: '1. FORÇA DE TRACCIÓ · DEADLIFT',
+                            coreKey: 'deadlift',
+                            items: [
+                                `${macro.isDeload ? '3x4' : '4x5'} Deadlift a <span class="hl-kg">${roundKg(m.deadlift * pctDead)} kg</span> (${Math.round(pctDead * 100)}% 1RM).`,
+                                'Sense moviments olímpics complexos: focus en producció de força vertical.'
+                            ]
+                        },
+                        {
+                            name: '2. POTÈNCIA D\'EMPENYIMENT I ARROSSEGAMENT (SLED)',
+                            items: [
+                                '5 rondes: 25m Sled Push pesat (ritme constant, passos curts) + 25m Sled Pull + 15 Heavy KB Swings (32 kg).'
+                            ]
+                        },
+                        {
+                            name: '3. MOTOR HÍBRID D\'ERGÒMETRES & SALTS',
+                            items: [
+                                '3 rondes per temps: 500m SkiErg + 500m Row + 15 Burpee Broad Jumps + 400m Run.',
+                                'Transicions netes (<10s entre estacions) sense esgotar-se abans de la guàrdia.'
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            // REST DAY 4+ HYBRID
+            return {
+                dayIdx, dateObj, iso, shift, macro, track: 'hybrid', isWork: false,
+                roleTag: `DESCANS ${restNum} · RESISTÈNCIA & CORE (${shift.cadenceStr})`,
+                title: 'Torn Ampliat Híbrid · Ergòmetre Llarg & Estabilitat',
+                activeLifts: [],
+                blocks: [
+                    {
+                        name: '1. RESISTÈNCIA AERÒBICA CONTÍNUA',
+                        items: [
+                            '35 min mixt de baixa intensitat (15 min Row + 20 min BikeErg) + 3 sèries de 80m Farmer Carry + 45s Plank.'
+                        ]
+                    }
+                ]
+            };
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. INTELLIGENT READJUSTMENT ENGINE (SKIPPED DAY)
+        // ---------------------------------------------------------------------
+        function getEffectiveWorkout(dayIdx) {
+            const pauseMeta = getPauseDayContext(dayIdx);
+            const sourceIdx = pauseMeta.sourceDayIdx;
+            const adj = state.adjustments[`day_${dayIdx}`];
+            const base = buildRawWorkout(sourceIdx);
+
+            if (pauseMeta.isPausedDay) {
+                return Object.assign({}, base, {
+                    dayIdx,
+                    dateObj: getDateFromIndex(dayIdx),
+                    isPaused: true,
+                    pauseInfo: pauseMeta.pause,
+                    roleTag: 'PROGRAMA EN PAUSA · DESCANS / RECUPERACIÓ',
+                    title: `Programa en pausa (${pauseMeta.pause.reason})`,
+                    activeLifts: [],
+                    blocks: [
+                        {
+                            name: 'PAUSA ACTIVA DEL PROGRAMA',
+                            items: [
+                                `Motiu: <strong>${pauseMeta.pause.reason}</strong> · Inici: <span class="mono">${pauseMeta.pause.startDate}</span> · Represa prevista: <span class="mono">${pauseMeta.pause.resumeDate}</span>.`,
+                                'Prioritza el descans, la hidratació o la mobilitat molt suau segons el teu estat. Les sessions programades no es perden i s\'aplicarà la reincorporació triada en reprendre.'
+                            ]
+                        }
+                    ]
+                });
+            }
+
+            const applyReturnAdaptation = (workoutObj) => {
+                if (!pauseMeta.adaptationDays) return workoutObj;
+                const adaptedBlocks = workoutObj.blocks.map((b, idx) => {
+                    if (idx === 0 && b.coreKey && state.marks[b.coreKey]) {
+                        return Object.assign({}, b, {
+                            name: `${b.name} · ADAPTACIÓ TORNADA (-10% CÀRREGA)`,
+                            items: b.items.concat([
+                                `Dia ${pauseMeta.adaptationDays} de reincorporació (${pauseMeta.pause.reason}): redueix la càrrega un 10% i mantén 2-3 repeticions en reserva (RPE ≤ 7.5).`
+                            ])
+                        });
+                    }
+                    if (idx === workoutObj.blocks.length - 1) {
+                        return Object.assign({}, b, {
+                            name: `${b.name} · RITME CONTROLAT DE TORNADA`,
+                            items: b.items.concat([
+                                'Adaptació suau post-pausa: controla el ritme des del primer minut i evita portar el bloc a fallada muscular.'
+                            ])
+                        });
+                    }
+                    return b;
+                });
+                return Object.assign({}, workoutObj, {
+                    dayIdx,
+                    dateObj: getDateFromIndex(dayIdx),
+                    isReturnAdapted: true,
+                    returnAdaptationNote: `Dia ${pauseMeta.adaptationDays} d'adaptació suau després de pausa per ${pauseMeta.pause.reason} (${pauseMeta.pause.resumeMode === 'shift' ? 'continuant des d\'on ho vas deixar' : 'alineat amb el calendari/torn vigent'}).`,
+                    blocks: adaptedBlocks
+                });
+            };
+
+            if (!adj) {
+                const aligned = Object.assign({}, base, {
+                    dayIdx,
+                    dateObj: getDateFromIndex(dayIdx),
+                    shiftedFromSource: pauseMeta.resumeMode === 'shift' && sourceIdx !== dayIdx
+                });
+                return applyReturnAdaptation(aligned);
+            }
+
+            if (adj.type === 'forced_rest') {
+                return {
+                    dayIdx,
+                    dateObj: getDateFromIndex(dayIdx),
+                    iso: base.iso,
+                    shift: base.shift,
+                    macro: base.macro,
+                    track: base.track,
+                    isWork: false,
+                    isAdjusted: true,
+                    adjTitle: 'Dia No Entrenat (Reajustat)',
+                    adjDesc: adj.desc || 'Sessió desplaçada o fusionada al següent dia disponible del bloc.',
+                    activeLifts: [],
+                    roleTag: 'DESCANS FORÇAT · REAJUSTAT',
+                    title: 'Descans Forçat · Estímuls Reubicats',
+                    blocks: [
+                        {
+                            name: 'ESTAT DEL REAJUSTAMENT',
+                            items: [
+                                adj.desc || 'Aquesta sessió s\'ha reequilibrat automàticament als propers dies de descans.',
+                                'Prem "Desfer reajustament" a la barra superior si finalment pots realitzar l\'entrenament.'
+                            ]
+                        }
+                    ]
+                };
+            }
+
+            if (adj.type === 'replaced' && typeof adj.sourceDayIdx === 'number') {
+                const src = buildRawWorkout(adj.sourceDayIdx);
+                const mergedBlocks = src.blocks.slice();
+                if (adj.extraBlock) {
+                    mergedBlocks.push(adj.extraBlock);
+                }
+                return Object.assign({}, src, {
+                    dayIdx,
+                    dateObj: getDateFromIndex(dayIdx),
+                    iso: base.iso,
+                    shift: base.shift,
+                    isAdjusted: true,
+                    adjTitle: adj.title || 'Sessió Desplaçada al Bloc',
+                    adjDesc: adj.desc || 'S\'ha mogut aquí la sessió pendent per mantenir l\'equilibri d\'estímuls.',
+                    blocks: mergedBlocks
+                });
+            }
+
+            if (adj.type === 'merged' && adj.extraBlock) {
+                const mergedBlocks = base.blocks.map((b, idx) => {
+                    if (idx === base.blocks.length - 1) {
+                        return Object.assign({}, b, {
+                            name: b.name + ' (VOLUM REDUÏT AL 75%)',
+                            items: b.items.concat(['Ajust automàtic: redueix un 25% les sèries/repeticions accessòries per compensar el bloc afegit.'])
+                        });
+                    }
+                    return b;
+                });
+                mergedBlocks.unshift(adj.extraBlock);
+                return Object.assign({}, base, {
+                    dayIdx,
+                    dateObj: getDateFromIndex(dayIdx),
+                    isAdjusted: true,
+                    adjTitle: adj.title || 'Estímuls Fusionats',
+                    adjDesc: adj.desc || 'S\'ha integrat el bloc principal del dia anterior no entrenat.',
+                    blocks: mergedBlocks
+                });
+            }
+
+            return applyReturnAdaptation(base);
+        }
+
+        function populateSkipModal() {
+            const w = getEffectiveWorkout(state.currentDayIndex);
+            const ctxEl = document.getElementById('skipModalContext');
+            if (ctxEl) {
+                ctxEl.textContent = `Sessió actual: ${w.title} (${formatHumanDate(w.dateObj)}). El motor respectarà sempre el calendari fix de guàrdies 24h.`;
+            }
+        }
+
+        window.applySkipStrategy = function(mode) {
+            const idx = state.currentDayIndex;
+            const currentW = buildRawWorkout(idx);
+            const affectedKeys = [`day_${idx}`];
+
+            let nextRestIdx = -1;
+            for (let i = idx + 1; i <= idx + 7; i++) {
+                const s = getShiftStatusForIndex(i);
+                if (!s.isWork) {
+                    nextRestIdx = i;
+                    break;
+                }
+            }
+
+            if (nextRestIdx === -1) {
+                closeModal('modalSkip');
+                return showToast('⚠️ No s\'ha trobat cap dia de descans proper');
+            }
+
+            const sameBlock = (nextRestIdx - idx) <= 3 && !getShiftStatusForIndex(idx + 1).isWork;
+            const primaryStimulusBlock = currentW.blocks[0]
+                ? Object.assign({}, currentW.blocks[0], { name: `ESTÍMUL INTEGRAT (${currentW.roleTag}): ` + currentW.blocks[0].name })
+                : null;
+
+            if (mode === 'cascade' && sameBlock) {
+                const restDaysInBlock = [];
+                for (let j = idx; j <= idx + 4; j++) {
+                    if (getShiftStatusForIndex(j).isWork) break;
+                    restDaysInBlock.push(j);
+                }
+
+                state.adjustments[`day_${idx}`] = {
+                    type: 'forced_rest',
+                    desc: `Sessió moguda al ${formatHumanDate(getDateFromIndex(idx + 1))} (Cascada controlada dins el bloc).`,
+                    linkedKeys: []
+                };
+
+                for (let k = 1; k < restDaysInBlock.length; k++) {
+                    const targetDay = restDaysInBlock[k];
+                    const srcDay = restDaysInBlock[k - 1];
+                    affectedKeys.push(`day_${targetDay}`);
+
+                    let extraBlock = null;
+                    if (k === restDaysInBlock.length - 1) {
+                        const droppedW = buildRawWorkout(targetDay);
+                        if (droppedW.blocks[0]) {
+                            extraBlock = {
+                                name: 'ESTÍMUL PRIORITARI CONDENSAT (SENSE ACCESSORIS)',
+                                items: [droppedW.blocks[0].items[0], 'Volum accessori descartat per arribar recuperat a la següent guàrdia 24h.']
+                            };
+                        }
+                    }
+
+                    state.adjustments[`day_${targetDay}`] = {
+                        type: 'replaced',
+                        sourceDayIdx: srcDay,
+                        extraBlock,
+                        title: 'Sessió Desplaçada al Bloc',
+                        desc: `Conté la sessió del ${formatHumanDate(getDateFromIndex(srcDay))}${extraBlock ? ' + estímul prioritari condensat' : ''}.`,
+                        linkedKeys: affectedKeys
+                    };
+                }
+                state.adjustments[`day_${idx}`].linkedKeys = affectedKeys;
+            } else {
+                affectedKeys.push(`day_${nextRestIdx}`);
+                state.adjustments[`day_${idx}`] = {
+                    type: 'forced_rest',
+                    desc: `Estímul principal fusionat al ${formatHumanDate(getDateFromIndex(nextRestIdx))} (volum accessori reduït al 75%).`,
+                    linkedKeys: affectedKeys
+                };
+                state.adjustments[`day_${nextRestIdx}`] = {
+                    type: 'merged',
+                    extraBlock: primaryStimulusBlock,
+                    title: 'Fusió d\'Estímuls Reequilibrada',
+                    desc: `Integra el bloc principal del ${formatHumanDate(getDateFromIndex(idx))} amb un 75% de volum accessori.`,
+                    linkedKeys: affectedKeys
+                };
+            }
+
+            closeModal('modalSkip');
+            saveState();
+            renderTodayView();
+            showToast('✓ Sessió reajustada mantenint l\'equilibri');
+        };
+
+        window.undoReadjustment = function() {
+            const idx = state.currentDayIndex;
+            const adj = state.adjustments[`day_${idx}`];
+            if (!adj) return;
+            const keys = Array.isArray(adj.linkedKeys) && adj.linkedKeys.length ? adj.linkedKeys : [`day_${idx}`];
+            keys.forEach(k => delete state.adjustments[k]);
+            saveState();
+            renderTodayView();
+            showToast('↩ Reajustament desfet');
+        };
+
+        // ---------------------------------------------------------------------
+        // 5B. PROGRAM PAUSE & RESUME ENGINE
+        // ---------------------------------------------------------------------
+        function getPauseDayContext(dayIdx) {
+            const p = state.programPause;
+            if (!p || !p.startDate || !p.resumeDate) {
+                return { isPausedDay: false, sourceDayIdx: dayIdx, adaptationDays: 0, pause: null, resumeMode: null };
+            }
+
+            const startIdx = typeof p.startDayIdx === 'number'
+                ? p.startDayIdx
+                : Math.max(0, getIndexFromDate(parseISODate(p.startDate)));
+            const resumeIdx = typeof p.resumeDayIdx === 'number'
+                ? p.resumeDayIdx
+                : Math.max(startIdx, getIndexFromDate(parseISODate(p.resumeDate)));
+
+            const isStillActive = Boolean(p.active) && dayIdx >= startIdx && dayIdx < resumeIdx;
+            if (isStillActive) {
+                return { isPausedDay: true, sourceDayIdx: dayIdx, adaptationDays: 0, pause: p, resumeMode: p.resumeMode };
+            }
+
+            const pauseSpan = Math.max(1, resumeIdx - startIdx);
+            const adaptWindow = pauseSpan >= 10 ? 4 : (pauseSpan >= 4 ? 3 : 2);
+
+            let adaptationDays = 0;
+            if (dayIdx >= resumeIdx && dayIdx < resumeIdx + adaptWindow) {
+                adaptationDays = dayIdx - resumeIdx + 1;
+            }
+
+            if (p.resumeMode === 'shift' && dayIdx >= resumeIdx) {
+                const offset = dayIdx - resumeIdx;
+                return {
+                    isPausedDay: false,
+                    sourceDayIdx: Math.max(0, startIdx + offset),
+                    adaptationDays,
+                    pause: p,
+                    resumeMode: 'shift'
+                };
+            }
+
+            return {
+                isPausedDay: false,
+                sourceDayIdx: dayIdx,
+                adaptationDays,
+                pause: p,
+                resumeMode: p.resumeMode || 'calendar'
+            };
+        }
+
+        window.toggleCustomPauseReason = function() {
+            const sel = document.getElementById('selPauseReason');
+            const box = document.getElementById('boxCustomPauseReason');
+            if (!sel || !box) return;
+            box.classList.toggle('hidden', sel.value !== 'Altres');
+        };
+
+        function populatePauseProgramModal() {
+            const curDate = getDateFromIndex(state.currentDayIndex);
+            const curIso = toISODate(curDate);
+            const defaultResume = new Date(curDate.getTime());
+            defaultResume.setDate(defaultResume.getDate() + 7);
+            const defResumeIso = toISODate(defaultResume);
+
+            const p = state.programPause;
+            const selReason = document.getElementById('selPauseReason');
+            const inpCustom = document.getElementById('inpPauseCustomReason');
+            const inpResume = document.getElementById('inpPauseResumeDate');
+            const cancelBtn = document.getElementById('btnCancelActivePause');
+
+            if (p) {
+                const known = ['Vacances', 'Malaltia', 'Viatge / Desplaçament', 'Molèstia / Recuperació'];
+                if (known.includes(p.reason)) {
+                    selReason.value = p.reason;
+                    inpCustom.value = '';
+                } else {
+                    selReason.value = 'Altres';
+                    inpCustom.value = p.reason || '';
+                }
+                inpResume.value = p.resumeDate >= curIso ? p.resumeDate : defResumeIso;
+                const radios = document.querySelectorAll('input[name="pauseResumeMode"]');
+                radios.forEach(r => { r.checked = r.value === (p.resumeMode || 'shift'); });
+                cancelBtn.classList.toggle('hidden', !p.active);
+            } else {
+                selReason.value = 'Vacances';
+                inpCustom.value = '';
+                inpResume.value = defResumeIso;
+                const firstRadio = document.querySelector('input[name="pauseResumeMode"][value="shift"]');
+                if (firstRadio) firstRadio.checked = true;
+                cancelBtn.classList.add('hidden');
+            }
+            window.toggleCustomPauseReason();
+        }
+
+        window.saveProgramPause = function() {
+            const startIdx = state.currentDayIndex;
+            const startDate = toISODate(getDateFromIndex(startIdx));
+            const resumeDate = document.getElementById('inpPauseResumeDate').value;
+            if (!resumeDate) return showToast('⚠️ Selecciona la data per reprendre');
+
+            const resumeIdx = getIndexFromDate(parseISODate(resumeDate));
+            if (resumeIdx <= startIdx) {
+                return showToast('⚠️ La data de represa ha de ser posterior al dia actual');
+            }
+
+            const selVal = document.getElementById('selPauseReason').value;
+            const customVal = document.getElementById('inpPauseCustomReason').value.trim();
+            const reason = selVal === 'Altres' ? (customVal || 'Pausa personalitzada') : selVal;
+            const checkedRadio = document.querySelector('input[name="pauseResumeMode"]:checked');
+            const resumeMode = checkedRadio && checkedRadio.value === 'calendar' ? 'calendar' : 'shift';
+
+            state.programPause = {
+                active: true,
+                reason,
+                startDate,
+                startDayIdx: startIdx,
+                resumeDate,
+                resumeDayIdx: resumeIdx,
+                resumeMode,
+                resumedAt: null
+            };
+
+            closeModal('modalPauseProgram');
+            saveState();
+            renderTodayView();
+            showToast(`⏸ Programa en pausa (${reason}) fins al ${resumeDate}`);
+        };
+
+        window.cancelActiveProgramPause = function() {
+            state.programPause = null;
+            closeModal('modalPauseProgram');
+            saveState();
+            renderTodayView();
+            showToast('▶ Pausa cancel·lada');
+        };
+
+        window.resumePausedProgramNow = function() {
+            const p = state.programPause;
+            if (!p) return;
+            const curIdx = state.currentDayIndex;
+            const curIso = toISODate(getDateFromIndex(curIdx));
+
+            state.programPause = Object.assign({}, p, {
+                active: false,
+                resumeDate: curIso,
+                resumeDayIdx: curIdx,
+                resumedAt: new Date().toISOString()
+            });
+            saveState();
+            renderTodayView();
+            showToast('▶ Programa reprès amb adaptació suau de tornada');
+        };
+
+        // ---------------------------------------------------------------------
+        // 6. NAVIGATION, MODALS & THEME
+        // ---------------------------------------------------------------------
+        window.switchTab = function(tabName) {
+            state.activeTab = tabName;
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(v => { v.style.display = 'none'; });
+
+            const target = document.getElementById('view-' + tabName);
+            if (target) target.style.display = 'block';
+
+            const navBtns = document.querySelectorAll('.nav-item');
+            navBtns.forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-tab') === tabName);
+            });
+
+            if (tabName === 'today') renderTodayView();
+            else if (tabName === 'calendar') renderCalendarView();
+            else if (tabName === 'prs') renderPRsView();
+            else if (tabName === 'backup') renderBackupView();
+        };
+
+        window.openModal = function(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (id === 'modalMacroGuide') populateMacroGuideModal();
+            else if (id === 'modalCadence') populateCadenceModal();
+            else if (id === 'modalSkip') populateSkipModal();
+            else if (id === 'modalPauseProgram') populatePauseProgramModal();
+            el.style.display = 'flex';
+        };
+
+        window.closeModal = function(id) {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        };
+
+        window.toggleTheme = function() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        };
+
+        function initTheme() {
+            try {
+                const saved = localStorage.getItem(THEME_KEY);
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) {}
+        }
+
+        window.showToast = function(msg) {
+            const sb = document.getElementById('m3Snackbar');
+            if (!sb) return;
+            sb.textContent = msg;
+            sb.classList.add('show');
+            clearTimeout(sb._timer);
+            sb._timer = setTimeout(() => sb.classList.remove('show'), 3200);
+        };
+
+        // ---------------------------------------------------------------------
+        // 7. TRACK & DATE CONTROLS
+        // ---------------------------------------------------------------------
+        window.toggleGlobalTrack = function() {
+            state.activeTrack = state.activeTrack === 'crossfit' ? 'hybrid' : 'crossfit';
+            saveState();
+            updateHeaderChrome();
+            if (state.activeTab === 'today') renderTodayView();
+            else if (state.activeTab === 'calendar') renderCalendarView();
+            showToast(state.activeTrack === 'hybrid' ? '⚡ Track global: Híbrid / Hyrox' : '🏋️ Track global: CrossFit Reequilibrat');
+        };
+
+        window.setDayTrackOverride = function(track) {
+            const iso = toISODate(getDateFromIndex(state.currentDayIndex));
+            if (track === state.activeTrack) {
+                delete state.dayTracks[iso];
+            } else {
+                state.dayTracks[iso] = track;
+            }
+            saveState();
+            renderTodayView();
+        };
+
+        window.resetDayTrackOverride = function() {
+            const iso = toISODate(getDateFromIndex(state.currentDayIndex));
+            delete state.dayTracks[iso];
+            saveState();
+            renderTodayView();
+            showToast('↩ S\'ha restaurat el track per defecte');
+        };
+
+        window.stepDay = function(delta) {
+            state.currentDayIndex = Math.max(0, state.currentDayIndex + delta);
+            saveState(true);
+            renderTodayView();
+        };
+
+        window.jumpToDateStr = function(iso) {
+            if (!iso) return;
+            const d = parseISODate(iso);
+            state.currentDayIndex = Math.max(0, getIndexFromDate(d));
+            saveState(true);
+            renderTodayView();
+        };
+
+        window.jumpToYear = function(yearIdxStr) {
+            const yIdx = Math.max(1, parseInt(yearIdxStr, 10) || 1);
+            state.currentDayIndex = (yIdx - 1) * 336 + 1;
+            saveState(true);
+            renderTodayView();
+        };
+
+        window.jumpToToday = function() {
+            const now = new Date();
+            const anchor = parseISODate(ANCHOR_DATE_STR);
+            if (now < anchor) {
+                state.currentDayIndex = 1; // 04/01/2027
+            } else {
+                state.currentDayIndex = Math.max(0, getIndexFromDate(now));
+            }
+            saveState(true);
+            renderTodayView();
+        };
+
+        window.setPostGuardiaMode = function(mode) {
+            const iso = toISODate(getDateFromIndex(state.currentDayIndex));
+            state.fatigue[iso] = mode;
+            saveState();
+            renderTodayView();
+        };
+
+        // ---------------------------------------------------------------------
+        // 8. RENDER TODAY VIEW
+        // ---------------------------------------------------------------------
+        function updateHeaderChrome() {
+            const isHybrid = state.activeTrack === 'hybrid';
+            const shift = getShiftStatusForIndex(state.currentDayIndex);
+            const age = getAthleteAgeForDay(state.currentDayIndex);
+
+            const avatar = document.getElementById('brandAvatar');
+            const title = document.getElementById('brandTitle');
+            const sub = document.getElementById('headerSub');
+            const trackPill = document.getElementById('btnGlobalTrackPill');
+            const trackText = document.getElementById('globalTrackPillText');
+            const cadPill = document.getElementById('headerCadencePill');
+
+            if (avatar) {
+                avatar.textContent = isHybrid ? 'HY∞' : 'CF∞';
+                avatar.classList.toggle('is-hybrid', isHybrid);
+            }
+            if (title) title.textContent = isHybrid ? 'Híbrid / Hyrox Perpetu' : 'CrossFit Reequilibrat';
+            if (sub) sub.textContent = `${age} anys · ${state.bodyWeight} kg · Guàrdies ${shift.cadenceStr} · 48 Setmanes ∞`;
+            if (trackPill && trackText) {
+                trackPill.className = isHybrid ? 'btn-hybrid-tonal' : 'btn-primary-tonal';
+                trackText.textContent = isHybrid ? '⚡ Híbrid' : '🏋️ CrossFit';
+            }
+            if (cadPill) cadPill.textContent = shift.cadenceStr;
+        }
+
+        function renderTodayView() {
+            updateHeaderChrome();
+            const idx = state.currentDayIndex;
+            const w = getEffectiveWorkout(idx);
+            const iso = toISODate(w.dateObj);
+            const age = getAthleteAgeForDay(idx);
+
+            // Populate Year Selector dynamically
+            const selYear = document.getElementById('selTodayYear');
+            if (selYear) {
+                const maxY = Math.max(5, w.macro.yearNum + 2);
+                let opts = '';
+                for (let y = 1; y <= maxY; y++) {
+                    opts += `<option value="${y}" ${y === w.macro.yearNum ? 'selected' : ''}>Any ${y}</option>`;
+                }
+                selYear.innerHTML = opts;
+            }
+
+            const inpJump = document.getElementById('inpJumpDate');
+            if (inpJump) inpJump.value = iso;
+
+            // Macrocycle pill & date label
+            const macroBtn = document.getElementById('btnActiveMacroBadge');
+            const badgeCycle = document.getElementById('badgeCycle');
+            if (macroBtn) macroBtn.classList.toggle('is-hybrid', w.track === 'hybrid');
+            if (badgeCycle) badgeCycle.textContent = `Any ${w.macro.yearNum} · Cicle ${w.macro.cycleNum} · ${w.macro.cycleObj.name}`;
+
+            const phaseBadge = w.macro.isTest ? ' · TEST' : (w.macro.isDeload ? ' · DELOAD' : '');
+            document.getElementById('labelWeekRole').textContent = `Setmana ${w.macro.weekOfYear}/48${phaseBadge}`;
+            document.getElementById('labelDateHuman').textContent = formatHumanDate(w.dateObj);
+
+            // Percentiles strip for active lifts
+            const strip = document.getElementById('todayPercentilesStrip');
+            const liftsToShow = (w.activeLifts && w.activeLifts.length) ? w.activeLifts : ['backSquat', 'deadlift', 'snatch', 'cleanJerk'];
+            strip.innerHTML = liftsToShow.map(k => {
+                const val = state.marks[k];
+                const pct = calcMasterPercentile(k, val, state.bodyWeight, age);
+                const unit = k === 'pullUp' ? '+kg' : 'kg';
+                return `<span class="m3-badge badge-secondary">${CORE_LABELS[k]}: <strong>${val}${unit}</strong> (P${pct} Màster)</span>`;
+            }).join('');
+
+            // Post-Guàrdia Fatigue Protocol visibility
+            const postBox = document.getElementById('boxPostGuardia');
+            if (!w.isWork && !w.isPaused && w.shift.restDayNum === 1) {
+                postBox.classList.remove('hidden');
+                const fMode = state.fatigue[iso] || 'normal';
+                document.getElementById('btnFatNormal').classList.toggle('active', fMode === 'normal');
+                document.getElementById('btnFatHard').classList.toggle('active', fMode === 'hard');
+            } else {
+                postBox.classList.add('hidden');
+            }
+
+            // Readjusted / Return Adaptation Banner
+            const adjBox = document.getElementById('boxAdjustedBanner');
+            const adjPill = document.getElementById('wbAdjustedBadge');
+            const undoBtn = document.getElementById('btnUndoAdj');
+            if (w.isAdjusted || w.isReturnAdapted || w.shiftedFromSource) {
+                adjBox.classList.remove('hidden');
+                adjPill.classList.remove('hidden');
+                if (w.isAdjusted) {
+                    document.getElementById('adjBannerTitle').textContent = w.adjTitle;
+                    document.getElementById('adjBannerDesc').textContent = w.adjDesc;
+                    if (undoBtn) undoBtn.classList.remove('hidden');
+                } else if (w.isReturnAdapted) {
+                    document.getElementById('adjBannerTitle').textContent = `Adaptació Suau de Tornada`;
+                    document.getElementById('adjBannerDesc').textContent = w.returnAdaptationNote;
+                    if (undoBtn) undoBtn.classList.add('hidden');
+                } else {
+                    const pauseCtx = getPauseDayContext(idx);
+                    document.getElementById('adjBannerTitle').textContent = 'Seqüència Desplaçada Post-Pausa';
+                    document.getElementById('adjBannerDesc').textContent = `Continuant des del dia ${toISODate(getDateFromIndex(pauseCtx.sourceDayIdx))} després de la pausa per ${pauseCtx.pause ? pauseCtx.pause.reason : 'pausa'}.`;
+                    if (undoBtn) undoBtn.classList.add('hidden');
+                }
+            } else {
+                adjBox.classList.add('hidden');
+                adjPill.classList.add('hidden');
+            }
+
+            // Active Pause Banner
+            const pauseBox = document.getElementById('boxPausedProgramBanner');
+            const pausePill = document.getElementById('wbPausedBadge');
+            if (w.isPaused && w.pauseInfo) {
+                pauseBox.classList.remove('hidden');
+                pausePill.classList.remove('hidden');
+                const modeTxt = w.pauseInfo.resumeMode === 'calendar'
+                    ? 'reincorporació segons calendari/torn amb adaptació suau'
+                    : 'continuar des d\'on ho vas deixar amb adaptació suau';
+                document.getElementById('pauseBannerTitle').textContent = `${w.pauseInfo.reason} · Represa el ${w.pauseInfo.resumeDate}`;
+                document.getElementById('pauseBannerDesc').textContent = `Mode en reprendre: ${modeTxt}.`;
+            } else {
+                pauseBox.classList.add('hidden');
+                pausePill.classList.add('hidden');
+            }
+
+            // Whiteboard Header
+            const wbTag = document.getElementById('wbTag');
+            wbTag.textContent = w.roleTag;
+            wbTag.style.color = w.isWork ? 'var(--md-error)' : (w.track === 'hybrid' ? 'var(--md-hybrid)' : 'var(--md-primary)');
+
+            const wbTrackBadge = document.getElementById('wbTrackBadge');
+            wbTrackBadge.className = w.track === 'hybrid' ? 'm3-badge badge-hybrid' : 'm3-badge badge-primary';
+            wbTrackBadge.textContent = w.track === 'hybrid' ? '⚡ Híbrid / Hyrox' : '🏋️ CrossFit';
+
+            const hasDayOverride = Boolean(state.dayTracks[iso]);
+            document.getElementById('wbOverrideBadge').classList.toggle('hidden', !hasDayOverride);
+            document.getElementById('btnRevertDayTrack').classList.toggle('hidden', !hasDayOverride);
+
+            const isLogged = Boolean(state.logs[`day_${idx}`]);
+            document.getElementById('wbLoggedBadge').classList.toggle('hidden', !isLogged);
+            document.getElementById('wbTitle').textContent = w.title;
+
+            // Day Track Switcher & Action Buttons visibility
+            const switcher = document.getElementById('boxDayTrackSwitcher');
+            const btnSkip = document.getElementById('btnCantTrain');
+            if (w.isWork || w.isPaused) {
+                switcher.classList.add('hidden');
+                btnSkip.classList.add('hidden');
+            } else {
+                switcher.classList.remove('hidden');
+                btnSkip.classList.remove('hidden');
+                const btnCF = document.getElementById('btnDayTrackCF');
+                const btnHY = document.getElementById('btnDayTrackHY');
+                btnCF.className = w.track === 'crossfit' ? 'm3-seg-btn active' : 'm3-seg-btn';
+                btnHY.className = w.track === 'hybrid' ? 'm3-seg-btn active-hybrid' : 'm3-seg-btn';
+            }
+
+            // Render Workout Blocks
+            const blocksContainer = document.getElementById('wbBlocksContainer');
+            blocksContainer.innerHTML = w.blocks.map(b => `
+                <div class="m3-inner">
+                    <div class="wb-item-head">
+                        <span class="wb-item-title ${w.track === 'hybrid' ? 'is-hybrid' : ''}">${b.name}</span>
+                    </div>
+                    <ul class="wb-list">
+                        ${b.items.map(it => `<li>${it}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            // Populate Session Log Form
+            const log = state.logs[`day_${idx}`];
+            document.getElementById('logStatus').value = log ? log.status : (w.isWork || w.isPaused ? 'skipped' : 'completed');
+            document.getElementById('logRpe').value = log && log.rpe ? log.rpe : '';
+            document.getElementById('logDuration').value = log && log.duration ? log.duration : '';
+            document.getElementById('logNotes').value = log && log.notes ? log.notes : '';
+            document.getElementById('btnDeleteLog').classList.toggle('hidden', !log);
+        }
+
+        window.saveDayLog = function() {
+            const idx = state.currentDayIndex;
+            const status = document.getElementById('logStatus').value;
+            const rpeVal = parseFloat(document.getElementById('logRpe').value);
+            const duration = document.getElementById('logDuration').value.trim();
+            const notes = document.getElementById('logNotes').value.trim();
+
+            state.logs[`day_${idx}`] = {
+                date: toISODate(getDateFromIndex(idx)),
+                status,
+                rpe: isNaN(rpeVal) ? null : rpeVal,
+                duration,
+                notes,
+                track: getEffectiveTrackForDay(idx),
+                savedAt: new Date().toISOString()
+            };
+
+            saveState();
+            renderTodayView();
+            showToast('✓ Registre de sessió desat');
+        };
+
+        window.deleteDayLog = function() {
+            const idx = state.currentDayIndex;
+            delete state.logs[`day_${idx}`];
+            saveState();
+            renderTodayView();
+            showToast('Registre esborrat');
+        };
+
+        // ---------------------------------------------------------------------
+        // 9. RENDER CALENDAR VIEW (PERPETUAL MULTI-YEAR)
+        // ---------------------------------------------------------------------
+        window.stepCalMonth = function(delta) {
+            let m = state.calMonth + delta;
+            let y = state.calYearNum;
+            if (m < 0) {
+                if (y > 2027) { m = 11; y--; }
+                else { m = 0; }
+            } else if (m > 11) {
+                m = 0;
+                y++;
+            }
+            state.calMonth = m;
+            state.calYearNum = y;
+            saveState(true);
+            renderCalendarView();
+        };
+
+        window.setCalMonthYear = function() {
+            state.calMonth = parseInt(document.getElementById('selCalMonth').value, 10) || 0;
+            state.calYearNum = parseInt(document.getElementById('selCalYear').value, 10) || 2027;
+            saveState(true);
+            renderCalendarView();
+        };
+
+        function renderCalendarView() {
+            const selM = document.getElementById('selCalMonth');
+            const selY = document.getElementById('selCalYear');
+            if (selM) selM.value = String(state.calMonth);
+            if (selY) {
+                const maxY = Math.max(2032, state.calYearNum + 3);
+                let opts = '';
+                for (let y = 2027; y <= maxY; y++) {
+                    opts += `<option value="${y}" ${y === state.calYearNum ? 'selected' : ''}>${y}</option>`;
+                }
+                selY.innerHTML = opts;
+            }
+
+            const firstOfMonth = new Date(state.calYearNum, state.calMonth, 1, 12, 0, 0);
+            const firstIdx = Math.max(0, getIndexFromDate(firstOfMonth));
+            const macro = getMacroInfo(firstIdx);
+            const calMacroBtn = document.getElementById('btnCalMacroBadge');
+            const calMacroLabel = document.getElementById('calMacroLabel');
+            if (calMacroBtn) calMacroBtn.classList.toggle('is-hybrid', state.activeTrack === 'hybrid');
+            if (calMacroLabel) calMacroLabel.textContent = `Any ${macro.yearNum} · Cicle ${macro.cycleNum} · ${macro.cycleObj.name}`;
+
+            const daysInMonth = new Date(state.calYearNum, state.calMonth + 1, 0).getDate();
+            let startWeekday = firstOfMonth.getDay(); // 0=Sun..6=Sat
+            startWeekday = startWeekday === 0 ? 6 : startWeekday - 1; // 0=Mon..6=Sun
+
+            let html = '';
+            for (let empty = 0; empty < startWeekday; empty++) {
+                html += `<div class="cal-day-empty"></div>`;
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const d = new Date(state.calYearNum, state.calMonth, day, 12, 0, 0);
+                const dayIdx = getIndexFromDate(d);
+                if (dayIdx < 0) {
+                    html += `<div class="cal-day-empty"></div>`;
+                    continue;
+                }
+
+                const shift = getShiftStatusForIndex(dayIdx);
+                const isLogged = Boolean(state.logs[`day_${dayIdx}`]);
+                const isAdj = Boolean(state.adjustments[`day_${dayIdx}`]);
+                const isPausedCell = getPauseDayContext(dayIdx).isPausedDay;
+                const isSel = dayIdx === state.currentDayIndex;
+                const dayTrack = getEffectiveTrackForDay(dayIdx);
+
+                let toneClass = 'cal-metcon';
+                let shortRole = `D${shift.restDayNum}`;
+
+                if (isPausedCell) {
+                    toneClass = 'cal-paused';
+                    shortRole = '⏸ Pausa';
+                } else if (shift.isWork) {
+                    toneClass = 'cal-guardia';
+                    shortRole = '🚒 24h';
+                } else if (shift.restDayNum === 1) {
+                    toneClass = 'cal-post';
+                    shortRole = '🩺 Post';
+                } else if (dayTrack === 'hybrid') {
+                    toneClass = 'cal-hybrid-day';
+                    shortRole = `⚡ D${shift.restDayNum}`;
+                } else if (shift.restDayNum === 2) {
+                    toneClass = 'cal-heavy';
+                    shortRole = '🏋️ Força';
+                } else if (shift.restDayNum === 3) {
+                    toneClass = 'cal-metcon';
+                    shortRole = '🏋️ Oly';
+                }
+
+                const statusMark = `${isLogged ? '✓' : ''}${isAdj ? '🔄' : ''}${isPausedCell ? '⏸' : ''}`;
+                html += `
+                    <button type="button" class="cal-day-cell ${toneClass} ${isAdj ? 'cal-adjusted' : ''} ${isSel ? 'cal-selected' : ''}" onclick="selectDayFromCalendar(${dayIdx})">
+                        <div style="display:flex; justify-content:space-between; width:100%; font-family:var(--font-mono); font-size:11.5px; font-weight:800;">
+                            <span>${day}</span>
+                            <span>${statusMark}</span>
+                        </div>
+                        <span style="font-size:10px; font-weight:700; opacity:0.92;">${shortRole}</span>
+                    </button>
+                `;
+            }
+
+            document.getElementById('calMonthGrid').innerHTML = html;
+        }
+
+        window.selectDayFromCalendar = function(dayIdx) {
+            state.currentDayIndex = dayIdx;
+            saveState(true);
+            switchTab('today');
+        };
+
+        // ---------------------------------------------------------------------
+        // 10. PRs, MASTER PERCENTILES, STRUCTURAL RATIOS & SVG EVOLUTION
+        // ---------------------------------------------------------------------
+        function isLowerBetter(unit) {
+            return unit === 'time';
+        }
+
+        function parseTimeToSeconds(str) {
+            const s = String(str || '').trim();
+            if (s.includes(':')) {
+                const parts = s.split(':').map(Number);
+                if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+                    return parts[0] * 60 + parts[1];
+                }
+            }
+            const num = parseFloat(s.replace(',', '.'));
+            return isNaN(num) ? null : num;
+        }
+
+        function formatSecondsToTime(sec) {
+            const total = Math.max(0, Math.round(sec));
+            const m = Math.floor(total / 60);
+            const s = total % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function formatMovementValue(val, unit) {
+            if (unit === 'time') return formatSecondsToTime(val);
+            if (unit === '+kg') return `+${val} kg`;
+            return `${val} ${unit}`;
+        }
+
+        function getBestRecordForMovement(mov) {
+            if (!mov || !Array.isArray(mov.records) || mov.records.length === 0) return null;
+            const lower = isLowerBetter(mov.unit);
+            return mov.records.reduce((best, cur) => {
+                if (!best) return cur;
+                return lower ? (cur.value < best.value ? cur : best) : (cur.value > best.value ? cur : best);
+            }, null);
+        }
+
+        function syncCoreMarksFromMovements(targetState) {
+            const st = targetState || state;
+            if (!st || !Array.isArray(st.movements)) return;
+            st.movements.forEach(mov => {
+                if (mov.coreKey && DEFAULT_CORE_MARKS[mov.coreKey] !== undefined) {
+                    const best = getBestRecordForMovement(mov);
+                    if (best && best.value > 0) {
+                        st.marks[mov.coreKey] = best.value;
+                    }
+                }
+            });
+        }
+
+        window.saveBiometrics = function() {
+            const w = parseFloat(document.getElementById('inpBioWeight').value);
+            const by = parseInt(document.getElementById('inpBioBirthYear').value, 10);
+            if (w >= 40 && w <= 220) state.bodyWeight = w;
+            if (by >= 1935 && by <= 2012) state.birthYear = by;
+            saveState();
+            updateHeaderChrome();
+            renderPRsView();
+            showToast('✓ Perfil biomètric i percentils actualitzats');
+        };
+
+        window.setPRCategory = function(cat) {
+            state.prCatFilter = cat;
+            document.querySelectorAll('#prCategoryChips .m3-chip').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-cat') === cat);
+            });
+            renderPRCardsGrid();
+        };
+
+        window.filterPRs = function() {
+            state.prSearch = document.getElementById('inpPRSearch').value.trim().toLowerCase();
+            renderPRCardsGrid();
+        };
+
+        function renderPRsView() {
+            const age = getAthleteAgeForDay(state.currentDayIndex);
+            document.getElementById('inpBioWeight').value = state.bodyWeight;
+            document.getElementById('inpBioBirthYear').value = state.birthYear;
+            document.getElementById('bioAgePill').textContent = `${age} anys · ${state.bodyWeight} kg`;
+
+            // 5 Structural Balance Ratios
+            const m = state.marks;
+            const ratios = [
+                { name: 'Front Squat / Back Squat', actual: ((m.frontSquat / m.backSquat) * 100).toFixed(1) + '%', ideal: '85% – 90%', ok: (m.frontSquat / m.backSquat) >= 0.83 },
+                { name: 'Back Squat / Deadlift', actual: ((m.backSquat / m.deadlift) * 100).toFixed(1) + '%', ideal: '80% – 85%', ok: (m.backSquat / m.deadlift) >= 0.78 },
+                { name: 'Shoulder Press / Bench Press', actual: ((m.shoulderPress / m.benchPress) * 100).toFixed(1) + '%', ideal: '60% – 65%', ok: (m.shoulderPress / m.benchPress) >= 0.59 },
+                { name: 'Snatch / Clean & Jerk', actual: ((m.snatch / m.cleanJerk) * 100).toFixed(1) + '%', ideal: '80% – 83%', ok: (m.snatch / m.cleanJerk) >= 0.78 },
+                { name: 'Clean & Jerk / Back Squat', actual: ((m.cleanJerk / m.backSquat) * 100).toFixed(1) + '%', ideal: '68% – 73%', ok: (m.cleanJerk / m.backSquat) >= 0.66 }
+            ];
+
+            document.getElementById('structuralBalanceGrid').innerHTML = ratios.map(r => `
+                <div class="m3-inner" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <strong style="font-size:12px; display:block;">${r.name}</strong>
+                        <span style="font-size:11px; color:var(--md-on-surface-variant);">Òptim: ${r.ideal}</span>
+                    </div>
+                    <span class="m3-badge ${r.ok ? 'badge-tertiary' : 'badge-amber'}">${r.actual}</span>
+                </div>
+            `).join('');
+
+            // Master Percentiles Table
+            document.getElementById('masterPercentilesList').innerHTML = Object.keys(DEFAULT_CORE_MARKS).map(k => {
+                const val = state.marks[k];
+                const pct = calcMasterPercentile(k, val, state.bodyWeight, age);
+                const bwRatio = (val / state.bodyWeight).toFixed(2);
+                const unit = k === 'pullUp' ? '+kg' : 'kg';
+                return `
+                    <div class="m3-inner" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <strong style="font-size:12.5px; display:block;">${CORE_LABELS[k]}</strong>
+                            <span class="mono" style="font-size:11px; color:var(--md-on-surface-variant);">${val}${unit} · ${bwRatio}x PC</span>
+                        </div>
+                        <span class="m3-badge badge-primary">Percentil ${pct}%</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Populate Chart Movement Selector
+            const selChart = document.getElementById('selChartMovement');
+            const prevChartVal = selChart.value;
+            selChart.innerHTML = state.movements.map(mov => `<option value="${mov.id}">${mov.name}</option>`).join('');
+            if (prevChartVal && state.movements.some(x => x.id === prevChartVal)) {
+                selChart.value = prevChartVal;
+            }
+            renderPRChart();
+            renderPRCardsGrid();
+        }
+
+        function renderPRChart() {
+            const movId = document.getElementById('selChartMovement').value;
+            const mov = state.movements.find(x => x.id === movId) || state.movements[0];
+            const container = document.getElementById('prChartContainer');
+            if (!mov || !mov.records || mov.records.length === 0) {
+                container.innerHTML = `<p style="font-size:12px; color:var(--md-on-surface-variant); margin:0;">Sense registres per mostrar.</p>`;
+                return;
+            }
+
+            const sorted = mov.records.slice().sort((a, b) => a.date.localeCompare(b.date));
+            if (sorted.length === 1) {
+                container.innerHTML = `<p style="font-size:12px; color:var(--md-on-surface-variant); margin:0;">Marca actual: <strong>${formatMovementValue(sorted[0].value, mov.unit)}</strong> (${sorted[0].date}). Afegeix una segona marca per dibuixar la corba.</p>`;
+                return;
+            }
+
+            const w = 520, h = 135, pad = 26;
+            const vals = sorted.map(r => r.value);
+            const minV = Math.min(...vals);
+            const maxV = Math.max(...vals);
+            const span = Math.max(0.001, maxV - minV);
+            const lower = isLowerBetter(mov.unit);
+
+            const pts = sorted.map((r, i) => {
+                const x = pad + (i / (sorted.length - 1)) * (w - pad * 2);
+                const norm = (r.value - minV) / span;
+                const y = lower
+                    ? pad + norm * (h - pad * 2)
+                    : (h - pad) - norm * (h - pad * 2);
+                return { x, y, r };
+            });
+
+            const polyline = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+            const circles = pts.map(p => `
+                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="var(--md-tertiary)" />
+                <text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" fill="var(--md-on-surface)" font-size="10" font-family="monospace">${formatMovementValue(p.r.value, mov.unit)}</text>
+            `).join('');
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${w} ${h}" style="width:100%; max-width:560px; height:auto; display:block;">
+                    <polyline fill="none" stroke="var(--md-primary)" stroke-width="2.5" points="${polyline}" />
+                    ${circles}
+                </svg>
+            `;
+        }
+
+        function renderPRCardsGrid() {
+            const cat = state.prCatFilter;
+            const q = state.prSearch;
+            const filtered = state.movements.filter(mov => {
+                const matchCat = cat === 'all' || mov.category === cat;
+                const matchQ = !q || mov.name.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            const grid = document.getElementById('prCardsGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="font-size:12.5px; color:var(--md-on-surface-variant);">Cap moviment coincideix amb el filtre.</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(mov => {
+                const best = getBestRecordForMovement(mov);
+                const bestStr = best ? formatMovementValue(best.value, mov.unit) : '—';
+                const dateStr = best ? best.date : '';
+                return `
+                    <div class="m3-inner" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                            <div>
+                                <strong style="font-size:13px; display:block;">${mov.name}</strong>
+                                <span class="mono" style="font-size:10.5px; color:var(--md-on-surface-variant);">${dateStr} · ${mov.records.length} reg.</span>
+                            </div>
+                            <span class="m3-badge badge-tertiary">${bestStr}</span>
+                        </div>
+                        <div style="display:flex; gap:6px; justify-content:flex-end;">
+                            <button type="button" class="btn-outlined" style="padding:4px 10px; font-size:11px;" onclick="openHistoryModal('${mov.id}')">📜 Historial</button>
+                            <button type="button" class="btn-primary-tonal" style="padding:4px 10px; font-size:11px;" onclick="openAddPRModal('${mov.id}')">+ Marca</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.openAddPRModal = function(movId) {
+            const sel = document.getElementById('selPRMovement');
+            let opts = `<option value="__new__">+ Crear moviment nou...</option>`;
+            opts += state.movements.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+            sel.innerHTML = opts;
+            sel.value = movId && state.movements.some(x => x.id === movId) ? movId : (state.movements[0]?.id || '__new__');
+
+            document.getElementById('inpPRValue').value = '';
+            document.getElementById('inpPRNotes').value = '';
+            document.getElementById('inpPRDate').value = toISODate(getDateFromIndex(state.currentDayIndex));
+            onPRMovementSelectChange();
+            openModal('modalPR');
+        };
+
+        window.onPRMovementSelectChange = function() {
+            const val = document.getElementById('selPRMovement').value;
+            const isNew = val === '__new__';
+            document.getElementById('boxNewMovementFields').classList.toggle('hidden', !isNew);
+            const mov = state.movements.find(m => m.id === val);
+            const unit = isNew ? document.getElementById('selNewMovUnit').value : (mov ? mov.unit : 'kg');
+            document.getElementById('lblPRValue').textContent = unit === 'time' ? 'Temps (mm:ss)' : `Valor (${unit})`;
+        };
+
+        window.savePRRecord = function() {
+            const selVal = document.getElementById('selPRMovement').value;
+            const rawValStr = document.getElementById('inpPRValue').value.trim();
+            const dateStr = document.getElementById('inpPRDate').value || toISODate(getDateFromIndex(state.currentDayIndex));
+            const notes = document.getElementById('inpPRNotes').value.trim();
+
+            if (!rawValStr) return showToast('⚠️ Introdueix una marca vàlida');
+
+            let targetMov = null;
+            if (selVal === '__new__') {
+                const name = document.getElementById('inpNewMovName').value.trim();
+                const cat = document.getElementById('selNewMovCat').value;
+                const unit = document.getElementById('selNewMovUnit').value;
+                if (!name) return showToast('⚠️ Escriu el nom del moviment');
+                targetMov = {
+                    id: 'mov_' + Date.now(),
+                    name,
+                    category: cat,
+                    unit,
+                    coreKey: null,
+                    records: []
+                };
+                state.movements.push(targetMov);
+            } else {
+                targetMov = state.movements.find(m => m.id === selVal);
+            }
+
+            if (!targetMov) return;
+            const numVal = targetMov.unit === 'time'
+                ? parseTimeToSeconds(rawValStr)
+                : parseFloat(rawValStr.replace(',', '.'));
+
+            if (numVal === null || isNaN(numVal) || numVal <= 0) {
+                return showToast('⚠️ Format de valor incorrecte');
+            }
+
+            targetMov.records.push({ date: dateStr, value: numVal, notes });
+            syncCoreMarksFromMovements(state);
+            saveState();
+            closeModal('modalPR');
+
+            if (state.activeTab === 'prs') renderPRsView();
+            else renderTodayView();
+            showToast(`🏆 Marca desada: ${targetMov.name}`);
+        };
+
+        window.openHistoryModal = function(movId) {
+            const mov = state.movements.find(m => m.id === movId);
+            if (!mov) return;
+            document.getElementById('histModalTitle').textContent = mov.name;
+            document.getElementById('btnHistAddMore').onclick = function() {
+                closeModal('modalHistory');
+                openAddPRModal(mov.id);
+            };
+
+            const sorted = mov.records.slice().sort((a, b) => b.date.localeCompare(a.date));
+            const listEl = document.getElementById('histModalList');
+            if (sorted.length === 0) {
+                listEl.innerHTML = `<p style="font-size:12px;">Encara no hi ha registres.</p>`;
+            } else {
+                listEl.innerHTML = sorted.map((r, idx) => `
+                    <div class="m3-inner" style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <strong class="mono" style="font-size:13px;">${formatMovementValue(r.value, mov.unit)}</strong>
+                            <span style="font-size:11px; color:var(--md-on-surface-variant); display:block;">${r.date}${r.notes ? ' · ' + r.notes : ''}</span>
+                        </div>
+                        ${mov.records.length > 1 ? `<button type="button" class="btn-outlined" style="padding:3px 8px; font-size:10.5px;" onclick="deletePRRecord('${mov.id}', '${r.date}', ${r.value})">✕</button>` : ''}
+                    </div>
+                `).join('');
+            }
+            openModal('modalHistory');
+        };
+
+        window.deletePRRecord = function(movId, dateStr, val) {
+            const mov = state.movements.find(m => m.id === movId);
+            if (!mov || mov.records.length <= 1) return;
+            const i = mov.records.findIndex(r => r.date === dateStr && r.value === val);
+            if (i >= 0) mov.records.splice(i, 1);
+            syncCoreMarksFromMovements(state);
+            saveState();
+            openHistoryModal(movId);
+            renderPRsView();
+            showToast('Registre eliminat');
+        };
+
+        // ---------------------------------------------------------------------
+        // 11. MACROCYCLE GUIDE & SHIFT CADENCE MODALS
+        // ---------------------------------------------------------------------
+        function populateMacroGuideModal() {
+            const macro = getMacroInfo(state.currentDayIndex);
+            const isHybrid = state.activeTrack === 'hybrid';
+            const body = document.getElementById('macroGuideBody');
+            body.innerHTML = MACRO_CYCLES.map(c => {
+                const isCurrent = c.num === macro.cycleNum;
+                return `
+                    <div class="cycle-guide-card ${isCurrent ? 'is-current' : ''}">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                            <strong style="font-size:13px; color:${isCurrent ? 'var(--md-primary)' : 'var(--md-on-surface)'};">Cicle ${c.num} · ${c.name}</strong>
+                            <span class="m3-badge ${isCurrent ? 'badge-primary' : 'badge-secondary'}">${isCurrent ? 'ACTIU · ' : ''}${c.weeks}</span>
+                        </div>
+                        <p style="font-size:12px; margin:0 0 4px 0;">${isHybrid ? c.focusHY : c.focusCF}</p>
+                        <span class="mono" style="font-size:10.5px; color:var(--md-on-surface-variant);">${c.phases}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populateCadenceModal() {
+            document.getElementById('inpShiftDate').value = toISODate(getDateFromIndex(state.currentDayIndex));
+            const list = document.getElementById('shiftHistoryList');
+            list.innerHTML = state.shiftHistory.map((rule, idx) => `
+                <div class="m3-inner" style="display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <strong class="mono" style="font-size:13px;">Torn ${rule.workDays}-${rule.restDays}</strong>
+                        <span style="font-size:11.5px; color:var(--md-on-surface-variant); display:block;">Vigent des del ${rule.effectiveDate}</span>
+                    </div>
+                    ${idx > 0 ? `<button type="button" class="btn-error-tonal" style="padding:4px 10px; font-size:11px;" onclick="removeShiftRule(${idx})">Eliminar</button>` : '<span class="m3-badge badge-secondary">Base inicial</span>'}
+                </div>
+            `).join('');
+        }
+
+        window.addShiftRule = function() {
+            const effDate = document.getElementById('inpShiftDate').value;
+            const workDays = parseInt(document.getElementById('inpShiftWork').value, 10);
+            const restDays = parseInt(document.getElementById('inpShiftRest').value, 10);
+            if (!effDate || isNaN(workDays) || isNaN(restDays) || workDays < 1 || restDays < 1) {
+                return showToast('⚠️ Revisa la data i els dies de guàrdia/descans');
+            }
+            const existingIdx = state.shiftHistory.findIndex(r => r.effectiveDate === effDate);
+            if (existingIdx >= 0) {
+                state.shiftHistory[existingIdx] = { effectiveDate: effDate, workDays, restDays };
+            } else {
+                state.shiftHistory.push({ effectiveDate: effDate, workDays, restDays });
+                state.shiftHistory.sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+            }
+            saveState();
+            populateCadenceModal();
+            updateHeaderChrome();
+            if (state.activeTab === 'today') renderTodayView();
+            else if (state.activeTab === 'calendar') renderCalendarView();
+            showToast(`⚙ Nova cadència ${workDays}-${restDays} des del ${effDate}`);
+        };
+
+        window.removeShiftRule = function(idx) {
+            if (idx <= 0) return;
+            state.shiftHistory.splice(idx, 1);
+            saveState();
+            populateCadenceModal();
+            updateHeaderChrome();
+            if (state.activeTab === 'today') renderTodayView();
+            else if (state.activeTab === 'calendar') renderCalendarView();
+            showToast('Regla de torn eliminada');
+        };
+
+        // ---------------------------------------------------------------------
+        // 12. BACKUP JSON (EXPORT / IMPORT) & ASYNC FIREBASE CLOUD SYNC
+        // ---------------------------------------------------------------------
+        function buildExportPayload() {
+            return {
+                app: 'CrossFit Reequilibrat & Híbrid',
+                version: '4.1-M3-PauseResume',
+                exportDate: new Date().toISOString(),
+                athleteName: state.athleteName,
+                bodyWeight: state.bodyWeight,
+                birthYear: state.birthYear,
+                activeTrack: state.activeTrack,
+                dayTracks: state.dayTracks,
+                marks: state.marks,
+                movements: state.movements,
+                shiftHistory: state.shiftHistory,
+                logs: state.logs,
+                fatigue: state.fatigue,
+                adjustments: state.adjustments,
+                programPause: state.programPause || null,
+                firebaseConfig: fbCtx.config || null
+            };
+        }
+
+        window.downloadBackupJSON = function() {
+            const payload = JSON.stringify(buildExportPayload(), null, 2);
+            const blob = new Blob([payload], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `crossfit_reequilibrat_backup_${toISODate(new Date())}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('⬇ Fitxer JSON descarregat');
+        };
+
+        window.copyBackupJSON = function() {
+            const payload = JSON.stringify(buildExportPayload(), null, 2);
+            const ta = document.createElement('textarea');
+            ta.value = payload;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('📋 JSON copiat al porta-retalls');
+            } catch (e) {
+                showToast('⚠️ No s\'ha pogut copiar automàticament');
+            }
+            document.body.removeChild(ta);
+        };
+
+        window.handleBackupFileSelect = function(ev) {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('txtImportJSON').value = e.target.result || '';
+                previewImportJSON();
+            };
+            reader.readAsText(file);
+        };
+
+        window.previewImportJSON = function() {
+            const txt = document.getElementById('txtImportJSON').value.trim();
+            if (!txt) return showToast('⚠️ Enganxa un JSON o selecciona un fitxer');
+            try {
+                const parsed = JSON.parse(txt);
+                pendingImportData = sanitizeState(parsed);
+                const logsCount = Object.keys(pendingImportData.logs).length;
+                const movsCount = pendingImportData.movements.length;
+                document.getElementById('lblImportSummary').innerHTML = `
+                    ✓ JSON vàlid detectat: <strong>${logsCount}</strong> sessions registrades, <strong>${movsCount}</strong> moviments/PRs, pes <strong>${pendingImportData.bodyWeight} kg</strong>.
+                `;
+                document.getElementById('boxImportPreview').classList.remove('hidden');
+            } catch (e) {
+                pendingImportData = null;
+                document.getElementById('boxImportPreview').classList.add('hidden');
+                showToast('⚠️ Error de format JSON');
+            }
+        };
+
+        window.applyBackupImport = function(mode) {
+            if (!pendingImportData) return;
+            if (mode === 'overwrite') {
+                state = pendingImportData;
+            } else {
+                state.logs = Object.assign({}, state.logs, pendingImportData.logs);
+                state.fatigue = Object.assign({}, state.fatigue, pendingImportData.fatigue);
+                state.adjustments = Object.assign({}, state.adjustments, pendingImportData.adjustments);
+                state.dayTracks = Object.assign({}, state.dayTracks, pendingImportData.dayTracks);
+                if (pendingImportData.programPause) state.programPause = pendingImportData.programPause;
+                pendingImportData.movements.forEach(inMov => {
+                    const localMov = state.movements.find(m => m.id === inMov.id || m.name === inMov.name);
+                    if (!localMov) {
+                        state.movements.push(inMov);
+                    } else {
+                        inMov.records.forEach(r => {
+                            if (!localMov.records.some(lr => lr.date === r.date && lr.value === r.value)) {
+                                localMov.records.push(r);
+                            }
+                        });
+                    }
+                });
+                syncCoreMarksFromMovements(state);
+            }
+            pendingImportData = null;
+            document.getElementById('boxImportPreview').classList.add('hidden');
+            saveState();
+            updateHeaderChrome();
+            renderBackupView();
+            showToast('✓ Base de dades restaurada correctament');
+        };
+
+        function renderBackupView() {
+            const cfgTxt = document.getElementById('txtFirebaseConfig');
+            if (cfgTxt && fbCtx.config && !cfgTxt.value) {
+                cfgTxt.value = JSON.stringify(fbCtx.config, null, 2);
+            }
+            updateFirebaseUIStatus();
+        }
+
+        // Non-blocking Firebase Background Engine
+        const fbCtx = {
+            config: null,
+            loaded: false,
+            app: null,
+            auth: null,
+            db: null,
+            user: null
+        };
+
+        try {
+            const savedFb = localStorage.getItem(FB_CFG_KEY);
+            if (savedFb) fbCtx.config = JSON.parse(savedFb);
+        } catch (e) {}
+
+        window.jumpToFirebaseConfig = function() {
+            switchTab('backup');
+            const card = document.getElementById('cardFirebaseSync');
+            if (card) card.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        function parseFirebaseConfigInput(raw) {
+            const cleaned = raw.trim();
+            try {
+                return JSON.parse(cleaned);
+            } catch (e) {
+                const match = cleaned.match(/\{[\s\S]*\}/);
+                if (!match) return null;
+                const objStr = match[0]
+                    .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+                    .replace(/'/g, '"')
+                    .replace(/,\s*}/g, '}');
+                return JSON.parse(objStr);
+            }
+        }
+
+        window.saveFirebaseConfigFromUI = function() {
+            const raw = document.getElementById('txtFirebaseConfig').value;
+            try {
+                const cfg = parseFirebaseConfigInput(raw);
+                if (!cfg || !cfg.apiKey || !cfg.projectId) {
+                    return showToast('⚠️ Configuració Firebase incompleta');
+                }
+                fbCtx.config = cfg;
+                localStorage.setItem(FB_CFG_KEY, JSON.stringify(cfg));
+                showToast('✓ Configuració Firebase desada. Connectant...');
+                bootFirebaseAsync();
+            } catch (e) {
+                showToast('⚠️ No s\'ha pogut interpretar el bloc firebaseConfig');
+            }
+        };
+
+        window.clearFirebaseConfig = function() {
+            fbCtx.config = null;
+            fbCtx.user = null;
+            localStorage.removeItem(FB_CFG_KEY);
+            document.getElementById('txtFirebaseConfig').value = '';
+            updateFirebaseUIStatus();
+            showToast('Configuració Firebase eliminada');
+        };
+
+        function updateFirebaseUIStatus() {
+            const pill = document.getElementById('cloudPillText');
+            const badge = document.getElementById('fbStatusBadge');
+            const authBox = document.getElementById('boxFirebaseAuth');
+            const userInfo = document.getElementById('fbUserInfo');
+            const outActions = document.getElementById('fbLoggedOutActions');
+            const inActions = document.getElementById('fbLoggedInActions');
+
+            if (!fbCtx.config) {
+                if (pill) pill.textContent = '☁ Local';
+                if (badge) { badge.className = 'm3-badge badge-secondary'; badge.textContent = 'Sense configurar'; }
+                if (authBox) authBox.classList.add('hidden');
+                return;
+            }
+
+            if (authBox) authBox.classList.remove('hidden');
+            if (fbCtx.user) {
+                if (pill) pill.textContent = '☁ Connectat';
+                if (badge) { badge.className = 'm3-badge badge-tertiary'; badge.textContent = 'Sincronitzat'; }
+                if (userInfo) userInfo.textContent = `Sessió activa: ${fbCtx.user.email || fbCtx.user.uid}`;
+                if (outActions) outActions.classList.add('hidden');
+                if (inActions) inActions.classList.remove('hidden');
+            } else {
+                if (pill) pill.textContent = '☁ Llest';
+                if (badge) { badge.className = 'm3-badge badge-amber'; badge.textContent = 'Pendent d\'iniciar sessió'; }
+                if (userInfo) userInfo.textContent = 'Projecte vinculat: ' + fbCtx.config.projectId;
+                if (outActions) outActions.classList.remove('hidden');
+                if (inActions) inActions.classList.add('hidden');
+            }
+        }
+
+        function loadScriptDynamic(src) {
+            return new Promise((resolve, reject) => {
+                if (document.querySelector(`script[src="${src}"]`)) return resolve();
+                const s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = resolve;
+                s.onerror = reject;
+                document.head.appendChild(s);
+            });
+        }
+
+        async function bootFirebaseAsync() {
+            if (!fbCtx.config) return;
+            updateFirebaseUIStatus();
+            try {
+                await loadScriptDynamic('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+                await loadScriptDynamic('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+                await loadScriptDynamic('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
+
+                if (!window.firebase) return;
+                if (!firebase.apps.length) {
+                    fbCtx.app = firebase.initializeApp(fbCtx.config);
+                } else {
+                    fbCtx.app = firebase.app();
+                }
+                fbCtx.auth = firebase.auth();
+                fbCtx.db = firebase.firestore();
+                fbCtx.loaded = true;
+
+                fbCtx.auth.onAuthStateChanged(async (user) => {
+                    fbCtx.user = user || null;
+                    updateFirebaseUIStatus();
+                    if (user) await fbPullState();
+                });
+            } catch (e) {
+                updateFirebaseUIStatus();
+            }
+        }
+
+        window.fbSignInGoogle = async function() {
+            if (!fbCtx.auth) await bootFirebaseAsync();
+            if (!fbCtx.auth) return showToast('⚠️ SDK Firebase no disponible offline');
+            try {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                await fbCtx.auth.signInWithPopup(provider);
+            } catch (e) {
+                try {
+                    const provider = new firebase.auth.GoogleAuthProvider();
+                    await fbCtx.auth.signInWithRedirect(provider);
+                } catch (err) {
+                    showToast('⚠️ Error d\'autenticació Google');
+                }
+            }
+        };
+
+        window.fbSignInEmail = async function() {
+            if (!fbCtx.auth) await bootFirebaseAsync();
+            if (!fbCtx.auth) return showToast('⚠️ SDK Firebase no disponible offline');
+            const email = document.getElementById('inpFbEmail').value.trim();
+            const pass = document.getElementById('inpFbPass').value;
+            if (!email || !pass) return showToast('⚠️ Introdueix correu i contrasenya');
+            try {
+                await fbCtx.auth.signInWithEmailAndPassword(email, pass);
+            } catch (e) {
+                showToast('⚠️ Credencials incorrectes');
+            }
+        };
+
+        window.fbSignOut = async function() {
+            if (fbCtx.auth) await fbCtx.auth.signOut();
+        };
+
+        async function fbPushState() {
+            if (!fbCtx.user || !fbCtx.db) return;
+            try {
+                await fbCtx.db.collection('users').doc(fbCtx.user.uid).collection('appData').doc('main').set({
+                    payload: JSON.stringify(state),
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+            } catch (e) {}
+        }
+
+        async function fbPullState() {
+            if (!fbCtx.user || !fbCtx.db) return;
+            try {
+                const snap = await fbCtx.db.collection('users').doc(fbCtx.user.uid).collection('appData').doc('main').get();
+                if (snap.exists && snap.data() && snap.data().payload) {
+                    const rem = sanitizeState(JSON.parse(snap.data().payload));
+                    state.logs = Object.assign({}, rem.logs, state.logs);
+                    state.fatigue = Object.assign({}, rem.fatigue, state.fatigue);
+                    state.adjustments = Object.assign({}, rem.adjustments, state.adjustments);
+                    state.dayTracks = Object.assign({}, rem.dayTracks, state.dayTracks);
+                    if (rem.programPause && !state.programPause) state.programPause = rem.programPause;
+                    saveState(true);
+                    renderTodayView();
+                } else {
+                    await fbPushState();
+                }
+            } catch (e) {}
+        }
+
+        window.fbForceSyncNow = async function() {
+            await fbPushState();
+            await fbPullState();
+            showToast('☁ Sincronització completada');
+        };
+
+        // ---------------------------------------------------------------------
+        // 13. BOOTSTRAP (IMMEDIATE, ZERO BLOCKING DEPENDENCIES)
+        // ---------------------------------------------------------------------
+        function initApp() {
+            initTheme();
+            updateHeaderChrome();
+            switchTab(state.activeTab || 'today');
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+
+        window.addEventListener('load', function() {
+            if (fbCtx.config) {
+                setTimeout(bootFirebaseAsync, 400);
+            }
+        });
+    </script>
+</body>
+</html>
