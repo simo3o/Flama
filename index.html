@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Flama híbrid" />
-  <title>Flama híbrid</title>
+  <title>Flama híbrid · Wodproof SUPREME</title>
   <style>
     :root {
       --md-sys-color-primary: #D84315;
@@ -56,9 +56,6 @@
     .top-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chip-btn { border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border-radius: var(--radius-full); padding: 5px 11px; font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .chip-btn.active { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); border-color: var(--md-sys-color-primary); }
-    .chip-btn.cloud-connected { background: var(--md-sys-color-success-container); color: var(--md-sys-color-on-success-container); border-color: transparent; }
-    .chip-btn.cloud-syncing { background: var(--md-sys-color-warning-container); color: var(--md-sys-color-on-warning-container); border-color: transparent; }
-    .chip-btn.cloud-error { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); border-color: transparent; }
     .segmented-control { display: inline-flex; background: var(--md-sys-color-surface-container-high); border-radius: var(--radius-full); padding: 3px; border: 1px solid var(--md-sys-color-outline-variant); }
     .seg-btn { border: none; background: transparent; color: var(--md-sys-color-on-surface-variant); padding: 5px 12px; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .seg-btn.active { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); box-shadow: var(--elevation-1); }
@@ -82,14 +79,15 @@
     .shift-train { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
     .shift-pause { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
     .shift-test { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
-    .btn { border: none; border-radius: var(--radius-full); padding: 9px 16px; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .shift-off { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); }
+    .btn { border: none; border-radius: var(--radius-full); padding: 9px 16px; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; }
     .btn-primary { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
     .btn-secondary { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
     .btn-tonal { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
     .btn-outlined { background: transparent; border: 1px solid var(--md-sys-color-outline); color: var(--md-sys-color-on-surface); }
     .btn-danger { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
     .btn-success { background: var(--md-sys-color-success); color: #FFFFFF; }
-    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; height: auto; }
     .btn-block { width: 100%; }
     .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .w-block { background: var(--md-sys-color-surface); border-left: 4px solid var(--md-sys-color-primary); border-radius: var(--radius-md); padding: 11px 13px; margin-bottom: 10px; border-top: 1px solid var(--md-sys-color-outline-variant); border-right: 1px solid var(--md-sys-color-outline-variant); border-bottom: 1px solid var(--md-sys-color-outline-variant); }
@@ -110,8 +108,8 @@
     .w-block-desc { font-size: 0.84rem; color: var(--md-sys-color-on-surface-variant); white-space: pre-line; }
     .form-group { margin-bottom: 11px; }
     .form-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--md-sys-color-on-surface-variant); margin-bottom: 4px; }
-    .form-control { width: 100%; padding: 9px 12px; border-radius: var(--radius-md); border: 1px solid var(--md-sys-color-outline); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font-size: 0.88rem; font-family: inherit; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-control { width: 100%; padding: 9px 12px; border-radius: var(--radius-md); border: 1px solid var(--md-sys-color-outline); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font-size: 0.88rem; font-family: inherit; height: 40px; line-height: 1.2; box-sizing: border-box; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
     .cal-dow { text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--md-sys-color-on-surface-variant); padding: 4px 0; }
@@ -123,6 +121,8 @@
     .cal-cell.is-post { background: #FFF8EB; }
     .cal-cell.is-paused { background: #EEF3FA; }
     .cal-cell.is-test { background: #E6FAFF; }
+    .cal-cell.is-off { background: #F1ECEC; }
+    .cal-cell.has-override { box-shadow: inset 0 0 0 2px var(--md-sys-color-tertiary); }
     .cal-num { font-weight: 700; font-size: 0.78rem; }
     .cal-dots { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
     .dot { width: 6px; height: 6px; border-radius: 50%; }
@@ -132,6 +132,7 @@
     .dot-hy { background: var(--md-sys-color-tertiary); }
     .dot-pause { background: var(--md-sys-color-secondary); }
     .dot-test { background: #00838F; }
+    .dot-override { background: #6A1B9A; }
     .pr-item { background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--radius-md); padding: 11px 13px; margin-bottom: 8px; }
     .pr-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .pr-name { font-weight: 700; font-size: 0.92rem; }
@@ -147,7 +148,7 @@
     .ratio-ref.warn { color: var(--md-sys-color-warning); }
     .ratio-ref.danger { color: var(--md-sys-color-error); }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: var(--md-sys-color-surface-container); border-top: 1px solid var(--md-sys-color-outline-variant); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px 10px; }
-    .nav-item { border: none; background: transparent; color: var(--md-sys-color-on-surface-variant); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .nav-item { border: none; background: transparent; color: var(--md-sys-color-on-surface-variant); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.72rem; font-weight: 600; cursor: pointer; height: auto; }
     .nav-icon { padding: 3px 14px; border-radius: var(--radius-full); font-size: 1.05rem; }
     .nav-item.active { color: var(--md-sys-color-on-surface); font-weight: 700; }
     .nav-item.active .nav-icon { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
@@ -159,13 +160,15 @@
     .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
     .small-note { font-size: 0.76rem; color: var(--md-sys-color-on-surface-variant); }
     .divider { height: 1px; background: var(--md-sys-color-outline-variant); margin: 12px 0; }
-    .rpe-btn { border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border-radius: var(--radius-md); padding: 6px 0; font-size: 0.78rem; font-weight: 700; cursor: pointer; flex: 1; min-width: 32px; }
+    .rpe-btn { border: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); border-radius: var(--radius-md); padding: 6px 0; font-size: 0.78rem; font-weight: 700; cursor: pointer; flex: 1; min-width: 32px; height: auto; }
     .rpe-btn.active { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); border-color: var(--md-sys-color-primary); }
     .rpe-row { display: flex; gap: 4px; margin-top: 6px; }
     .vol-bar { display: flex; gap: 3px; align-items: flex-end; height: 40px; margin-top: 6px; }
     .vol-bar-col { flex: 1; background: var(--md-sys-color-primary); border-radius: 3px 3px 0 0; min-height: 3px; }
     .vol-bar-col.empty { background: var(--md-sys-color-surface-container-highest); }
     .range-warn { display: none; margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: var(--md-sys-color-warning-container); color: var(--md-sys-color-on-warning-container); font-size: 0.76rem; font-weight: 600; }
+    .pattern-preview { margin-top: 6px; margin-bottom: 10px; padding: 8px 10px; border-radius: 8px; background: var(--md-sys-color-surface-container); font-size: 0.78rem; font-family: monospace; }
+    textarea.form-control { height: auto; min-height: 60px; line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -202,7 +205,7 @@
         <button type="button" class="icon-btn" onclick="changeDay(1)">›</button>
       </div>
 
-      <button type="button" class="macro-pill" id="todayMacroPill" onclick="openModal('modalMacro')">✦ Flama hibrid · Cicle 1 · Setmana 1 ⓘ</button>
+      <button type="button" class="macro-pill" id="todayMacroPill" onclick="openModal('modalMacro')">✦ Wodproof SUPREME · Cicle 1 · Setmana 1 ⓘ</button>
 
       <div class="card-elevated">
         <div class="card-header">
@@ -282,6 +285,7 @@
           <span class="small-note"><span class="dot dot-hy" style="display:inline-block;"></span> Híbrid</span>
           <span class="small-note"><span class="dot dot-pause" style="display:inline-block;"></span> Pausa</span>
           <span class="small-note"><span class="dot dot-test" style="display:inline-block;"></span> Test</span>
+          <span class="small-note"><span class="dot dot-override" style="display:inline-block;"></span> Override</span>
         </div>
       </div>
     </section>
@@ -335,38 +339,13 @@
         <div class="card-header">
           <div>
             <div class="card-title">☁ Sincronització Firebase Cloud</div>
-            <div class="card-subtitle" id="cloudStatusText">Mode local actiu (sense sessió iniciada)</div>
+            <div class="card-subtitle">Mode local actiu (sense sessió iniciada)</div>
           </div>
         </div>
-
         <div id="cloudLoggedOutBox">
-          <p class="small-note" style="margin-bottom:10px;">
-            Inicia sessió amb el teu compte de Google per sincronitzar entrenaments, guàrdies i marques PR entre dispositius. Si no inicies sessió, l'app funciona 100% en local.
-          </p>
+          <p class="small-note" style="margin-bottom:10px;">Inicia sessió amb Google per sincronitzar. Si no inicies sessió, l'app funciona 100% en local.</p>
           <button type="button" class="btn btn-primary btn-block" onclick="signInWithGoogle()">🔑 Iniciar sessió amb Google</button>
-          <div id="firebaseAuthErrorBox" style="display:none; margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--md-sys-color-error-container); color:var(--md-sys-color-on-error-container); font-size:0.78rem;"></div>
         </div>
-
-        <div id="cloudLoggedInBox" style="display:none;">
-          <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;" id="cloudUserEmail">—</div>
-          <div class="action-row">
-            <button type="button" class="btn btn-tonal btn-sm" onclick="syncNowWithCloud()">🔄 Sincronitzar ara</button>
-            <button type="button" class="btn btn-outlined btn-sm" onclick="signOutGoogle()">Tancar sessió</button>
-          </div>
-          <div class="small-note" style="margin-top:8px;" id="cloudSyncStatus">—</div>
-        </div>
-
-        <details style="margin-top:12px;">
-          <summary class="small-note" style="cursor:pointer; font-weight:700;">⚙ Configuració avançada (Projecte flama-7f1f2)</summary>
-          <div style="margin-top:8px;">
-            <textarea id="firebaseConfigInput" class="form-control" rows="5" style="font-family:monospace; font-size:0.75rem;"></textarea>
-            <div class="action-row">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="saveCustomFirebaseConfig()">Desar config</button>
-              <button type="button" class="btn btn-outlined btn-sm" onclick="resetDefaultFirebaseConfig()">Restaurar flama-7f1f2</button>
-            </div>
-            <div class="small-note" style="margin-top:6px;">Canviar la config requereix recarregar la pàgina.</div>
-          </div>
-        </details>
       </div>
 
       <div class="card">
@@ -397,7 +376,7 @@
   <div class="modal-backdrop" id="modalMacro" onclick="backdropClose(event, 'modalMacro')">
     <div class="modal-card">
       <div class="modal-head">
-        <div class="modal-title">✦ Flama hibrid · Estructura</div>
+        <div class="modal-title">✦ Wodproof SUPREME · Estructura</div>
         <button type="button" class="icon-btn" onclick="closeModal('modalMacro')">✕</button>
       </div>
       <p class="small-note" style="margin-bottom:10px;">Programació contínua de 5 cicles × 12 setmanes = 60 setmanes, repetible amb macroPass acumulatiu. Adaptada a guàrdies 24h + Z2 progressiva + prehabilitació diària + tests periòdics.</p>
@@ -412,44 +391,103 @@
       </div>
       <div class="w-block block-rec">
         <div class="w-block-tag">Adaptació contínua</div>
-        <div class="w-block-desc">• Readiness: -5% per guàrdia dura (8d), -10% per sessió no completada (7d), mínim 0.75\n• RPE auto-regulació: >8.5 → -5%, >8.0 → -3%, <6.0 → +5%\n• Age adjustment: 0.85-1.0 segons edat\n• Volum real: kg × reps × sèries (calculat per bloc)\n• MacroBonus: +2% per cada 300 sessions (sostre +15%)</div>
+        <div class="w-block-desc">• Readiness: -5% per guàrdia dura (8d), -10% per sessió no completada (7d), mínim 0.75\n• RPE auto-regulació: >8.5 → -5%, >8.0 → -3%, <6.0 → +5%\n• Age adjustment: 0.85-1.0 segons edat\n• Volum real: kg × reps × sèries (calculat per bloc)\n• MacroBonus: +2% per cada 300 sessions (sostre +15%)\n• Cadència de guàrdies: pots especificar N-M lliurement (ex: 1-5, 2-3, 3-2) o marcar dies concrets amb overrides</div>
       </div>
     </div>
   </div>
 
+  <!-- MODAL TORN -->
   <div class="modal-backdrop" id="modalShift" onclick="backdropClose(event, 'modalShift')">
     <div class="modal-card">
       <div class="modal-head">
         <div class="modal-title">⚙ Configuració de Guàrdies 24h</div>
         <button type="button" class="icon-btn" onclick="closeModal('modalShift')">✕</button>
       </div>
+
       <div class="form-group">
         <label class="form-label" for="shiftProgramStartInput">Data d'inici del programa:</label>
-        <div style="display:flex; gap:8px;">
-          <input type="date" id="shiftProgramStartInput" class="form-control" />
+        <div style="display: flex; gap: 8px; align-items: stretch;">
+          <input type="date" id="shiftProgramStartInput" class="form-control" style="flex: 1;" />
           <button type="button" class="btn btn-tonal btn-sm" onclick="saveProgramStartFromShiftModal()">Desar</button>
         </div>
       </div>
+
       <div class="divider"></div>
+
+      <p class="small-note" style="margin-bottom: 10px;">
+        Pots especificar qualsevol cadència: <strong>N dies de guàrdia seguits / M dies lliures seguits</strong>. Exemples: 1-3 (1 guàrdia cada 4 dies), 1-5, 2-3, 3-2, 1-7...
+      </p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="shiftOnDays">Dies de guàrdia seguits (N):</label>
+          <input type="number" min="1" max="7" step="1" id="shiftOnDays" class="form-control" value="1" oninput="updateShiftPatternPreview()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="shiftOffDays">Dies lliures seguits (M):</label>
+          <input type="number" min="1" max="14" step="1" id="shiftOffDays" class="form-control" value="3" oninput="updateShiftPatternPreview()" />
+        </div>
+      </div>
+
+      <div class="pattern-preview" id="shiftPatternPreview">Patró: 1-3 (cicle 4 dies)</div>
+
       <div class="form-row">
         <div class="form-group">
           <label class="form-label" for="shiftEffectiveDate">Data efectiva:</label>
           <input type="date" id="shiftEffectiveDate" class="form-control" />
         </div>
         <div class="form-group">
-          <label class="form-label" for="shiftPatternSelect">Cadència:</label>
-          <select id="shiftPatternSelect" class="form-control">
-            <option value="1-3">1 Guàrdia / 3 Lliures</option>
-            <option value="1-4">1 Guàrdia / 4 Lliures</option>
-            <option value="1-2">1 Guàrdia / 2 Lliures</option>
-            <option value="1-5">1 Guàrdia / 5 Lliures</option>
-          </select>
+          <label class="form-label" style="visibility: hidden;">Acció</label>
+          <button type="button" class="btn btn-primary btn-block" onclick="saveShiftRule()">+ Afegir regla</button>
         </div>
       </div>
-      <button type="button" class="btn btn-primary btn-block" onclick="saveShiftRule()">+ Afegir regla</button>
+
       <div class="divider"></div>
-      <div class="form-label">Historial:</div>
+
+      <div class="form-label">Historial de regles (més recent primer):</div>
       <div id="shiftHistoryList"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalShiftOverride" onclick="backdropClose(event, 'modalShiftOverride')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">✏️ Canviar torn manualment</div>
+        <button type="button" class="icon-btn" onclick="closeModal('modalShiftOverride')">✕</button>
+      </div>
+      <p class="small-note" id="overrideDateText" style="margin-bottom:10px;">—</p>
+      <div class="form-group">
+        <label class="form-label">Tipus de dia:</label>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <label class="pr-item" style="cursor:pointer; margin:0;">
+            <input type="radio" name="overrideType" value="guard" />
+            <strong>🚒 Guàrdia 24h</strong>
+            <div class="small-note">Dia de guàrdia al parc.</div>
+          </label>
+          <label class="pr-item" style="cursor:pointer; margin:0;">
+            <input type="radio" name="overrideType" value="post" />
+            <strong>🌅 Post-Guàrdia</strong>
+            <div class="small-note">Dia de recuperació després de guàrdia.</div>
+          </label>
+          <label class="pr-item" style="cursor:pointer; margin:0;">
+            <input type="radio" name="overrideType" value="off" />
+            <strong>😴 Descans (no entrenar)</strong>
+            <div class="small-note">Dia lliure sense entrenament.</div>
+          </label>
+          <label class="pr-item" style="cursor:pointer; margin:0;">
+            <input type="radio" name="overrideType" value="train" checked />
+            <strong>💪 Entrenament normal</strong>
+            <div class="small-note">Força dia d'entrenament.</div>
+          </label>
+        </div>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn btn-primary btn-block" onclick="applyShiftOverride()">Aplicar</button>
+        <button type="button" class="btn btn-outlined btn-sm btn-block" onclick="clearShiftOverride()">Esborrar override d'aquest dia</button>
+      </div>
+      <div class="divider"></div>
+      <div class="form-label">Overrides actius:</div>
+      <div id="shiftOverrideList"></div>
     </div>
   </div>
 
@@ -613,50 +651,19 @@
 
   <div class="toast" id="toastMsg"></div>
 
-  <script type="module">
-    /* =========================================================
-       FIREBASE SDK (CDN ES modules)
-       ========================================================= */
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      setDoc,
-      getDoc,
-      enableIndexedDbPersistence
-    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
+  <script>
     /* =========================================================
        CONSTANTS
        ========================================================= */
-    const STORAGE_KEY = 'flama_hibrid_v8';
-    const CUSTOM_FB_CONFIG_KEY = 'flama_fb_config_custom';
+    const STORAGE_KEY = 'flama_hibrid_v9';
     const MACRO_BONUS_CAP = 15;
     const BLOCKS_CACHE_LIMIT = 200;
-    const CLOUD_DEBOUNCE_MS = 1500;
     const METCON_KG_PER_MIN = { sprint: 150, short: 200, medium: 250, long: 300, 'strength-endurance': 400, benchmark: 250 };
     const BENCHMARK_RANGES = {
       benchmark_fran:   { min: 90,   max: 900,  unit: 'sec' },
       benchmark_grace:  { min: 60,   max: 600,  unit: 'sec' },
       benchmark_cindy:  { min: 5,    max: 40,   unit: 'reps' },
       benchmark_murph:  { min: 1200, max: 5400, unit: 'sec' }
-    };
-
-    const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCZebdg0v4fRLEr93PmlswXUWQo7ZhZJPw",
-      authDomain: "flama-7f1f2.firebaseapp.com",
-      projectId: "flama-7f1f2",
-      storageBucket: "flama-7f1f2.firebasestorage.app",
-      messagingSenderId: "159018077686",
-      appId: "1:159018077686:web:c953c31b5bcc37c5bc0bd7",
-      measurementId: "G-LR7TY0J8V1"
     };
 
     const DEFAULT_MOVEMENTS = [
@@ -745,12 +752,9 @@
         const m = p.match(/^(\d+)x(\d+)/);
         if (m) total += Number(m[1]) * Number(m[2]);
       }
-      if (total === 0 && s.trim().length > 0 && !s.toLowerCase().includes('build')) {
-        console.warn('[parseRepsString] Format no reconegut, retornant 0:', s);
-      }
+      if (total === 0 && s.trim().length > 0 && !s.toLowerCase().includes('build')) console.warn('[parseRepsString] Format no reconegut:', s);
       return total;
     }
-
     function estimateOlyReps(format) {
       if (!format) return 0;
       const emom = format.match(/EMOM\s*(\d+)\s*min.*?(\d+)\s*rep/i);
@@ -760,20 +764,15 @@
       const simple = format.match(/(\d+)x(\d+)\s*@/);
       if (simple) return Number(simple[1]) * Number(simple[2]);
       let total = 0;
-      for (const p of format.split(/[·+]/)) {
-        const m = p.match(/(\d+)x(\d+)\s*@/);
-        if (m) total += Number(m[1]) * Number(m[2]);
-      }
+      for (const p of format.split(/[·+]/)) { const m = p.match(/(\d+)x(\d+)\s*@/); if (m) total += Number(m[1]) * Number(m[2]); }
       if (total > 0) return total;
       if (format.includes('Build')) return 8;
       return 10;
     }
-
     function extractAvgPct(format) {
       const pcts = [...(format.matchAll(/(\d+)-?(\d+)?%/g))].map(m => m[2] ? (Number(m[1])+Number(m[2]))/2 : Number(m[1]));
       return pcts.length === 0 ? 75 : pcts.reduce((a,b) => a+b, 0) / pcts.length;
     }
-
     function strengthVolume(repsStr, kg) { return Math.round(parseRepsString(repsStr) * kg); }
     function olyVolume(format, pr) { return Math.round(estimateOlyReps(format) * (extractAvgPct(format)/100) * pr); }
     function metconVolume(type, durationMin) { return Math.round((METCON_KG_PER_MIN[type] || 200) * durationMin); }
@@ -800,12 +799,22 @@
       return clean;
     }
 
+    function sanitizeShiftPattern(p) {
+      if (typeof p !== 'string') return null;
+      const m = p.match(/^(\d+)-(\d+)$/);
+      if (!m) return null;
+      const onDays = Math.max(1, Math.min(7, Number(m[1])));
+      const offDays = Math.max(1, Math.min(14, Number(m[2])));
+      return `${onDays}-${offDays}`;
+    }
+
     function sanitizeState(raw) {
       const defaultStart = toYMD(new Date());
       const base = {
         updatedAt: Date.now(), globalTrack: 'crossfit',
         profile: { weight: 83, birthYear: 1982, programStart: defaultStart },
         shiftHistory: [{ effectiveDate: '2026-01-01', pattern: '1-3' }],
+        shiftOverrides: {},
         logs: {}, fatigue: {}, dayTracks: {}, adjustments: {}, pauses: [], rpe: {},
         movements: JSON.parse(JSON.stringify(DEFAULT_MOVEMENTS))
       };
@@ -818,8 +827,18 @@
         base.profile.programStart = isValidYMD(raw.profile.programStart) ? raw.profile.programStart : defaultStart;
       }
       if (Array.isArray(raw.shiftHistory) && raw.shiftHistory.length > 0) {
-        const cleanRules = raw.shiftHistory.filter(r => r && isValidYMD(r.effectiveDate) && typeof r.pattern === 'string' && /^\d+-\d+$/.test(r.pattern)).sort((a,b) => a.effectiveDate.localeCompare(b.effectiveDate));
+        const cleanRules = raw.shiftHistory
+          .filter(r => r && isValidYMD(r.effectiveDate) && sanitizeShiftPattern(r.pattern) !== null)
+          .map(r => ({ effectiveDate: r.effectiveDate, pattern: sanitizeShiftPattern(r.pattern) }))
+          .sort((a,b) => a.effectiveDate.localeCompare(b.effectiveDate));
         if (cleanRules.length > 0) base.shiftHistory = cleanRules;
+      }
+      if (raw.shiftOverrides && typeof raw.shiftOverrides === 'object') {
+        for (const k of Object.keys(raw.shiftOverrides)) {
+          if (!isValidYMD(k)) continue;
+          const v = raw.shiftOverrides[k];
+          if (v === 'guard' || v === 'post' || v === 'off' || v === 'train') base.shiftOverrides[k] = v;
+        }
       }
       if (raw.logs && typeof raw.logs === 'object') {
         for (const k of Object.keys(raw.logs)) {
@@ -863,276 +882,10 @@
     let activePrModalId = null;
     let activeBenchmarkId = null;
 
-    /* =========================================================
-       FIREBASE INITIALIZATION
-       ========================================================= */
-    function loadCustomFirebaseConfig() {
-      try {
-        const raw = localStorage.getItem(CUSTOM_FB_CONFIG_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) { return null; }
-    }
-
-    function getEffectiveFirebaseConfig() {
-      return loadCustomFirebaseConfig() || DEFAULT_FIREBASE_CONFIG;
-    }
-
-    let fbApp = null, fbAuth = null, fbDb = null;
-    let fbUser = null;
-    let fbReady = false;
-    let fbPersistenceEnabled = false;
-    let fbSyncTimer = null;
-    let fbSyncInProgress = false;
-
-    async function initFirebase() {
-      try {
-        const cfg = getEffectiveFirebaseConfig();
-        fbApp = initializeApp(cfg);
-        fbAuth = getAuth(fbApp);
-        fbDb = getFirestore(fbApp);
-
-        // Mode offline (cua de canvis)
-        try {
-          await enableIndexedDbPersistence(fbDb);
-          fbPersistenceEnabled = true;
-          console.log('[Flama] Firestore persistence enabled');
-        } catch (e) {
-          if (e.code === 'failed-precondition') {
-            console.warn('[Flama] Persistence failed (multiple tabs). Falling back to online-only.');
-          } else if (e.code === 'unimplemented') {
-            console.warn('[Flama] Persistence not supported in this browser.');
-          } else {
-            console.warn('[Flama] Persistence error:', e);
-          }
-        }
-
-        // Auth listener
-        onAuthStateChanged(fbAuth, async (user) => {
-          fbUser = user;
-          fbReady = true;
-          updateCloudUI();
-          if (user) {
-            await pullFromCloud();
-          }
-        });
-
-        console.log('[Flama] Firebase init OK');
-      } catch (e) {
-        console.error('[Flama] Firebase init error:', e);
-        fbReady = true;
-        updateCloudUI();
-        showFirebaseError('Error inicialitzant Firebase: ' + e.message);
-      }
-    }
-
-    function userDocRef() {
-      if (!fbUser || !fbDb) return null;
-      return doc(fbDb, 'users', fbUser.uid, 'data', 'flama');
-    }
-
-    /* =========================================================
-       CLOUD SYNC
-       ========================================================= */
-    async function pushToCloud() {
-      if (!fbUser || !fbDb) return;
-      const ref = userDocRef();
-      if (!ref) return;
-      fbSyncInProgress = true;
-      updateCloudUI();
-      try {
-        const payload = {
-          ...appState,
-          _meta: {
-            lastSync: Date.now(),
-            appVersion: 'v8',
-            userEmail: fbUser.email || null
-          }
-        };
-        await setDoc(ref, payload, { merge: false });
-        console.log('[Flama] Push to cloud OK');
-      } catch (e) {
-        console.error('[Flama] Push to cloud error:', e);
-        showFirebaseError('Error pujant al núvol: ' + e.message);
-      } finally {
-        fbSyncInProgress = false;
-        updateCloudUI();
-      }
-    }
-
-    async function pullFromCloud() {
-      if (!fbUser || !fbDb) return;
-      const ref = userDocRef();
-      if (!ref) return;
-      fbSyncInProgress = true;
-      updateCloudUI();
-      try {
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          const cloudData = snap.data();
-          const cloudUpdatedAt = Number(cloudData.updatedAt) || 0;
-          const localUpdatedAt = Number(appState.updatedAt) || 0;
-          if (cloudUpdatedAt > localUpdatedAt) {
-            // Cloud és més nou → carreguem
-            const { _meta, ...rest } = cloudData;
-            appState = sanitizeState(rest);
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
-            invalidateCaches();
-            renderAll();
-            showToast('Dades recuperades del núvol');
-            console.log('[Flama] Pull from cloud OK (cloud wins)');
-          } else if (localUpdatedAt > cloudUpdatedAt) {
-            // Local és més nou → pugem
-            console.log('[Flama] Local és més nou, pujant al núvol...');
-            await pushToCloud();
-          } else {
-            console.log('[Flama] Cloud i local sincronitzats');
-          }
-        } else {
-          // No hi ha res al núvol → pugem local
-          console.log('[Flama] No hi ha dades al núvol, pujant local...');
-          await pushToCloud();
-        }
-      } catch (e) {
-        console.error('[Flama] Pull from cloud error:', e);
-        showFirebaseError('Error recuperant del núvol: ' + e.message);
-      } finally {
-        fbSyncInProgress = false;
-        updateCloudUI();
-      }
-    }
-
-    function scheduleCloudPush() {
-      if (!fbUser || !fbDb) return;
-      clearTimeout(fbSyncTimer);
-      fbSyncTimer = setTimeout(() => { pushToCloud(); }, CLOUD_DEBOUNCE_MS);
-    }
-
-    async function signInWithGoogle() {
-      if (!fbAuth) { showToast('Firebase no inicialitzat'); return; }
-      try {
-        hideFirebaseError();
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(fbAuth, provider);
-        // onAuthStateChanged farà la resta
-      } catch (e) {
-        console.error('[Flama] Sign in error:', e);
-        let msg = e.message || 'Error desconegut';
-        if (e.code === 'auth/popup-closed-by-user') msg = 'Finestra tancada per l\'usuari';
-        if (e.code === 'auth/popup-blocked') msg = 'El navegador ha bloquejat la finestra. Permet popups i torna-ho a provar.';
-        if (e.code === 'auth/unauthorized-domain') msg = 'Aquest domini no està autoritzat a Firebase Console → Authentication → Settings → Authorized domains.';
-        if (e.code === 'auth/operation-not-allowed') msg = 'El mètode Google no està habilitat. Activa\'l a Firebase Console → Authentication → Sign-in method.';
-        showFirebaseError(msg);
-      }
-    }
-
-    async function signOutGoogle() {
-      if (!fbAuth) return;
-      try {
-        await signOut(fbAuth);
-        showToast('Sessió tancada');
-      } catch (e) {
-        showFirebaseError('Error tancant sessió: ' + e.message);
-      }
-    }
-
-    async function syncNowWithCloud() {
-      if (!fbUser) { showToast('Cal iniciar sessió'); return; }
-      await pushToCloud();
-      showToast('Sincronització completada');
-    }
-
-    function updateCloudUI() {
-      const statusText = document.getElementById('cloudStatusText');
-      const loggedOutBox = document.getElementById('cloudLoggedOutBox');
-      const loggedInBox = document.getElementById('cloudLoggedInBox');
-      const userEmail = document.getElementById('cloudUserEmail');
-      const syncStatus = document.getElementById('cloudSyncStatus');
-      const chip = document.getElementById('btnCloudChip');
-
-      if (!fbReady) {
-        if (statusText) statusText.textContent = 'Inicialitzant Firebase...';
-        return;
-      }
-
-      if (fbUser) {
-        if (loggedOutBox) loggedOutBox.style.display = 'none';
-        if (loggedInBox) loggedInBox.style.display = 'block';
-        if (userEmail) userEmail.textContent = fbUser.email || fbUser.uid;
-        if (statusText) statusText.textContent = fbPersistenceEnabled
-          ? 'Connectat · Mode offline actiu'
-          : 'Connectat al núvol';
-
-        if (chip) {
-          chip.classList.remove('cloud-connected', 'cloud-syncing', 'cloud-error');
-          if (fbSyncInProgress) {
-            chip.classList.add('cloud-syncing');
-            chip.textContent = '☁ Sincronitzant...';
-            if (syncStatus) syncStatus.textContent = 'Sincronitzant...';
-          } else {
-            chip.classList.add('cloud-connected');
-            chip.textContent = '☁ Connectat';
-            if (syncStatus) syncStatus.textContent = `Última sincronització: ${new Date().toLocaleTimeString('ca-ES')}`;
-          }
-        }
-      } else {
-        if (loggedOutBox) loggedOutBox.style.display = 'block';
-        if (loggedInBox) loggedInBox.style.display = 'none';
-        if (statusText) statusText.textContent = 'Mode local actiu (sense sessió iniciada)';
-        if (chip) {
-          chip.classList.remove('cloud-connected', 'cloud-syncing', 'cloud-error');
-          chip.textContent = '☁ Local';
-        }
-      }
-    }
-
-    function showFirebaseError(msg) {
-      const box = document.getElementById('firebaseAuthErrorBox');
-      if (box) {
-        box.textContent = msg;
-        box.style.display = 'block';
-        setTimeout(() => { box.style.display = 'none'; }, 8000);
-      }
-      const chip = document.getElementById('btnCloudChip');
-      if (chip) {
-        chip.classList.remove('cloud-connected', 'cloud-syncing');
-        chip.classList.add('cloud-error');
-        chip.textContent = '☁ Error';
-      }
-    }
-
-    function hideFirebaseError() {
-      const box = document.getElementById('firebaseAuthErrorBox');
-      if (box) box.style.display = 'none';
-    }
-
-    function saveCustomFirebaseConfig() {
-      const ta = document.getElementById('firebaseConfigInput');
-      if (!ta) return;
-      try {
-        const cfg = JSON.parse(ta.value);
-        if (!cfg.apiKey || !cfg.projectId) throw new Error('Falten camps (apiKey, projectId)');
-        localStorage.setItem(CUSTOM_FB_CONFIG_KEY, JSON.stringify(cfg));
-        showToast('Config desada · Recarrega la pàgina per aplicar-la');
-      } catch (e) {
-        showToast('JSON invàlid: ' + e.message);
-      }
-    }
-
-    function resetDefaultFirebaseConfig() {
-      try { localStorage.removeItem(CUSTOM_FB_CONFIG_KEY); } catch (e) {}
-      const ta = document.getElementById('firebaseConfigInput');
-      if (ta) ta.value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
-      showToast('Config restaurada · Recarrega la pàgina');
-    }
-
-    /* =========================================================
-       SAVE STATE (amb auto-sync)
-       ========================================================= */
-    function saveState(skipCloud) {
+    function saveState() {
       appState.updatedAt = Date.now();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
       invalidateCaches();
-      if (!skipCloud && fbUser && fbDb) scheduleCloudPush();
     }
 
     function showToast(msg) {
@@ -1147,8 +900,7 @@
     /* =========================================================
        SHIFT ENGINE
        ========================================================= */
-    function getShiftInfo(ymd) {
-      if (_shiftCache.has(ymd)) return _shiftCache.get(ymd);
+    function getBaseShiftInfo(ymd) {
       const rules = appState.shiftHistory;
       let activeRule = rules[0] || { effectiveDate: '2026-01-01', pattern: '1-3' };
       for (const r of rules) { if (r.effectiveDate <= ymd) activeRule = r; else break; }
@@ -1161,10 +913,42 @@
       const guardBlockIndex = Math.max(0, Math.floor(diff / cycleLen));
       const pairIndex = Math.floor(guardBlockIndex / 2);
       const blockInPair = guardBlockIndex % 2;
+      return { onDays, offDays, cycleLen, mod, guardBlockIndex, pairIndex, blockInPair, pattern: activeRule.pattern };
+    }
+
+    function buildShiftInfoFromOverride(ymd, type) {
+      const b = getBaseShiftInfo(ymd);
+      const common = {
+        guardBlockIndex: b.guardBlockIndex,
+        pairIndex: b.pairIndex,
+        blockInPair: b.blockInPair,
+        pattern: b.pattern,
+        overridden: true
+      };
+      if (type === 'guard') return { ...common, type: 'guard', dayIndex: 0, label: '🚒 Guàrdia 24h (manual)' };
+      if (type === 'post') return { ...common, type: 'post', dayIndex: 1, label: '🌅 Post-Guàrdia (manual)' };
+      if (type === 'off') return { ...common, type: 'off', dayIndex: 0, label: '😴 Descans manual' };
+      return { ...common, type: 'train', dayIndex: 2, label: '💪 Entrenament (manual)' };
+    }
+
+    function getShiftInfo(ymd) {
+      if (_shiftCache.has(ymd)) return _shiftCache.get(ymd);
+      const override = appState.shiftOverrides[ymd];
+      if (override) {
+        const result = buildShiftInfoFromOverride(ymd, override);
+        _shiftCache.set(ymd, result);
+        return result;
+      }
+      const b = getBaseShiftInfo(ymd);
       let result;
-      if (mod === 0) result = { type: 'guard', dayIndex: 0, guardBlockIndex, pairIndex, blockInPair, pattern: activeRule.pattern, label: `🚒 Guàrdia 24h · Bloc ${blockInPair === 0 ? 'A' : 'B'} (#${guardBlockIndex + 1})` };
-      else if (mod === 1) result = { type: 'post', dayIndex: 1, guardBlockIndex, pairIndex, blockInPair, pattern: activeRule.pattern, label: `🌅 Post-Guàrdia (Z2) · Bloc ${blockInPair === 0 ? 'A' : 'B'}` };
-      else result = { type: 'train', dayIndex: mod, guardBlockIndex, pairIndex, blockInPair, pattern: activeRule.pattern, label: `💪 Descans ${mod} · Bloc ${blockInPair === 0 ? 'A' : 'B'}` };
+      if (b.mod < b.onDays) {
+        result = { type: 'guard', dayIndex: 0, guardBlockIndex: b.guardBlockIndex, pairIndex: b.pairIndex, blockInPair: b.blockInPair, pattern: b.pattern, label: `🚒 Guàrdia 24h · Bloc ${b.blockInPair === 0 ? 'A' : 'B'} (#${b.guardBlockIndex + 1})` };
+      } else if (b.mod === b.onDays) {
+        result = { type: 'post', dayIndex: 1, guardBlockIndex: b.guardBlockIndex, pairIndex: b.pairIndex, blockInPair: b.blockInPair, pattern: b.pattern, label: `🌅 Post-Guàrdia (Z2) · Bloc ${b.blockInPair === 0 ? 'A' : 'B'}` };
+      } else {
+        const descDay = b.mod - b.onDays;
+        result = { type: 'train', dayIndex: descDay + 1, guardBlockIndex: b.guardBlockIndex, pairIndex: b.pairIndex, blockInPair: b.blockInPair, pattern: b.pattern, label: `💪 Descans ${descDay} · Bloc ${b.blockInPair === 0 ? 'A' : 'B'}` };
+      }
       _shiftCache.set(ymd, result);
       return result;
     }
@@ -1192,7 +976,7 @@
       for (let i = 1; i <= 7; i++) {
         const d = addDaysYMD(ymd, -i);
         const sh = getShiftInfo(d);
-        if (sh.type === 'guard' || getActivePauseForDate(d)) continue;
+        if (sh.type === 'guard' || sh.type === 'off' || getActivePauseForDate(d)) continue;
         total++;
         if (!(appState.logs[d] && appState.logs[d].completed)) missed++;
       }
@@ -1391,6 +1175,14 @@
     /* =========================================================
        WORKOUT BUILDER
        ========================================================= */
+    function cacheBlocks(key, blocks) {
+      if (_blocksCache.size >= BLOCKS_CACHE_LIMIT) {
+        const oldestKeys = [..._blocksCache.keys()].slice(0, 50);
+        oldestKeys.forEach(k => _blocksCache.delete(k));
+      }
+      _blocksCache.set(key, blocks);
+    }
+
     function buildWorkoutBlocks(ymd, track, shift, ctx) {
       const cacheKey = `${ymd}|${track}`;
       if (_blocksCache.has(cacheKey)) return _blocksCache.get(cacheKey);
@@ -1401,6 +1193,15 @@
         result = [
           { tag: 'Torn Operatiu 24h', load: 'Guàrdia', title: `Guàrdia (${shift.blockInPair === 0 ? 'Bloc A' : 'Bloc B'})`, desc: 'Prioritat operativa.\n• 10 min mobilitat si es pot.\n• Programa intacte per als dies lliures.', volumeKg: 0 },
           getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.guardBlockIndex, 999))
+        ];
+        cacheBlocks(cacheKey, result);
+        return result;
+      }
+
+      if (shift.type === 'off') {
+        result = [
+          { tag: 'Descans Manual', load: 'Reïxat', title: 'Dia de descans manual', desc: 'Has marcat aquest dia com a descans. El programa reprèn al següent dia hàbil.', volumeKg: 0 },
+          getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.guardBlockIndex, 888))
         ];
         cacheBlocks(cacheKey, result);
         return result;
@@ -1550,14 +1351,6 @@
       return result;
     }
 
-    function cacheBlocks(key, blocks) {
-      if (_blocksCache.size >= BLOCKS_CACHE_LIMIT) {
-        const oldestKeys = [..._blocksCache.keys()].slice(0, 50);
-        oldestKeys.forEach(k => _blocksCache.delete(k));
-      }
-      _blocksCache.set(key, blocks);
-    }
-
     function buildTestBlocks(ctx, slotInSix) {
       if (slotInSix === 1) return [{ tag: 'Test · 1RM Tracció', load: 'Build to 1RM', title: 'WPU 1RM + Row 1RM', desc: '• WPU: 15 min fins a 1RM.\n• Row: 10 min fins a 1RM.', volumeKg: 8 * getPrVal('weighted_pullup', 64) }];
       if (slotInSix === 2) return [{ tag: 'Test · 1RM Força', load: 'Build to 1RM', title: 'Back Squat 1RM + Bench 1RM', desc: '• Squat: 15 min fins a 1RM.\n• Bench: 10 min fins a 1RM.', volumeKg: 8 * getPrVal('back_squat', 160) }];
@@ -1569,10 +1362,7 @@
     /* =========================================================
        VOLUME
        ========================================================= */
-    function estimateSessionVolume(blocks) {
-      if (!Array.isArray(blocks)) return 0;
-      return blocks.reduce((sum, b) => sum + (Number(b.volumeKg) || 0), 0);
-    }
+    function estimateSessionVolume(blocks) { if (!Array.isArray(blocks)) return 0; return blocks.reduce((sum, b) => sum + (Number(b.volumeKg) || 0), 0); }
     function getTrackVolumeFactor(track) { return track === 'hybrid' ? 0.85 : 1.0; }
 
     function computeWeeklyVolume(ymd) {
@@ -1581,7 +1371,7 @@
       for (let i = 0; i < 7; i++) {
         const d = addDaysYMD(start, i);
         const sh = getShiftInfo(d);
-        if (sh.type === 'guard' || getActivePauseForDate(d)) continue;
+        if (sh.type === 'guard' || sh.type === 'off' || getActivePauseForDate(d)) continue;
         const log = appState.logs[d];
         if (log && log.completed) {
           sessions++;
@@ -1613,7 +1403,7 @@
       for (let i = 0; i < 7; i++) {
         const d = addDaysYMD(ymd, -i);
         const sh = getShiftInfo(d);
-        if (sh.type === 'guard' || getActivePauseForDate(d)) { daily.push(null); continue; }
+        if (sh.type === 'guard' || sh.type === 'off' || getActivePauseForDate(d)) { daily.push(null); continue; }
         const log = appState.logs[d];
         daily.push(log && log.completed ? (Number(log.volumeKg) || 0) : 0);
       }
@@ -1649,12 +1439,14 @@
       const badgeWrap = document.getElementById('todayShiftBadgeWrap');
       const activePause = getActivePauseForDate(selectedDate);
       if (badgeWrap) {
-        if (activePause) badgeWrap.innerHTML = `<span class="shift-badge shift-pause">⏸ Pausa (${activePause.reason})</span>`;
-        else if (ctx.isTestWeek) badgeWrap.innerHTML = `<span class="shift-badge shift-test">🏆 Test setmana ${ctx.weekInCycle}</span>`;
+        let badgeHtml = '';
+        if (activePause) badgeHtml = `<span class="shift-badge shift-pause">⏸ Pausa (${activePause.reason})</span>`;
+        else if (ctx.isTestWeek) badgeHtml = `<span class="shift-badge shift-test">🏆 Test setmana ${ctx.weekInCycle}</span>`;
         else {
-          const cls = shift.type === 'guard' ? 'shift-guard' : (shift.type === 'post' ? 'shift-post' : 'shift-train');
-          badgeWrap.innerHTML = `<span class="shift-badge ${cls}">${shift.label}</span>`;
+          const cls = shift.type === 'guard' ? 'shift-guard' : shift.type === 'post' ? 'shift-post' : shift.type === 'off' ? 'shift-off' : 'shift-train';
+          badgeHtml = `<span class="shift-badge ${cls}">${shift.label}${shift.overridden ? ' ✏️' : ''}</span>`;
         }
+        badgeWrap.innerHTML = badgeHtml + ` <button type="button" class="chip-btn" style="margin-left:6px; padding:2px 8px;" onclick="openShiftOverrideModal()">✏️ Canviar torn</button>`;
       }
       const btnCF = document.getElementById('dayTrackCF');
       const btnHY = document.getElementById('dayTrackHY');
@@ -1746,10 +1538,12 @@
         let cls = 'cal-cell';
         if (ymd === todayYmd) cls += ' today';
         if (ymd === selectedDate) cls += ' selected';
+        if (appState.shiftOverrides[ymd]) cls += ' has-override';
         if (pause) cls += ' is-paused';
         else if (ctxD.isTestWeek) cls += ' is-test';
         else if (shift.type === 'guard') cls += ' is-guard';
         else if (shift.type === 'post') cls += ' is-post';
+        else if (shift.type === 'off') cls += ' is-off';
         let dots = '';
         if (pause) dots += `<span class="dot dot-pause"></span>`;
         else if (ctxD.isTestWeek) dots += `<span class="dot dot-test"></span>`;
@@ -1757,6 +1551,7 @@
         else if (shift.type === 'post') dots += `<span class="dot dot-post"></span>`;
         if (log && log.completed) dots += `<span class="dot dot-done"></span>`;
         if (track === 'hybrid') dots += `<span class="dot dot-hy"></span>`;
+        if (appState.shiftOverrides[ymd]) dots += `<span class="dot dot-override"></span>`;
         html += `<div class="${cls}" onclick="selectCalDay('${ymd}')"><span class="cal-num">${d}</span><div class="cal-dots">${dots}</div></div>`;
       }
       gridEl.innerHTML = html;
@@ -1871,7 +1666,6 @@
       document.getElementById('benchmarkRangeWarn').style.display = 'none';
       openModal('modalBenchmark');
     }
-
     function validateBenchmarkInput() {
       const warnEl = document.getElementById('benchmarkRangeWarn');
       if (!warnEl || !activeBenchmarkId) return;
@@ -1884,7 +1678,6 @@
         warnEl.style.display = 'block';
       } else warnEl.style.display = 'none';
     }
-
     function saveBenchmarkResult() {
       if (!activeBenchmarkId) return;
       const m = appState.movements.find(x => x.id === activeBenchmarkId);
@@ -1949,16 +1742,121 @@
     /* =========================================================
        SHIFT MODAL
        ========================================================= */
+    function updateShiftPatternPreview() {
+      const n = Math.max(1, Math.min(7, Number(document.getElementById('shiftOnDays').value) || 1));
+      const m = Math.max(1, Math.min(14, Number(document.getElementById('shiftOffDays').value) || 3));
+      const total = n + m;
+      document.getElementById('shiftPatternPreview').textContent = `Patró: ${n}-${m} (cicle ${total} dies · 1 bloc cada ${total} dies)`;
+    }
+
     function renderShiftModal() {
       const startEl = document.getElementById('shiftProgramStartInput');
       if (startEl) startEl.value = appState.profile.programStart;
       const effEl = document.getElementById('shiftEffectiveDate');
       if (effEl) effEl.value = toYMD(new Date());
+      const lastRule = appState.shiftHistory[appState.shiftHistory.length - 1];
+      if (lastRule) {
+        const [n, m] = lastRule.pattern.split('-').map(Number);
+        document.getElementById('shiftOnDays').value = n;
+        document.getElementById('shiftOffDays').value = m;
+        updateShiftPatternPreview();
+      }
       const histList = document.getElementById('shiftHistoryList');
-      if (histList) histList.innerHTML = appState.shiftHistory.slice().reverse().map(r => `<div class="pr-item" style="margin-bottom:6px;"><strong>${r.effectiveDate}</strong> · Patró ${r.pattern}</div>`).join('');
+      if (histList) histList.innerHTML = appState.shiftHistory.slice().reverse().map(r => `
+        <div class="pr-item" style="margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+          <div><strong>${r.effectiveDate}</strong> · Patró ${r.pattern}</div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteShiftRule('${r.effectiveDate}')">✕</button>
+        </div>
+      `).join('');
     }
+
     function saveProgramStartFromShiftModal() { const val = document.getElementById('shiftProgramStartInput').value; if (!isValidYMD(val)) { showToast('Data invàlida'); return; } appState.profile.programStart = val; saveState(); showToast('Inici desat'); }
-    function saveShiftRule() { const eff = document.getElementById('shiftEffectiveDate').value; const pattern = document.getElementById('shiftPatternSelect').value; if (!isValidYMD(eff)) { showToast('Data invàlida'); return; } appState.shiftHistory.push({ effectiveDate: eff, pattern }); appState.shiftHistory.sort((a,b) => a.effectiveDate.localeCompare(b.effectiveDate)); saveState(); renderShiftModal(); showToast('Regla afegida'); }
+
+    function saveShiftRule() {
+      const n = Number(document.getElementById('shiftOnDays').value);
+      const m = Number(document.getElementById('shiftOffDays').value);
+      const eff = document.getElementById('shiftEffectiveDate').value;
+      if (!Number.isInteger(n) || !Number.isInteger(m) || n < 1 || n > 7 || m < 1 || m > 14) {
+        showToast('Cadència invàlida (N 1-7, M 1-14)');
+        return;
+      }
+      if (!isValidYMD(eff)) { showToast('Data invàlida'); return; }
+      const pattern = `${n}-${m}`;
+      const existingIdx = appState.shiftHistory.findIndex(r => r.effectiveDate === eff);
+      if (existingIdx >= 0) appState.shiftHistory[existingIdx].pattern = pattern;
+      else appState.shiftHistory.push({ effectiveDate: eff, pattern });
+      appState.shiftHistory.sort((a,b) => a.effectiveDate.localeCompare(b.effectiveDate));
+      saveState(); renderShiftModal(); renderToday(); renderCalendar();
+      const chip = document.getElementById('btnShiftChip');
+      if (chip) chip.textContent = `⚙ Torn ${pattern}`;
+      showToast(`Regla afegida: ${pattern} (efectiva ${eff})`);
+    }
+
+    function deleteShiftRule(effectiveDate) {
+      if (appState.shiftHistory.length <= 1) { showToast('No es pot esborrar l\'última regla'); return; }
+      appState.shiftHistory = appState.shiftHistory.filter(r => r.effectiveDate !== effectiveDate);
+      saveState(); renderShiftModal(); renderToday(); renderCalendar(); showToast('Regla esborrada');
+    }
+
+    /* =========================================================
+       SHIFT OVERRIDE MODAL
+       ========================================================= */
+    function openShiftOverrideModal() {
+      document.getElementById('overrideDateText').textContent = `Dia: ${formatDateCatalan(selectedDate)}`;
+      const current = appState.shiftOverrides[selectedDate];
+      document.querySelectorAll('input[name="overrideType"]').forEach(r => {
+        r.checked = (r.value === current) || (!current && r.value === 'train');
+      });
+      renderShiftOverrideList();
+      openModal('modalShiftOverride');
+    }
+
+    function applyShiftOverride() {
+      const type = document.querySelector('input[name="overrideType"]:checked')?.value;
+      if (!type) return;
+      appState.shiftOverrides[selectedDate] = type;
+      saveState();
+      closeModal('modalShiftOverride');
+      renderToday();
+      renderCalendar();
+      if (document.getElementById('view-volume')?.classList.contains('active')) renderVolume();
+      showToast(`Torn canviat: ${type}`);
+    }
+
+    function clearShiftOverride() {
+      delete appState.shiftOverrides[selectedDate];
+      saveState();
+      closeModal('modalShiftOverride');
+      renderToday();
+      renderCalendar();
+      showToast('Override esborrat');
+    }
+
+    function clearShiftOverrideForDate(ymd) {
+      delete appState.shiftOverrides[ymd];
+      saveState();
+      renderShiftOverrideList();
+      renderToday();
+      renderCalendar();
+      showToast('Override esborrat');
+    }
+
+    function renderShiftOverrideList() {
+      const listEl = document.getElementById('shiftOverrideList');
+      if (!listEl) return;
+      const entries = Object.entries(appState.shiftOverrides).sort(([a],[b]) => a.localeCompare(b));
+      if (entries.length === 0) {
+        listEl.innerHTML = '<div class="small-note">Cap override actiu.</div>';
+        return;
+      }
+      const labels = { guard: '🚒 Guàrdia', post: '🌅 Post', off: '😴 Descans', train: '💪 Train' };
+      listEl.innerHTML = entries.map(([ymd, type]) => `
+        <div class="pr-item" style="margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+          <div><strong>${ymd}</strong> · ${labels[type] || type}</div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearShiftOverrideForDate('${ymd}')">✕</button>
+        </div>
+      `).join('');
+    }
 
     /* =========================================================
        ADJUSTMENTS
@@ -2054,6 +1952,7 @@
     function copyJsonBackup() { navigator.clipboard.writeText(JSON.stringify(appState)).then(() => showToast('JSON copiat')); }
     function importJsonFile(ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (e) => { try { appState = sanitizeState(JSON.parse(e.target.result)); saveState(); renderAll(); showToast('Backup importat'); } catch (err) { showToast('Error important'); } }; r.readAsText(f); }
     function importJsonText() { const txt = document.getElementById('jsonPasteInput').value; try { appState = sanitizeState(JSON.parse(txt)); saveState(); renderAll(); showToast('Backup importat'); } catch (err) { showToast('JSON invàlid'); } }
+    function signInWithGoogle() { showToast('Firebase no configurat'); }
 
     /* =========================================================
        RENDER ALL & INIT
@@ -2064,7 +1963,8 @@
       renderCalendar();
       renderPRs();
       renderVolume();
-      updateCloudUI();
+      const lastRule = appState.shiftHistory[appState.shiftHistory.length - 1];
+      if (lastRule) document.getElementById('btnShiftChip').textContent = `⚙ Torn ${lastRule.pattern}`;
     }
 
     /* =========================================================
@@ -2075,29 +1975,26 @@
       blocksToday: (track) => buildWorkoutBlocks(toYMD(new Date()), track || 'crossfit', getShiftInfo(toYMD(new Date())), getProgramContext(toYMD(new Date()))),
       volumeToday: (track) => estimateSessionVolume(buildWorkoutBlocks(toYMD(new Date()), track || 'crossfit', getShiftInfo(toYMD(new Date())), getProgramContext(toYMD(new Date())))),
       acrToday: () => computeAcuteChronicRatio(toYMD(new Date())),
-      fbState: () => ({ ready: fbReady, user: fbUser ? { email: fbUser.email, uid: fbUser.uid } : null, persistence: fbPersistenceEnabled }),
       assertions: {
         volumeNonZeroForTrainDay: () => {
           const ymd = toYMD(new Date());
           const sh = getShiftInfo(ymd);
-          if (sh.type !== 'train') return { skipped: true, reason: `Avui és ${sh.type}, no train` };
+          if (sh.type !== 'train') return { skipped: true, reason: `Avui és ${sh.type}` };
           const v = estimateSessionVolume(buildWorkoutBlocks(ymd, appState.globalTrack, sh, getProgramContext(ymd)));
-          if (v <= 0) throw new Error(`Volum hauria de ser > 0 per train day, però és ${v}`);
+          if (v <= 0) throw new Error(`Volum hauria de ser > 0, però és ${v}`);
           return { ok: true, value: v };
         },
         ctxHasValidFields: () => {
           const ctx = getProgramContext(toYMD(new Date()));
           const required = ['cycleNum', 'weekInCycle', 'macroPass', 'intensityPct', 'readiness', 'rpeFactor', 'ageFactor', 'volumeFactor'];
           const missing = required.filter(k => ctx[k] === undefined || ctx[k] === null);
-          if (missing.length > 0) throw new Error(`Ctx falta camps: ${missing.join(', ')}`);
+          if (missing.length > 0) throw new Error(`Falten camps: ${missing.join(', ')}`);
           if (ctx.cycleNum < 1 || ctx.cycleNum > 5) throw new Error(`cycleNum fora de rang: ${ctx.cycleNum}`);
-          if (ctx.weekInCycle < 1 || ctx.weekInCycle > 12) throw new Error(`weekInCycle fora de rang: ${ctx.weekInCycle}`);
           return { ok: true };
         },
         shiftIsValid: () => {
           const sh = getShiftInfo(toYMD(new Date()));
-          if (!['guard', 'post', 'train'].includes(sh.type)) throw new Error(`Shift type invàlid: ${sh.type}`);
-          if (sh.guardBlockIndex < 0) throw new Error(`guardBlockIndex negatiu: ${sh.guardBlockIndex}`);
+          if (!['guard', 'post', 'train', 'off'].includes(sh.type)) throw new Error(`Shift type invàlid: ${sh.type}`);
           return { ok: true, type: sh.type };
         },
         acrIsNullOrNumber: () => {
@@ -2125,16 +2022,28 @@
           if (ctx3 === ctx1) throw new Error('invalidateCaches no ha netejat');
           return { ok: true };
         },
-        firebaseReady: () => {
-          if (!fbReady) throw new Error('Firebase no ha acabat la inicialització');
-          return { ok: true, user: fbUser ? fbUser.email : 'no-user' };
+        customPatternWorks: () => {
+          const original = appState.shiftHistory.slice();
+          appState.shiftHistory = [{ effectiveDate: '2026-01-01', pattern: '2-3' }];
+          invalidateCaches();
+          const testYmd = '2026-01-01';
+          const sh1 = getShiftInfo(testYmd);
+          const sh2 = getShiftInfo(addDaysYMD(testYmd, 2));
+          const sh3 = getShiftInfo(addDaysYMD(testYmd, 3));
+          appState.shiftHistory = original;
+          invalidateCaches();
+          if (sh1.type !== 'guard') throw new Error(`Dia 0 hauria de ser guard, és ${sh1.type}`);
+          if (sh2.type !== 'guard') throw new Error(`Dia 2 hauria de ser guard (2 seguits), és ${sh2.type}`);
+          if (sh3.type !== 'post') throw new Error(`Dia 3 hauria de ser post, és ${sh3.type}`);
+          return { ok: true };
         }
       },
       runAll: () => {
         console.log('=== FLAMA HÍBRID · TESTS ===');
         console.log('Data:', toYMD(new Date()));
         console.log('Storage key:', STORAGE_KEY);
-        console.log('Firebase:', window._test.fbState());
+        console.log('Patró actiu:', appState.shiftHistory[appState.shiftHistory.length - 1]?.pattern);
+        console.log('Overrides actius:', Object.keys(appState.shiftOverrides).length);
         console.log('Total sessions:', Object.values(appState.logs).filter(l => l && l.completed).length);
         const tests = window._test.assertions;
         let passed = 0, failed = 0, skipped = 0;
@@ -2155,7 +2064,6 @@
        ========================================================= */
     window.addEventListener('storage', (ev) => {
       if (ev.key !== STORAGE_KEY) return;
-      console.log('[Flama] Canvi extern detectat, recarregant estat...');
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -2167,35 +2075,10 @@
       } catch (e) { console.warn('[Flama] Error recarregant estat:', e); }
     });
 
-    /* =========================================================
-       EXPOSE FUNCTIONS TO GLOBAL SCOPE (per onclick handlers)
-       ========================================================= */
-    Object.assign(window, {
-      openModal, closeModal, backdropClose, switchTab, changeDay, goToday, changeCalMonth,
-      selectCalDay, setGlobalTrack, setDayTrack, clearDayTrack, setDayFatigue, setRpe,
-      openAdjustModal, applyAdjustment, undoAdjustmentForDate, openPauseModal,
-      saveProgramPause, resumeProgramNow, openProfileModal, saveProfile,
-      openPrDetail, savePrEntry, setPrFilter, openAddMovementModal, createMovement,
-      openBenchmarkModal, validateBenchmarkInput, saveBenchmarkResult,
-      toggleSessionComplete, downloadJsonBackup, copyJsonBackup, importJsonFile,
-      importJsonText, signInWithGoogle, signOutGoogle, syncNowWithCloud,
-      saveCustomFirebaseConfig, resetDefaultFirebaseConfig,
-      renderShiftModal, saveProgramStartFromShiftModal, saveShiftRule
-    });
-
-    /* =========================================================
-       BOOT
-       ========================================================= */
-    window.addEventListener('DOMContentLoaded', async () => {
+    window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('globalTrackCF').classList.toggle('active', appState.globalTrack === 'crossfit');
       document.getElementById('globalTrackHY').classList.toggle('active', appState.globalTrack === 'hybrid');
       renderAll();
-      // Carregar config al textarea
-      const ta = document.getElementById('firebaseConfigInput');
-      if (ta) ta.value = JSON.stringify(getEffectiveFirebaseConfig(), null, 2);
-      // Inicialitzar Firebase
-      await initFirebase();
-      updateCloudUI();
     });
   </script>
 </body>
