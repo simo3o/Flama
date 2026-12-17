@@ -516,8 +516,8 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
 
   if (shift.type === 'guard') {
     result = [
-      { tag: 'Torn Operatiu 24h', load: 'Guàrdia', title: `Guàrdia (${shift.blockInPair === 0 ? 'Bloc A' : 'Bloc B'})`, desc: 'Prioritat operativa.\n• 10 min mobilitat si es pot.\n• Programa intacte per als dies lliures.', volumeKg: 0 },
-      getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.guardBlockIndex, 999))
+      getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.guardBlockIndex, 999)),
+      { tag: 'Torn Operatiu 24h', load: 'Guàrdia', title: `Guàrdia (${shift.blockInPair === 0 ? 'Bloc A' : 'Bloc B'})`, desc: 'Prioritat operativa.\n• 10 min mobilitat si es pot.\n• Programa intacte per als dies lliures.', volumeKg: 0 }
     ];
     cacheBlocks(cacheKey, result);
     return result;
@@ -525,8 +525,8 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
 
   if (shift.type === 'off') {
     result = [
-      { tag: 'Descans Manual', load: 'Reïxat', title: 'Dia de descans manual', desc: 'Has marcat aquest dia com a descans. El programa reprèn al següent dia hàbil.', volumeKg: 0 },
-      getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.guardBlockIndex, 888))
+      getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.guardBlockIndex, 888)),
+      { tag: 'Descans Manual', load: 'Reïxat', title: 'Dia de descans manual', desc: 'Has marcat aquest dia com a descans. El programa reprèn al següent dia hàbil.', volumeKg: 0 }
     ];
     cacheBlocks(cacheKey, result);
     return result;
@@ -548,11 +548,11 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
     const fatigue = appState.fatigue[ymd] || 'normal';
     const isHard = fatigue === 'hard';
     const z2 = getZone2Block(hashSeed(ctx.weekIndex, shift.blockInPair, 99), track, isHard, ctx);
-    if (isHard) { result = [z2, getPrehabBlock(ctx, hashSeed(ctx.weekIndex, 1))]; cacheBlocks(cacheKey, result); return result; }
+    if (isHard) { result = [getPrehabBlock(ctx, hashSeed(ctx.weekIndex, 1)), z2]; cacheBlocks(cacheKey, result); return result; }
     const postSupport = shift.blockInPair === 0
       ? { tag: 'Post-Guàrdia · Suport Gimnàstic', load: '3-4 Rondes NFT', title: 'Control Escapular', desc: '• 3-4 rondes (descans 60-90s):\n  - 5-8 Strict Pull-Ups\n  - 20s Ring Support + 20s HS Hold\n  - 10 Cossack Squats lents', volumeKg: 0 }
       : { tag: 'Post-Guàrdia · Mobilitat i Carries', load: '3 Rondes NFT', title: 'Descompressió Unilateral', desc: '• 3 rondes:\n  - 2 TGU per costat (16 kg)\n  - 40m Suitcase Carry\n  - 45s Hollow Hold', volumeKg: 0 };
-    result = [z2, postSupport, getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.blockInPair))];
+    result = [getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.blockInPair)), z2, postSupport];
     cacheBlocks(cacheKey, result);
     return result;
   }
@@ -578,7 +578,7 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
 
   if (ctx.isTestWeek && slotInSix !== null) {
     const testBlocks = buildTestBlocks(ctx, slotInSix);
-    if (testBlocks) { result = [...testBlocks, getPrehabBlock(ctx, baseSeed)]; cacheBlocks(cacheKey, result); return result; }
+    if (testBlocks) { result = [getPrehabBlock(ctx, baseSeed), ...testBlocks]; cacheBlocks(cacheKey, result); return result; }
   }
 
   if (slotInSix === 1) {
@@ -595,7 +595,7 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
     const metconVol = metconVolume(metconType, scaled.duration);
     const metconBlockCF = { tag: `Metcon · ${metconType}`, load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined, volumeKg: metconVol };
     const metconBlockHY = { tag: 'Metcon Híbrid · Potència', load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: 'Intervals Híbrids', desc: `4x AMRAP ${Math.max(3, Math.round(scaled.duration/3))} min:\n• 250m SkiErg fort\n• 12 Box Jump Overs\n• 10 DB Thrusters (2x${dbPairKg} kg)`, volumeKg: metconVol };
-    result = [pullBlocks[0], pullBlocks[1], track === 'hybrid' ? metconBlockHY : metconBlockCF, getPrehabBlock(ctx, baseSeed)];
+    result = [getPrehabBlock(ctx, baseSeed), pullBlocks[0], pullBlocks[1], track === 'hybrid' ? metconBlockHY : metconBlockCF];
     cacheBlocks(cacheKey, result);
     return result;
   }
@@ -612,8 +612,7 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
       { tag: 'Strength Set · Cadena Posterior', load: '3-4 Rondes NFT', title: `Accessori: ${accChoice}`, desc: `• ${accChoice}: 3x10-12\n• RDL: 8 reps (~${round25(dlKg*0.55)} kg)\n• DB Bench Press: 10 (${dbSingleKg} kg)\n• Alternating Lunges: 16`, volumeKg: 3 * 8 * round25(dlKg*0.55) + 3 * 10 * dbSingleKg }
     ];
     if (track === 'hybrid') blocks.push({ tag: 'Transferència Híbrida · Z2', load: '20-25 min · Z2', title: 'Carrera o BikeErg Suau', desc: `• 20-25 min continus en Z2 (${getRunTargetText(ctx, 'ritme controlat')}).`, volumeKg: 0 });
-    blocks.push(getPrehabBlock(ctx, baseSeed + 2));
-    result = blocks;
+    result = [getPrehabBlock(ctx, baseSeed + 2), ...blocks];
     cacheBlocks(cacheKey, result);
     return result;
   }
@@ -627,9 +626,9 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
       const metconVol = metconVolume(metconType, scaled.duration);
       const dlVol = strengthVolume(dlReps, dlKg);
       result = [
+        getPrehabBlock(ctx, baseSeed + 3),
         { tag: `Bloc B · Força i Tirada (${effPct}%)`, load: `DL ~${dlKg} kg`, title: 'Deadlift + Push Press o KB Clean & Press', desc: `• Deadlift: ${dlReps} (~${dlKg} kg) — sense touch & go.\n• Complement: 4x6 Push Press (~${round25(spKg*1.15)} kg).`, volumeKg: dlVol },
-        { tag: 'Metcon Híbrid', load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined, volumeKg: metconVol },
-        getPrehabBlock(ctx, baseSeed + 3)
+        { tag: 'Metcon Híbrid', load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined, volumeKg: metconVol }
       ];
       cacheBlocks(cacheKey, result);
       return result;
@@ -644,9 +643,9 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
     const olyVol = olyVolume(olyScheme.format, olyRef);
     const dlVol = strengthVolume(dlReps, dlKg);
     result = [
+      getPrehabBlock(ctx, baseSeed + 4),
       { tag: `Bloc B · Oly i Tirada (${effPct}%)`, load: `Oly ~${olyRef} kg · DL ~${dlKg} kg`, title: `${olyName} + Deadlift`, desc: `• ${olyName}: ${olyScheme.format} (~${olyRef} kg).\n• Deadlift: ${dlReps} (~${dlKg} kg) — sense touch & go.\n• Nota: ${olyScheme.note}`, volumeKg: olyVol + dlVol },
-      { tag: 'Metcon Mitjà', load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined, volumeKg: metconVol },
-      getPrehabBlock(ctx, baseSeed + 4)
+      { tag: 'Metcon Mitjà', load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined, volumeKg: metconVol }
     ];
     cacheBlocks(cacheKey, result);
     return result;
@@ -671,7 +670,7 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
   const z2Match = z2Finish.load.match(/(\d+)/);
   z2Finish.load = `${Math.max(20, Math.round(parseInt(z2Match ? z2Match[1] : 40, 10) * 0.75))} min · Z2 Final`;
   z2Finish.title = 'Tancament Aeròbic Z2';
-  result = [pickFrom(engineOrLong, baseSeed), gymBlock, z2Finish, getPrehabBlock(ctx, baseSeed + 5)];
+  result = [getPrehabBlock(ctx, baseSeed + 5), pickFrom(engineOrLong, baseSeed), gymBlock, z2Finish];
   cacheBlocks(cacheKey, result);
   return result;
 }
@@ -807,13 +806,19 @@ function renderToday() {
     }
   }
   const rpePanel = document.getElementById('rpePanel');
-  const rpeRow = document.getElementById('rpeRow');
-  if (rpePanel && rpeRow) {
+  const rpeSlider = document.getElementById('rpeSlider');
+  if (rpePanel && rpeSlider) {
     const showRpe = shift.type === 'train' || shift.type === 'post';
     rpePanel.style.display = showRpe ? 'block' : 'none';
     if (showRpe) {
       const cur = appState.rpe[selectedDate];
-      rpeRow.innerHTML = [1,2,3,4,5,6,7,8,9,10].map(n => `<button type="button" class="rpe-btn ${cur === n ? 'active' : ''}" onclick="setRpe(${n})">${n}</button>`).join('');
+      if (cur) {
+        rpeSlider.value = cur;
+        updateRpeDisplay(cur);
+      } else {
+        rpeSlider.value = 5;
+        updateRpeDisplay(null);
+      }
     }
   }
   const undoWrap = document.getElementById('undoAdjustWrap');
@@ -827,7 +832,61 @@ function renderToday() {
     else { btnComplete.className = 'btn btn-success btn-block'; btnComplete.textContent = '✓ Marcar sessió completada'; }
   }
 }
-function setRpe(val) { appState.rpe[selectedDate] = val; saveState(); renderToday(); showToast(`RPE ${val}`); }
+function getRpeInfo(val) {
+  const v = Number(val);
+  if (v <= 3) return { label: 'Molt fàcil', color: '#2E7D32', zone: 'recuperació' };
+  if (v <= 5) return { label: 'Fàcil', color: '#558B2F', zone: 'còmode' };
+  if (v <= 7) return { label: 'Moderat', color: '#F9A825', zone: 'treball real' };
+  if (v <= 8) return { label: 'Dur', color: '#EF6C00', zone: 'límit' };
+  if (v <= 9) return { label: 'Molt dur', color: '#D84315', zone: 'màxim' };
+  return { label: 'Màxim', color: '#B71C1C', zone: 'fallada' };
+}
+
+function updateRpeDisplay(val) {
+  const valueEl = document.getElementById('rpeValue');
+  const labelEl = document.getElementById('rpeLabel');
+  const sliderEl = document.getElementById('rpeSlider');
+  if (!valueEl || !labelEl || !sliderEl) return;
+
+  if (val === null || val === undefined || val === '') {
+    valueEl.textContent = '—';
+    valueEl.style.color = 'var(--md-sys-color-on-surface-variant)';
+    labelEl.textContent = 'Arrossega per seleccionar';
+    labelEl.style.color = 'var(--md-sys-color-on-surface-variant)';
+    sliderEl.style.accentColor = 'var(--md-sys-color-primary)';
+    return;
+  }
+
+  const info = getRpeInfo(val);
+  valueEl.textContent = String(val);
+  valueEl.style.color = info.color;
+  labelEl.textContent = `${info.label} · ${info.zone}`;
+  labelEl.style.color = info.color;
+  sliderEl.style.accentColor = info.color;
+}
+
+function onRpeSliderChange(val) {
+  // Només actualitza la UI mentre s'arrossega (no desa)
+  updateRpeDisplay(val);
+}
+
+function onRpeSliderCommit(val) {
+  // Desa quan l'usuari deixa anar el slider
+  const num = Number(val);
+  appState.rpe[selectedDate] = num;
+  saveState();
+  updateRpeDisplay(num);
+  showToast(`RPE ${num} registrat`);
+}
+
+function setRpe(val) {
+  // Es manté per retrocompatibilitat (si algun lloc la crida)
+  const num = Number(val);
+  appState.rpe[selectedDate] = num;
+  saveState();
+  renderToday();
+  showToast(`RPE ${num} registrat`);
+}
 
 /* =========================================================
    RENDERING: CALENDAR
