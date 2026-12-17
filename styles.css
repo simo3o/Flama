@@ -355,20 +355,6 @@ textarea.form-control { height: auto; min-height: 60px; line-height: 1.45; }
 .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
 .small-note { font-size: 0.76rem; color: var(--md-sys-color-on-surface-variant); }
 .divider { height: 1px; background: var(--md-sys-color-outline-variant); margin: 12px 0; }
-.rpe-btn {
-  border: 1px solid var(--md-sys-color-outline-variant);
-  background: var(--md-sys-color-surface);
-  color: var(--md-sys-color-on-surface);
-  border-radius: var(--radius-md);
-  padding: 6px 0; font-size: 0.78rem; font-weight: 700;
-  cursor: pointer; flex: 1; min-width: 32px; height: auto;
-}
-.rpe-btn.active {
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-  border-color: var(--md-sys-color-primary);
-}
-.rpe-row { display: flex; gap: 4px; margin-top: 6px; }
 .vol-bar { display: flex; gap: 3px; align-items: flex-end; height: 40px; margin-top: 6px; }
 .vol-bar-col { flex: 1; background: var(--md-sys-color-primary); border-radius: 3px 3px 0 0; min-height: 3px; }
 .vol-bar-col.empty { background: var(--md-sys-color-surface-container-highest); }
@@ -384,7 +370,8 @@ textarea.form-control { height: auto; min-height: 60px; line-height: 1.45; }
   background: var(--md-sys-color-surface-container);
   font-size: 0.78rem; font-family: monospace;
 }
-/* ===== RPE SLIDER ===== */
+
+/* ===== RPE SLIDER (NOU) ===== */
 #rpeSlider {
   -webkit-appearance: none;
   appearance: none;
@@ -397,7 +384,6 @@ textarea.form-control { height: auto; min-height: 60px; line-height: 1.45; }
   cursor: pointer;
   accent-color: var(--md-sys-color-primary);
 }
-
 #rpeSlider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
@@ -410,11 +396,9 @@ textarea.form-control { height: auto; min-height: 60px; line-height: 1.45; }
   box-shadow: 0 2px 4px rgba(0,0,0,0.25);
   transition: transform 0.1s;
 }
-
 #rpeSlider::-webkit-slider-thumb:active {
   transform: scale(1.15);
 }
-
 #rpeSlider::-moz-range-thumb {
   width: 24px;
   height: 24px;
@@ -425,11 +409,9 @@ textarea.form-control { height: auto; min-height: 60px; line-height: 1.45; }
   box-shadow: 0 2px 4px rgba(0,0,0,0.25);
   transition: transform 0.1s;
 }
-
 #rpeSlider::-moz-range-thumb:active {
   transform: scale(1.15);
 }
-
 #rpeSlider::-moz-range-track {
   height: 8px;
   border-radius: 999px;
