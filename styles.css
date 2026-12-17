@@ -384,3 +384,54 @@ textarea.form-control { height: auto; min-height: 60px; line-height: 1.45; }
   background: var(--md-sys-color-surface-container);
   font-size: 0.78rem; font-family: monospace;
 }
+/* ===== RPE SLIDER ===== */
+#rpeSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface-container-highest);
+  outline: none;
+  margin: 8px 0;
+  cursor: pointer;
+  accent-color: var(--md-sys-color-primary);
+}
+
+#rpeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+  cursor: pointer;
+  border: 3px solid var(--md-sys-color-surface);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  transition: transform 0.1s;
+}
+
+#rpeSlider::-webkit-slider-thumb:active {
+  transform: scale(1.15);
+}
+
+#rpeSlider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+  cursor: pointer;
+  border: 3px solid var(--md-sys-color-surface);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  transition: transform 0.1s;
+}
+
+#rpeSlider::-moz-range-thumb:active {
+  transform: scale(1.15);
+}
+
+#rpeSlider::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface-container-highest);
+}
