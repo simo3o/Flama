@@ -12,20 +12,6 @@ const BENCHMARK_RANGES = {
   benchmark_murph:  { min: 1200, max: 5400, unit: 'sec' }
 };
 
-/* =========================================================
-   FIREBASE CONFIG
-   ========================================================= */
-const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyCZebdg0v4fRLEr93PmlswXUWQo7ZhZJPw",
-  authDomain: "flama-7f1f2.firebaseapp.com",
-  projectId: "flama-7f1f2",
-  storageBucket: "flama-7f1f2.firebasestorage.app",
-  messagingSenderId: "159018077686",
-  appId: "1:159018077686:web:c953c31b5bcc37c5bc0bd7",
-  measurementId: "G-LR7TY0J8V1"
-};
-const FIREBASE_CONFIG_KEY = 'flama_firebase_config';
-
 const DEFAULT_MOVEMENTS = [
   { id: 'deadlift', name: 'Deadlift (Pes Mort)', category: 'Força', unit: 'kg', value: 200, stdRatio: 2.35, history: [{ date: '2026-01-10', value: 200 }] },
   { id: 'back_squat', name: 'Back Squat', category: 'Força', unit: 'kg', value: 160, stdRatio: 1.95, history: [{ date: '2026-01-10', value: 160 }] },
@@ -174,6 +160,8 @@ function sanitizeState(raw) {
     shiftHistory: [{ effectiveDate: '2026-01-01', pattern: '1-3' }],
     shiftOverrides: {},
     logs: {}, fatigue: {}, dayTracks: {}, adjustments: {}, pauses: [], rpe: {},
+    trainingLoad: { sessions: {} }, wellness: {}, readiness: { daily: {}, baseline: {}, lastSync: null },
+    adaptation: { enabled: false, mode: 'rules', autoMinorChanges: false, requireApprovalForMajor: true, pending: {}, history: {}, weeklyReviews: {}, algorithmVersion: 1, dailyFactor: {}, settings: { mode: 'recommendations', autoMinorChanges: false, requireApprovalForMajor: true } },
     movements: JSON.parse(JSON.stringify(DEFAULT_MOVEMENTS))
   };
   if (!raw || typeof raw !== 'object') return base;
@@ -203,12 +191,21 @@ function sanitizeState(raw) {
       if (!isValidYMD(k)) continue;
       const l = raw.logs[k];
       if (l && typeof l === 'object') {
-        base.logs[k] = {
+        const cleanLog = {
           completed: !!l.completed,
           notes: typeof l.notes === 'string' ? l.notes : '',
           volumeKg: Number.isFinite(Number(l.volumeKg)) ? Number(l.volumeKg) : 0,
           track: (l.track === 'hybrid' || l.track === 'crossfit') ? l.track : undefined
         };
+        const durationMin = Number(l.durationMin);
+        const sessionRpe = Number(l.sessionRpe);
+        const hrAverage = Number(l.hrAverage);
+        const hrMax = Number(l.hrMax);
+        if (Number.isFinite(durationMin) && durationMin >= 1 && durationMin <= 1440) cleanLog.durationMin = durationMin;
+        if (Number.isFinite(sessionRpe) && sessionRpe >= 1 && sessionRpe <= 10) cleanLog.sessionRpe = sessionRpe;
+        if (Number.isFinite(hrAverage) && hrAverage >= 30 && hrAverage <= 250) cleanLog.hrAverage = hrAverage;
+        if (Number.isFinite(hrMax) && hrMax >= 30 && hrMax <= 260) cleanLog.hrMax = hrMax;
+        base.logs[k] = cleanLog;
       }
     }
   }
@@ -223,6 +220,56 @@ function sanitizeState(raw) {
   }
   if (raw.pauses && Array.isArray(raw.pauses)) base.pauses = raw.pauses.filter(p => p && isValidYMD(p.startDate) && isValidYMD(p.resumeDate)).map(p => ({ startDate: p.startDate, resumeDate: p.resumeDate, reason: typeof p.reason === 'string' ? p.reason : 'Altres', strategy: p.strategy === 'calendar' ? 'calendar' : 'shift' }));
   if (raw.rpe && typeof raw.rpe === 'object') for (const k of Object.keys(raw.rpe)) { if (isValidYMD(k)) { const v = Number(raw.rpe[k]); if (Number.isFinite(v) && v>=1 && v<=10) base.rpe[k] = v; } }
+  // Model de càrrega i recuperació: camps nous opcionals i compatibles amb backups antics.
+  for (const [date, log] of Object.entries(base.logs)) {
+    if (!log.completed || !log.durationMin || !log.sessionRpe) continue;
+    const id = `session-${date}`;
+    base.trainingLoad.sessions[id] = {
+      id, date, durationMin: log.durationMin, sessionRpe: log.sessionRpe,
+      srpe: log.durationMin * log.sessionRpe,
+      hr: (log.hrAverage || log.hrMax) ? { average: log.hrAverage || null, max: log.hrMax || null, source: 'manual', quality: 'user-entered' } : null,
+      externalVolumeKg: log.volumeKg || 0, track: log.track || base.globalTrack,
+      sessionType: 'training', source: 'manual', updatedAt: Date.now()
+    };
+  }
+  if (raw.trainingLoad && raw.trainingLoad.sessions && typeof raw.trainingLoad.sessions === 'object') {
+    for (const [id, session] of Object.entries(raw.trainingLoad.sessions)) {
+      if (!session || !isValidYMD(session.date)) continue;
+      const durationMin = Number(session.durationMin), sessionRpe = Number(session.sessionRpe);
+      if (!Number.isFinite(durationMin) || durationMin < 1 || durationMin > 1440 || !Number.isFinite(sessionRpe) || sessionRpe < 1 || sessionRpe > 10) continue;
+      const hr = session.hr && typeof session.hr === 'object' ? session.hr : null;
+      const avg = hr ? Number(hr.average) : NaN, max = hr ? Number(hr.max) : NaN;
+      base.trainingLoad.sessions[String(id)] = {
+        id: String(id), date: session.date, durationMin, sessionRpe, srpe: durationMin * sessionRpe,
+        hr: hr ? { average: Number.isFinite(avg) && avg >= 30 && avg <= 250 ? avg : null, max: Number.isFinite(max) && max >= 30 && max <= 260 ? max : null, source: typeof hr.source === 'string' ? hr.source : 'unknown', quality: typeof hr.quality === 'string' ? hr.quality : 'unknown' } : null,
+        externalVolumeKg: Number.isFinite(Number(session.externalVolumeKg)) ? Number(session.externalVolumeKg) : 0,
+        track: session.track === 'hybrid' ? 'hybrid' : 'crossfit',
+        sessionType: typeof session.sessionType === 'string' ? session.sessionType : 'training',
+        source: typeof session.source === 'string' ? session.source : 'manual', updatedAt: Number(session.updatedAt) || Date.now()
+      };
+    }
+  }
+  if (raw.wellness && typeof raw.wellness === 'object') for (const [date, w] of Object.entries(raw.wellness)) {
+    if (!isValidYMD(date) || !w || typeof w !== 'object') continue;
+    const clean = {};
+    for (const key of ['fatigue','soreness','stress','motivation','sleepQuality','energy']) { const v = Number(w[key]); if (Number.isInteger(v) && v >= 1 && v <= 5) clean[key] = v; }
+    const sleepHours = Number(w.sleepHours); if (Number.isFinite(sleepHours) && sleepHours >= 0 && sleepHours <= 24) clean.sleepHours = sleepHours;
+    if (typeof w.illness === 'boolean') clean.illness = w.illness;
+    if (Object.keys(clean).length) base.wellness[date] = clean;
+  }
+  if (raw.readiness && typeof raw.readiness === 'object') {
+    base.readiness.lastSync = typeof raw.readiness.lastSync === 'string' ? raw.readiness.lastSync : null;
+    for (const key of ['daily','baseline']) if (raw.readiness[key] && typeof raw.readiness[key] === 'object') base.readiness[key] = raw.readiness[key];
+  }
+  if (raw.adaptation && typeof raw.adaptation === 'object') {
+    base.adaptation.enabled = raw.adaptation.enabled === true;
+    base.adaptation.mode = raw.adaptation.mode === 'recommendations' ? 'recommendations' : 'rules';
+    base.adaptation.autoMinorChanges = raw.adaptation.autoMinorChanges === true;
+    base.adaptation.requireApprovalForMajor = raw.adaptation.requireApprovalForMajor !== false;
+    base.adaptation.algorithmVersion = Number(raw.adaptation.algorithmVersion) || 1;
+    for (const key of ['pending','history','weeklyReviews','settings']) if (raw.adaptation[key] && typeof raw.adaptation[key] === 'object') base.adaptation[key] = raw.adaptation[key];
+    if (raw.adaptation.dailyFactor && typeof raw.adaptation.dailyFactor === 'object') for (const [date, factor] of Object.entries(raw.adaptation.dailyFactor)) { const n=Number(factor); if (isValidYMD(date) && Number.isFinite(n) && n >= 0.75 && n <= 1.05) base.adaptation.dailyFactor[date]=n; }
+  }
   if (Array.isArray(raw.movements) && raw.movements.length > 0) {
     const cleanMovs = raw.movements.map(sanitizeMovement).filter(Boolean);
     if (cleanMovs.length > 0) base.movements = cleanMovs;
@@ -239,11 +286,10 @@ let currentPrFilter = 'all';
 let activePrModalId = null;
 let activeBenchmarkId = null;
 
-function saveState(skipCloud) {
+function saveState() {
   appState.updatedAt = Date.now();
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
   invalidateCaches();
-  if (!skipCloud && fbUser) scheduleCloudSync();
 }
 function showToast(msg) {
   const el = document.getElementById('toastMsg');
@@ -252,171 +298,6 @@ function showToast(msg) {
   el.style.display = 'block';
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
-}
-
-/* =========================================================
-   FIREBASE
-   ========================================================= */
-let fbApp = null;
-let fbAuth = null;
-let fbDb = null;
-let fbUser = null;
-let fbUserDocRef = null;
-let _cloudSyncTimer = null;
-
-function loadCustomFirebaseConfig() {
-  try {
-    const raw = localStorage.getItem(FIREBASE_CONFIG_KEY);
-    if (!raw) return null;
-    const cfg = JSON.parse(raw);
-    if (cfg && cfg.apiKey && cfg.projectId) return cfg;
-  } catch (e) {}
-  return null;
-}
-
-function saveCustomFirebaseConfig() {
-  const ta = document.getElementById('firebaseConfigInput');
-  if (!ta) return;
-  try {
-    const cfg = JSON.parse(ta.value);
-    if (!cfg.apiKey || !cfg.projectId) { showToast('Config invàlida: cal apiKey i projectId'); return; }
-    localStorage.setItem(FIREBASE_CONFIG_KEY, JSON.stringify(cfg));
-    showToast('Config desada. Recarrega la pàgina per aplicar-la.');
-  } catch (e) {
-    showToast('JSON invàlid');
-  }
-}
-
-function resetDefaultFirebaseConfig() {
-  const ta = document.getElementById('firebaseConfigInput');
-  if (ta) ta.value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
-  localStorage.removeItem(FIREBASE_CONFIG_KEY);
-  showToast('Config restaurada. Recarrega la pàgina.');
-}
-
-function initFirebase() {
-  if (!window._fb) { console.warn('[FB] SDK no carregat'); return; }
-  try {
-    const cfg = loadCustomFirebaseConfig() || DEFAULT_FIREBASE_CONFIG;
-    fbApp = window._fb.initializeApp(cfg);
-    fbAuth = window._fb.getAuth(fbApp);
-    fbDb = window._fb.getFirestore(fbApp);
-    window._fb.onAuthStateChanged(fbAuth, (user) => {
-      fbUser = user;
-      updateCloudUI();
-      if (user) {
-        fbUserDocRef = window._fb.doc(fbDb, 'users', user.uid);
-        pullFromCloud();
-      } else {
-        fbUserDocRef = null;
-      }
-    });
-  } catch (e) {
-    console.error('[FB] Error inicialitzant:', e);
-  }
-}
-
-function updateCloudUI() {
-  const loggedOut = document.getElementById('cloudLoggedOutBox');
-  const loggedIn = document.getElementById('cloudLoggedInBox');
-  const emailEl = document.getElementById('cloudUserEmail');
-  const statusEl = document.getElementById('cloudStatusText');
-  if (statusEl) {
-    if (fbUser) statusEl.textContent = 'Connectat · ' + (fbUser.email || fbUser.uid);
-    else statusEl.textContent = 'Mode local actiu (sense sessió iniciada)';
-  }
-  if (loggedOut && loggedIn) {
-    if (fbUser) {
-      loggedOut.style.display = 'none';
-      loggedIn.style.display = 'block';
-      if (emailEl) emailEl.textContent = fbUser.email || fbUser.uid;
-    } else {
-      loggedOut.style.display = 'block';
-      loggedIn.style.display = 'none';
-    }
-  }
-}
-
-function signInWithGoogle() {
-  if (!fbAuth) { showToast('Firebase no inicialitzat — comprova la consola'); return; }
-  const provider = new window._fb.GoogleAuthProvider();
-  window._fb.signInWithPopup(fbAuth, provider).then((result) => {
-    showToast('Sessió iniciada: ' + (result.user.email || result.user.uid));
-    const errEl = document.getElementById('firebaseAuthErrorBox');
-    if (errEl) errEl.style.display = 'none';
-  }).catch((e) => {
-    console.error('[FB] Error signInWithPopup:', e);
-    const errEl = document.getElementById('firebaseAuthErrorBox');
-    if (errEl) {
-      errEl.style.display = 'block';
-      errEl.textContent = `Error: ${e.code || e.message}. Comprova que el domini estigui autoritzat a Firebase Auth → Settings → Authorized domains.`;
-    }
-    showToast('Error iniciant sessió');
-  });
-}
-
-function signOutGoogle() {
-  if (!fbAuth) return;
-  window._fb.signOut(fbAuth).then(() => {
-    fbUser = null;
-    fbUserDocRef = null;
-    updateCloudUI();
-    showToast('Sessió tancada');
-  }).catch((e) => {
-    console.error('[FB] Error signOut:', e);
-    showToast('Error tancant sessió');
-  });
-}
-
-function pushToCloud() {
-  if (!fbUser || !fbUserDocRef) return Promise.resolve();
-  return window._fb.setDoc(fbUserDocRef, { ...appState, updatedAt: Date.now() })
-    .then(() => {
-      const statusEl = document.getElementById('cloudStatusText');
-      if (statusEl) statusEl.textContent = `Sincronitzat · ${new Date().toLocaleTimeString('ca-ES')}`;
-    })
-    .catch((e) => {
-      console.error('[FB] Error pushToCloud:', e);
-      const statusEl = document.getElementById('cloudStatusText');
-      if (statusEl) statusEl.textContent = 'Error sincronitzant';
-    });
-}
-
-function pullFromCloud() {
-  if (!fbUserDocRef) return Promise.resolve();
-  return window._fb.getDoc(fbUserDocRef)
-    .then((snap) => {
-      if (snap.exists()) {
-        const cloudState = snap.data();
-        const localTs = Number(appState.updatedAt) || 0;
-        const cloudTs = Number(cloudState.updatedAt) || 0;
-        if (cloudTs > localTs) {
-          appState = sanitizeState(cloudState);
-          invalidateCaches();
-          renderAll();
-          showToast('Dades carregades del núvol');
-        }
-      } else {
-        pushToCloud();
-      }
-    })
-    .catch((e) => {
-      console.error('[FB] Error pullFromCloud:', e);
-    });
-}
-
-function syncNowWithCloud() {
-  if (!fbUser) { showToast('Inicia sessió primer'); return; }
-  showToast('Sincronitzant...');
-  pushToCloud().then(() => pullFromCloud()).then(() => {
-    showToast('Sincronitzat');
-  });
-}
-
-function scheduleCloudSync() {
-  if (!fbUser || !fbUserDocRef) return;
-  clearTimeout(_cloudSyncTimer);
-  _cloudSyncTimer = setTimeout(() => { pushToCloud(); }, 5000);
 }
 
 /* =========================================================
@@ -696,8 +577,8 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
 
   if (shift.type === 'guard') {
     result = [
-      getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.guardBlockIndex, 999)),
-      { tag: 'Torn Operatiu 24h', load: 'Guàrdia', title: `Guàrdia (${shift.blockInPair === 0 ? 'Bloc A' : 'Bloc B'})`, desc: 'Prioritat operativa.\n• 10 min mobilitat si es pot.\n• Programa intacte per als dies lliures.', volumeKg: 0 }
+      { tag: 'Torn Operatiu 24h', load: 'Guàrdia', title: `Guàrdia (${shift.blockInPair === 0 ? 'Bloc A' : 'Bloc B'})`, desc: 'Prioritat operativa.\n• 10 min mobilitat si es pot.\n• Programa intacte per als dies lliures.', volumeKg: 0 },
+      getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.guardBlockIndex, 999))
     ];
     cacheBlocks(cacheKey, result);
     return result;
@@ -705,8 +586,8 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
 
   if (shift.type === 'off') {
     result = [
-      getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.guardBlockIndex, 888)),
-      { tag: 'Descans Manual', load: 'Reïxat', title: 'Dia de descans manual', desc: 'Has marcat aquest dia com a descans. El programa reprèn al següent dia hàbil.', volumeKg: 0 }
+      { tag: 'Descans Manual', load: 'Reïxat', title: 'Dia de descans manual', desc: 'Has marcat aquest dia com a descans. El programa reprèn al següent dia hàbil.', volumeKg: 0 },
+      getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.guardBlockIndex, 888))
     ];
     cacheBlocks(cacheKey, result);
     return result;
@@ -728,11 +609,11 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
     const fatigue = appState.fatigue[ymd] || 'normal';
     const isHard = fatigue === 'hard';
     const z2 = getZone2Block(hashSeed(ctx.weekIndex, shift.blockInPair, 99), track, isHard, ctx);
-    if (isHard) { result = [getPrehabBlock(ctx, hashSeed(ctx.weekIndex, 1)), z2]; cacheBlocks(cacheKey, result); return result; }
+    if (isHard) { result = [z2, getPrehabBlock(ctx, hashSeed(ctx.weekIndex, 1))]; cacheBlocks(cacheKey, result); return result; }
     const postSupport = shift.blockInPair === 0
       ? { tag: 'Post-Guàrdia · Suport Gimnàstic', load: '3-4 Rondes NFT', title: 'Control Escapular', desc: '• 3-4 rondes (descans 60-90s):\n  - 5-8 Strict Pull-Ups\n  - 20s Ring Support + 20s HS Hold\n  - 10 Cossack Squats lents', volumeKg: 0 }
       : { tag: 'Post-Guàrdia · Mobilitat i Carries', load: '3 Rondes NFT', title: 'Descompressió Unilateral', desc: '• 3 rondes:\n  - 2 TGU per costat (16 kg)\n  - 40m Suitcase Carry\n  - 45s Hollow Hold', volumeKg: 0 };
-    result = [getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.blockInPair)), z2, postSupport];
+    result = [z2, postSupport, getPrehabBlock(ctx, hashSeed(ctx.weekIndex, shift.blockInPair))];
     cacheBlocks(cacheKey, result);
     return result;
   }
@@ -758,7 +639,7 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
 
   if (ctx.isTestWeek && slotInSix !== null) {
     const testBlocks = buildTestBlocks(ctx, slotInSix);
-    if (testBlocks) { result = [getPrehabBlock(ctx, baseSeed), ...testBlocks]; cacheBlocks(cacheKey, result); return result; }
+    if (testBlocks) { result = [...testBlocks, getPrehabBlock(ctx, baseSeed)]; cacheBlocks(cacheKey, result); return result; }
   }
 
   if (slotInSix === 1) {
@@ -775,7 +656,7 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
     const metconVol = metconVolume(metconType, scaled.duration);
     const metconBlockCF = { tag: `Metcon · ${metconType}`, load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined, volumeKg: metconVol };
     const metconBlockHY = { tag: 'Metcon Híbrid · Potència', load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: 'Intervals Híbrids', desc: `4x AMRAP ${Math.max(3, Math.round(scaled.duration/3))} min:\n• 250m SkiErg fort\n• 12 Box Jump Overs\n• 10 DB Thrusters (2x${dbPairKg} kg)`, volumeKg: metconVol };
-    result = [getPrehabBlock(ctx, baseSeed), pullBlocks[0], pullBlocks[1], track === 'hybrid' ? metconBlockHY : metconBlockCF];
+    result = [pullBlocks[0], pullBlocks[1], track === 'hybrid' ? metconBlockHY : metconBlockCF, getPrehabBlock(ctx, baseSeed)];
     cacheBlocks(cacheKey, result);
     return result;
   }
@@ -792,7 +673,8 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
       { tag: 'Strength Set · Cadena Posterior', load: '3-4 Rondes NFT', title: `Accessori: ${accChoice}`, desc: `• ${accChoice}: 3x10-12\n• RDL: 8 reps (~${round25(dlKg*0.55)} kg)\n• DB Bench Press: 10 (${dbSingleKg} kg)\n• Alternating Lunges: 16`, volumeKg: 3 * 8 * round25(dlKg*0.55) + 3 * 10 * dbSingleKg }
     ];
     if (track === 'hybrid') blocks.push({ tag: 'Transferència Híbrida · Z2', load: '20-25 min · Z2', title: 'Carrera o BikeErg Suau', desc: `• 20-25 min continus en Z2 (${getRunTargetText(ctx, 'ritme controlat')}).`, volumeKg: 0 });
-    result = [getPrehabBlock(ctx, baseSeed + 2), ...blocks];
+    blocks.push(getPrehabBlock(ctx, baseSeed + 2));
+    result = blocks;
     cacheBlocks(cacheKey, result);
     return result;
   }
@@ -806,9 +688,9 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
       const metconVol = metconVolume(metconType, scaled.duration);
       const dlVol = strengthVolume(dlReps, dlKg);
       result = [
-        getPrehabBlock(ctx, baseSeed + 3),
         { tag: `Bloc B · Força i Tirada (${effPct}%)`, load: `DL ~${dlKg} kg`, title: 'Deadlift + Push Press o KB Clean & Press', desc: `• Deadlift: ${dlReps} (~${dlKg} kg) — sense touch & go.\n• Complement: 4x6 Push Press (~${round25(spKg*1.15)} kg).`, volumeKg: dlVol },
-        { tag: 'Metcon Híbrid', load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined, volumeKg: metconVol }
+        { tag: 'Metcon Híbrid', load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined, volumeKg: metconVol },
+        getPrehabBlock(ctx, baseSeed + 3)
       ];
       cacheBlocks(cacheKey, result);
       return result;
@@ -823,9 +705,9 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
     const olyVol = olyVolume(olyScheme.format, olyRef);
     const dlVol = strengthVolume(dlReps, dlKg);
     result = [
-      getPrehabBlock(ctx, baseSeed + 4),
       { tag: `Bloc B · Oly i Tirada (${effPct}%)`, load: `Oly ~${olyRef} kg · DL ~${dlKg} kg`, title: `${olyName} + Deadlift`, desc: `• ${olyName}: ${olyScheme.format} (~${olyRef} kg).\n• Deadlift: ${dlReps} (~${dlKg} kg) — sense touch & go.\n• Nota: ${olyScheme.note}`, volumeKg: olyVol + dlVol },
-      { tag: 'Metcon Mitjà', load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined, volumeKg: metconVol }
+      { tag: 'Metcon Mitjà', load: `${scaled.duration} min · desc ${scaled.restSec}s`, title: tpl.title, desc: tpl.body(scaled.duration, scaled.loadFactor), benchmarkId: tpl.benchmarkId, benchmarkUnit: tpl.benchmarkUnit, blockClass: tpl.benchmarkId ? 'block-benchmark' : undefined, volumeKg: metconVol },
+      getPrehabBlock(ctx, baseSeed + 4)
     ];
     cacheBlocks(cacheKey, result);
     return result;
@@ -850,7 +732,7 @@ function buildWorkoutBlocks(ymd, track, shift, ctx) {
   const z2Match = z2Finish.load.match(/(\d+)/);
   z2Finish.load = `${Math.max(20, Math.round(parseInt(z2Match ? z2Match[1] : 40, 10) * 0.75))} min · Z2 Final`;
   z2Finish.title = 'Tancament Aeròbic Z2';
-  result = [getPrehabBlock(ctx, baseSeed + 5), pickFrom(engineOrLong, baseSeed), gymBlock, z2Finish];
+  result = [pickFrom(engineOrLong, baseSeed), gymBlock, z2Finish, getPrehabBlock(ctx, baseSeed + 5)];
   cacheBlocks(cacheKey, result);
   return result;
 }
@@ -947,6 +829,25 @@ function renderToday() {
     }
     badgeWrap.innerHTML = badgeHtml + ` <button type="button" class="chip-btn" style="margin-left:6px; padding:2px 8px;" onclick="openShiftOverrideModal()">✏️ Canviar torn</button>`;
   }
+  // Indicador visible quan la sessió del dia s'ha adaptat per recuperació.
+  const recoveryBadge = document.getElementById('todayRecoveryBadge');
+  if (recoveryBadge) {
+    const pendingRecovery = appState.adaptation?.pending?.[selectedDate];
+    const appliedRecovery = appState.adaptation?.dailyFactor?.[selectedDate];
+    const historyRecovery = appState.adaptation?.history?.[selectedDate];
+    if (pendingRecovery) {
+      recoveryBadge.innerHTML = `<span class="recovery-status pending">⚠️ Ajust per recuperació pendent de confirmar</span>`;
+      recoveryBadge.style.display = 'block';
+    } else if (Number.isFinite(Number(appliedRecovery)) && Number(appliedRecovery) < 1) {
+      const pct = Math.round((1 - Number(appliedRecovery)) * 100);
+      recoveryBadge.innerHTML = `<span class="recovery-status">💚 Sessió adaptada: -${pct}% per recuperació</span>`;
+      recoveryBadge.style.display = 'block';
+    } else if (historyRecovery?.status === 'approved' || historyRecovery?.status === 'applied_automatically') {
+      const pct = Math.round((1 - (Number(historyRecovery.factor) || 1)) * 100);
+      recoveryBadge.innerHTML = `<span class="recovery-status">💚 Ajust de recuperació aplicat${pct > 0 ? `: -${pct}%` : ''}</span>`;
+      recoveryBadge.style.display = 'block';
+    } else { recoveryBadge.innerHTML = ''; recoveryBadge.style.display = 'none'; }
+  }
   const btnCF = document.getElementById('dayTrackCF');
   const btnHY = document.getElementById('dayTrackHY');
   if (btnCF) btnCF.classList.toggle('active', activeTrack === 'crossfit');
@@ -986,79 +887,87 @@ function renderToday() {
     }
   }
   const rpePanel = document.getElementById('rpePanel');
-  const rpeSlider = document.getElementById('rpeSlider');
-  if (rpePanel && rpeSlider) {
-    const showRpe = shift.type === 'train' || shift.type === 'post';
-    rpePanel.style.display = showRpe ? 'block' : 'none';
-    if (showRpe) {
-      const cur = appState.rpe[selectedDate];
-      if (cur) {
-        rpeSlider.value = cur;
-        updateRpeDisplay(cur);
-      } else {
-        rpeSlider.value = 5;
-        updateRpeDisplay(null);
-      }
-    }
-  }
+  const showSessionMetrics = shift.type === 'train' || shift.type === 'post';
+  if (rpePanel) rpePanel.style.display = showSessionMetrics ? 'block' : 'none';
+  const sessionMetricsPanel = document.getElementById('sessionMetricsPanel');
+  if (sessionMetricsPanel) sessionMetricsPanel.style.display = showSessionMetrics ? 'block' : 'none';
   const undoWrap = document.getElementById('undoAdjustWrap');
   if (undoWrap) undoWrap.style.display = appState.adjustments[selectedDate] ? 'block' : 'none';
   const log = appState.logs[selectedDate] || { completed: false, notes: '' };
   const notesEl = document.getElementById('sessionNotes');
   if (notesEl) notesEl.value = log.notes || '';
+  const durationEl = document.getElementById('sessionDuration');
+  if (durationEl) durationEl.value = log.durationMin || '';
+  const hrAvgEl = document.getElementById('sessionHrAverage');
+  if (hrAvgEl) hrAvgEl.value = log.hrAverage || '';
+  const hrMaxEl = document.getElementById('sessionHrMax');
+  if (hrMaxEl) hrMaxEl.value = log.hrMax || '';
+  const rpeSlider = document.getElementById('rpeSlider');
+  if (rpeSlider) rpeSlider.value = log.sessionRpe || appState.rpe[selectedDate] || 5;
+  updateSessionRpeDisplay(Number(rpeSlider?.value || log.sessionRpe || appState.rpe[selectedDate] || 5));
+  const srpeNote = document.getElementById('sessionLoadNote');
+  if (srpeNote) srpeNote.textContent = log.durationMin && log.sessionRpe ? `Càrrega interna: ${log.durationMin * log.sessionRpe} UA (min × RPE)` : 'Introdueix duració i RPE per calcular la càrrega interna.';
   const btnComplete = document.getElementById('btnToggleComplete');
   if (btnComplete) {
     if (log.completed) { btnComplete.className = 'btn btn-tonal btn-block'; btnComplete.textContent = '✓ Sessió completada (toca per desmarcar)'; }
     else { btnComplete.className = 'btn btn-success btn-block'; btnComplete.textContent = '✓ Marcar sessió completada'; }
   }
 }
-
-/* =========================================================
-   RPE SLIDER
-   ========================================================= */
-function getRpeInfo(val) {
-  const v = Number(val);
-  if (v <= 3) return { label: 'Molt fàcil', color: '#2E7D32', zone: 'recuperació' };
-  if (v <= 5) return { label: 'Fàcil', color: '#558B2F', zone: 'còmode' };
-  if (v <= 7) return { label: 'Moderat', color: '#F9A825', zone: 'treball real' };
-  if (v <= 8) return { label: 'Dur', color: '#EF6C00', zone: 'límit' };
-  if (v <= 9) return { label: 'Molt dur', color: '#D84315', zone: 'màxim' };
-  return { label: 'Màxim', color: '#B71C1C', zone: 'fallada' };
-}
-function updateRpeDisplay(val) {
+function updateSessionRpeDisplay(value) {
   const valueEl = document.getElementById('rpeValue');
   const labelEl = document.getElementById('rpeLabel');
-  const sliderEl = document.getElementById('rpeSlider');
-  if (!valueEl || !labelEl || !sliderEl) return;
-  if (val === null || val === undefined || val === '') {
-    valueEl.textContent = '—';
-    valueEl.style.color = 'var(--md-sys-color-on-surface-variant)';
-    labelEl.textContent = 'Arrossega per seleccionar';
-    labelEl.style.color = 'var(--md-sys-color-on-surface-variant)';
-    sliderEl.style.accentColor = 'var(--md-sys-color-primary)';
-    return;
-  }
-  const info = getRpeInfo(val);
-  valueEl.textContent = String(val);
-  valueEl.style.color = info.color;
-  labelEl.textContent = `${info.label} · ${info.zone}`;
-  labelEl.style.color = info.color;
-  sliderEl.style.accentColor = info.color;
+  if (valueEl) valueEl.textContent = String(value);
+  if (labelEl) labelEl.textContent = value <= 2 ? 'Molt suau' : value <= 4 ? 'Suau' : value <= 6 ? 'Moderat' : value <= 8 ? 'Dur' : 'Molt dur / màxim';
 }
-function onRpeSliderChange(val) { updateRpeDisplay(val); }
-function onRpeSliderCommit(val) {
-  const num = Number(val);
-  appState.rpe[selectedDate] = num;
-  saveState();
-  updateRpeDisplay(num);
-  showToast(`RPE ${num} registrat`);
-}
+function onRpeSliderChange(value) { updateSessionRpeDisplay(Number(value)); }
+function onRpeSliderCommit(value) { setRpe(Number(value)); }
 function setRpe(val) {
-  const num = Number(val);
-  appState.rpe[selectedDate] = num;
+  const n = Math.max(1, Math.min(10, Math.round(Number(val))));
+  appState.rpe[selectedDate] = n; // Manté el factor d'autoregulació que ja utilitza el programa.
+  const log = appState.logs[selectedDate] || { completed: false, notes: '', volumeKg: 0 };
+  log.sessionRpe = n;
+  appState.logs[selectedDate] = log;
+  syncTrainingLoadSession(selectedDate);
+  if (appState.adaptation.enabled) runAdaptation(selectedDate);
   saveState();
-  renderToday();
-  showToast(`RPE ${num} registrat`);
+  updateSessionRpeDisplay(n);
+  const note = document.getElementById('sessionLoadNote');
+  if (note) note.textContent = log.durationMin ? `Càrrega interna: ${log.durationMin * n} UA (min × RPE)` : 'Introdueix la duració per calcular la càrrega interna.';
+}
+function saveSessionMetrics() {
+  const log = appState.logs[selectedDate] || { completed: false, notes: '', volumeKg: 0 };
+  const duration = Number(document.getElementById('sessionDuration')?.value);
+  const hrAverage = Number(document.getElementById('sessionHrAverage')?.value);
+  const hrMax = Number(document.getElementById('sessionHrMax')?.value);
+  if (Number.isFinite(duration) && duration >= 1 && duration <= 1440) log.durationMin = duration; else delete log.durationMin;
+  if (Number.isFinite(hrAverage) && hrAverage >= 30 && hrAverage <= 250) log.hrAverage = hrAverage; else delete log.hrAverage;
+  if (Number.isFinite(hrMax) && hrMax >= 30 && hrMax <= 260) log.hrMax = hrMax; else delete log.hrMax;
+  const rpe = Number(document.getElementById('rpeSlider')?.value);
+  if (Number.isFinite(rpe) && rpe >= 1 && rpe <= 10) log.sessionRpe = rpe;
+  appState.logs[selectedDate] = log;
+  syncTrainingLoadSession(selectedDate);
+  if (appState.adaptation.enabled) runAdaptation(selectedDate);
+  saveState();
+  const note = document.getElementById('sessionLoadNote');
+  if (note) note.textContent = log.durationMin && log.sessionRpe ? `Càrrega interna: ${log.durationMin * log.sessionRpe} UA (min × RPE)` : 'Introdueix duració i RPE per calcular la càrrega interna.';
+}
+function saveSessionNotes() {
+  const log = appState.logs[selectedDate] || { completed: false, notes: '', volumeKg: 0 };
+  log.notes = document.getElementById('sessionNotes')?.value || '';
+  appState.logs[selectedDate] = log;
+  saveState();
+}
+function syncTrainingLoadSession(date) {
+  const log = appState.logs[date];
+  const id = `session-${date}`;
+  if (!log || !log.completed || !log.durationMin || !log.sessionRpe) { delete appState.trainingLoad.sessions[id]; return; }
+  appState.trainingLoad.sessions[id] = {
+    id, date, durationMin: log.durationMin, sessionRpe: log.sessionRpe,
+    srpe: log.durationMin * log.sessionRpe,
+    hr: (log.hrAverage || log.hrMax) ? { average: log.hrAverage || null, max: log.hrMax || null, source: 'manual', quality: 'user-entered' } : null,
+    externalVolumeKg: log.volumeKg || 0, track: log.track || appState.globalTrack,
+    sessionType: 'training', source: 'manual', updatedAt: Date.now()
+  };
 }
 
 /* =========================================================
@@ -1238,6 +1147,85 @@ function saveBenchmarkResult() {
 }
 
 /* =========================================================
+   WELLNESS + ADAPTATION ENGINE
+   ========================================================= */
+function setWellnessValue(key, value, button) {
+  const ids = { sleepQuality:'wellSleepQuality', soreness:'wellSoreness', stress:'wellStress', energy:'wellEnergy' };
+  const input = document.getElementById(ids[key]);
+  if (!input) return;
+  input.value = String(value);
+  const scale = button?.closest('.wellness-scale') || document.querySelector(`.wellness-scale[data-field="${key}"]`);
+  if (scale) scale.querySelectorAll('.wellness-choice').forEach(el => el.classList.toggle('active', el === button || Number(el.textContent.trim().match(/^\d+/)?.[0]) === Number(value)));
+}
+function saveWellness() {
+  const date = selectedDate;
+  const fields = { sleepHours:['wellSleepHours',0,24], sleepQuality:['wellSleepQuality',1,5], soreness:['wellSoreness',1,5], stress:['wellStress',1,5], energy:['wellEnergy',1,5] };
+  const record = {};
+  for (const [key, [id,min,max]] of Object.entries(fields)) {
+    const el = document.getElementById(id); const raw = el?.value;
+    if (raw === '' || raw === undefined) continue;
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n < min || n > max) { showToast(`Valor invàlid: ${key}`); return; }
+    record[key] = n;
+  }
+  if (!Object.keys(record).length) { showToast('Introdueix almenys una dada'); return; }
+  appState.wellness[date] = { ...(appState.wellness[date] || {}), ...record, updatedAt: Date.now() };
+  saveState();
+  const decision = runAdaptation(date);
+  renderToday(); renderVolume();
+  showToast(decision && decision.level !== 'maintain' ? 'Benestar desat · sessió revisada' : 'Benestar desat');
+}
+function loadWellnessForm(date) {
+  const w = appState.wellness[date] || {};
+  const map = { sleepHours:'wellSleepHours', sleepQuality:'wellSleepQuality', soreness:'wellSoreness', stress:'wellStress', energy:'wellEnergy' };
+  for (const [key,id] of Object.entries(map)) {
+    const el=document.getElementById(id); if(el) el.value = w[key] ?? '';
+    if (key !== 'sleepHours' && w[key] !== undefined) setWellnessValue(key, w[key]);
+    else if (key !== 'sleepHours') { const scale=document.querySelector(`.wellness-scale[data-field="${key}"]`); if(scale) scale.querySelectorAll('.wellness-choice').forEach(b=>b.classList.remove('active')); }
+  }
+}
+function getDailySrpe(date) {
+  return Object.values(appState.trainingLoad.sessions || {}).filter(x => x.date === date).reduce((sum,x)=>sum+(Number(x.srpe)||0),0);
+}
+function buildAdaptationDecision(date) {
+  const w = appState.wellness[date] || {};
+  const acute = Array.from({length:7},(_,i)=>getDailySrpe(addDaysYMD(date,-i))).reduce((a,b)=>a+b,0);
+  const chronicDaily = Array.from({length:21},(_,i)=>getDailySrpe(addDaysYMD(date,-(i+7))));
+  const chronicWeekly = chronicDaily.reduce((a,b)=>a+b,0)/21*7;
+  const ratio = chronicWeekly > 0 ? acute/chronicWeekly : null;
+  const hrSessions = Object.values(appState.trainingLoad.sessions || {}).filter(x=>x.date>=addDaysYMD(date,-6)&&x.date<=date&&x.hr&&x.hr.average).length;
+  return window.FlameAdaptationEngine.evaluate({ date, wellness:w, acuteSrpe:acute, chronicWeeklySrpe:chronicWeekly, hrSessions });
+}
+function runAdaptation(date) {
+  if (!appState.adaptation.enabled) return null;
+  const decision = buildAdaptationDecision(date);
+  if (decision.level === 'maintain') { delete appState.adaptation.dailyFactor[date]; appState.adaptation.history[date]=decision; delete appState.adaptation.pending[date]; saveState(); return decision; }
+  const settings = appState.adaptation.settings || {};
+  const autoMinor = settings.autoMinorChanges === true || appState.adaptation.autoMinorChanges === true;
+  if (decision.level === 'minor' && autoMinor) {
+    appState.adaptation.dailyFactor[date] = decision.factor;
+    decision.status='applied_automatically';
+    appState.adaptation.history[date]=decision; delete appState.adaptation.pending[date];
+  } else {
+    delete appState.adaptation.dailyFactor[date];
+    decision.status='pending_approval'; appState.adaptation.pending[date]=decision;
+  }
+  saveState(); return decision;
+}
+function applyAdaptation(date, approved) {
+  const d=appState.adaptation.pending[date]; if(!d) return;
+  if(approved) { appState.adaptation.dailyFactor[date]=d.factor; d.status='approved'; d.appliedAt=Date.now(); }
+  else { delete appState.adaptation.dailyFactor[date]; d.status='rejected'; d.rejectedAt=Date.now(); }
+  appState.adaptation.history[date]=d; delete appState.adaptation.pending[date]; saveState(); renderAll(); showToast(approved?'Ajust adaptatiu aplicat':'Recomanació rebutjada');
+}
+function configureAdaptation(enabled, autoMinor) {
+  appState.adaptation.enabled=!!enabled;
+  appState.adaptation.settings={...(appState.adaptation.settings||{}), autoMinorChanges:!!autoMinor, mode:'rules', requireApprovalForMajor:true};
+  appState.adaptation.autoMinorChanges=!!autoMinor;
+  saveState(); runAdaptation(selectedDate); renderVolume();
+}
+
+/* =========================================================
    RENDERING: VOLUME
    ========================================================= */
 function renderVolume() {
@@ -1267,12 +1255,13 @@ function renderVolume() {
       <div class="small-note" style="text-align:center; margin-top:4px;">-7 setmanes → avui</div>
     `;
   }
+  loadWellnessForm(refDate);
   const readinessPanel = document.getElementById('readinessPanel');
   if (readinessPanel) {
-    const r = getReadinessFactor(today);
-    const rpe = getRpeFactor(today);
+    const r = getReadinessFactor(refDate);
+    const rpe = getRpeFactor(refDate);
     const age = getAgeFactor();
-    const ctx = getProgramContext(today);
+    const ctx = getProgramContext(refDate);
     readinessPanel.innerHTML = `
       <div class="ratio-grid">
         <div class="ratio-box"><div class="ratio-lbl">Readiness</div><div class="ratio-num">${(r*100).toFixed(0)}%</div><div class="ratio-ref ${r >= 0.95 ? '' : r >= 0.85 ? '' : 'warn'}">${r >= 0.95 ? 'Òptim' : r >= 0.85 ? 'Bo' : 'Baix'}</div></div>
@@ -1280,6 +1269,22 @@ function renderVolume() {
         <div class="ratio-box"><div class="ratio-lbl">Age factor</div><div class="ratio-num">${(age*100).toFixed(0)}%</div><div class="ratio-ref">Volum ajustat edat</div></div>
         <div class="ratio-box"><div class="ratio-lbl">Macro bonus</div><div class="ratio-num">+${ctx.macroBonus}%</div><div class="ratio-ref">${ctx.totalSessions} sessions</div></div>
       </div>
+    `;
+  }
+  const adaptationPanel = document.getElementById('adaptationPanel');
+  if (adaptationPanel) {
+    const enabled = appState.adaptation.enabled === true;
+    const autoMinor = appState.adaptation.settings?.autoMinorChanges === true || appState.adaptation.autoMinorChanges === true;
+    const pending = appState.adaptation.pending?.[refDate];
+    const latest = appState.adaptation.history?.[refDate] || (enabled ? buildAdaptationDecision(refDate) : null);
+    adaptationPanel.innerHTML = `
+      <div class="form-group"><label><input type="checkbox" ${enabled?'checked':''} onchange="configureAdaptation(this.checked, document.getElementById('autoMinorAdapt').checked)"> Activar motor d'adaptació</label></div>
+      <div class="form-group"><label><input id="autoMinorAdapt" type="checkbox" ${autoMinor?'checked':''} onchange="configureAdaptation(document.querySelector('#adaptationPanel input[type=checkbox]').checked, this.checked)"> Aplicar automàticament ajustos menors (-5%)</label></div>
+      <div class="small-note">Els ajustos importants sempre requereixen confirmació. El motor no augmenta automàticament la càrrega.</div>
+      ${!enabled ? '<div class="small-note" style="margin-top:8px;">Activa el motor per generar recomanacions.</div>' : ''}
+      ${pending ? `<div class="card" style="margin-top:10px;padding:12px;"><strong>Cal confirmar: ${pending.title}</strong><div class="small-note">${pending.reasons.join(' · ')}</div><div class="action-row" style="margin-top:8px;"><button class="btn btn-primary btn-sm" onclick="applyAdaptation('${refDate}',true)">Aplicar ajust</button><button class="btn btn-outlined btn-sm" onclick="applyAdaptation('${refDate}',false)">Rebutjar</button></div></div>` : ''}
+      ${latest && !pending ? `<div class="small-note" style="margin-top:8px;"><strong>${latest.title}</strong>${latest.readiness!==null?` · Readiness ${latest.readiness}/100`:''}${latest.ratio!==null?` · Ratio sRPE ${latest.ratio.toFixed(2)}`:''}<br>${(latest.reasons||[]).join(' · ')}</div>` : ''}
+      <div class="small-note" style="margin-top:10px;"><strong>Revisió setmanal:</strong> ${Array.from({length:7},(_,i)=>appState.wellness[addDaysYMD(refDate,-i)]).filter(Boolean).length} dies amb dades de benestar · ${Array.from({length:7},(_,i)=>getDailySrpe(addDaysYMD(refDate,-i))).reduce((a,b)=>a+b,0)} UA sRPE acumulades en 7 dies. La tendència es mostra com a suport, no com a diagnòstic.</div>
     `;
   }
 }
@@ -1312,8 +1317,6 @@ function renderShiftModal() {
       <button type="button" class="btn btn-danger btn-sm" onclick="deleteShiftRule('${r.effectiveDate}')">✕</button>
     </div>
   `).join('');
-  const cfgInput = document.getElementById('firebaseConfigInput');
-  if (cfgInput && !cfgInput.value) cfgInput.value = JSON.stringify(loadCustomFirebaseConfig() || DEFAULT_FIREBASE_CONFIG, null, 2);
 }
 function saveProgramStartFromShiftModal() { const val = document.getElementById('shiftProgramStartInput').value; if (!isValidYMD(val)) { showToast('Data invàlida'); return; } appState.profile.programStart = val; saveState(); showToast('Inici desat'); }
 function saveShiftRule() {
@@ -1361,7 +1364,7 @@ function applyShiftOverride() {
   closeModal('modalShiftOverride');
   renderToday();
   renderCalendar();
-  if (document.getElementById('view-volume')?.classList.contains('active')) renderVolume();
+  if (document.getElementById('view-volume')?.classList.contains('active') || document.getElementById('view-wellness')?.classList.contains('active')) { renderVolume(); const label=document.getElementById('wellnessDateLabel'); if(label) label.textContent=`Benestar · ${formatDateCatalan(selectedDate)}`; }
   showToast(`Torn canviat: ${type}`);
 }
 function clearShiftOverride() {
@@ -1445,6 +1448,7 @@ function setDayFatigue(level) { appState.fatigue[selectedDate] = level; saveStat
 function toggleSessionComplete() {
   const activePause = getActivePauseForDate(selectedDate);
   if (activePause) { showToast('Dia en pausa — no es pot marcar'); return; }
+  saveSessionMetrics();
   const log = appState.logs[selectedDate] || { completed: false, notes: '', volumeKg: 0 };
   log.completed = !log.completed;
   if (log.completed) {
@@ -1459,9 +1463,11 @@ function toggleSessionComplete() {
     log.volumeKg = 0;
   }
   appState.logs[selectedDate] = log;
+  syncTrainingLoadSession(selectedDate);
+  if (appState.adaptation.enabled) runAdaptation(selectedDate);
   saveState();
   renderToday();
-  if (document.getElementById('view-volume')?.classList.contains('active')) renderVolume();
+  if (document.getElementById('view-volume')?.classList.contains('active') || document.getElementById('view-wellness')?.classList.contains('active')) { renderVolume(); const label=document.getElementById('wellnessDateLabel'); if(label) label.textContent=`Benestar · ${formatDateCatalan(selectedDate)}`; }
   showToast(log.completed ? `Sessió completada ✓ (${log.volumeKg} kg)` : 'Sessió desmarcada');
 }
 
@@ -1476,13 +1482,13 @@ function switchTab(tab) {
   if (nav) nav.classList.add('active');
   if (tab === 'calendar') renderCalendar();
   if (tab === 'prs') renderPRs();
-  if (tab === 'volume') renderVolume();
+  if (tab === 'volume' || tab === 'wellness') { renderVolume(); loadWellnessForm(selectedDate); const label=document.getElementById('wellnessDateLabel'); if(label) label.textContent=`Benestar · ${formatDateCatalan(selectedDate)}`; }
 }
 function openModal(id) { const el = document.getElementById(id); if (!el) return; el.style.display = 'flex'; if (id === 'modalShift') renderShiftModal(); if (id === 'modalProfile') openProfileModal(); }
 function closeModal(id) { const el = document.getElementById(id); if (el) el.style.display = 'none'; }
 function backdropClose(ev, id) { if (ev.target.id === id) closeModal(id); }
-function changeDay(delta) { selectedDate = addDaysYMD(selectedDate, delta); renderToday(); if (document.getElementById('view-volume')?.classList.contains('active')) renderVolume(); }
-function goToday() { selectedDate = toYMD(new Date()); renderToday(); if (document.getElementById('view-volume')?.classList.contains('active')) renderVolume(); }
+function changeDay(delta) { selectedDate = addDaysYMD(selectedDate, delta); renderToday(); if (document.getElementById('view-volume')?.classList.contains('active') || document.getElementById('view-wellness')?.classList.contains('active')) { renderVolume(); const label=document.getElementById('wellnessDateLabel'); if(label) label.textContent=`Benestar · ${formatDateCatalan(selectedDate)}`; } }
+function goToday() { selectedDate = toYMD(new Date()); renderToday(); if (document.getElementById('view-volume')?.classList.contains('active') || document.getElementById('view-wellness')?.classList.contains('active')) { renderVolume(); const label=document.getElementById('wellnessDateLabel'); if(label) label.textContent=`Benestar · ${formatDateCatalan(selectedDate)}`; } }
 
 /* =========================================================
    BACKUP
@@ -1491,6 +1497,7 @@ function downloadJsonBackup() { const blob = new Blob([JSON.stringify(appState, 
 function copyJsonBackup() { navigator.clipboard.writeText(JSON.stringify(appState)).then(() => showToast('JSON copiat')); }
 function importJsonFile(ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (e) => { try { appState = sanitizeState(JSON.parse(e.target.result)); saveState(); renderAll(); showToast('Backup importat'); } catch (err) { showToast('Error important'); } }; r.readAsText(f); }
 function importJsonText() { const txt = document.getElementById('jsonPasteInput').value; try { appState = sanitizeState(JSON.parse(txt)); saveState(); renderAll(); showToast('Backup importat'); } catch (err) { showToast('JSON invàlid'); } }
+function signInWithGoogle() { showToast('Firebase no configurat'); }
 
 /* =========================================================
    RENDER ALL & INIT
@@ -1501,6 +1508,7 @@ function renderAll() {
   renderCalendar();
   renderPRs();
   renderVolume();
+  const wellnessLabel = document.getElementById('wellnessDateLabel'); if (wellnessLabel) wellnessLabel.textContent = `Benestar · ${formatDateCatalan(selectedDate)}`;
   const lastRule = appState.shiftHistory[appState.shiftHistory.length - 1];
   if (lastRule) document.getElementById('btnShiftChip').textContent = `⚙ Torn ${lastRule.pattern}`;
 }
@@ -1560,28 +1568,37 @@ window._test = {
       if (ctx3 === ctx1) throw new Error('invalidateCaches no ha netejat');
       return { ok: true };
     },
-    customPatternWorks: () => {
-      const original = appState.shiftHistory.slice();
-      appState.shiftHistory = [{ effectiveDate: '2026-01-01', pattern: '2-3' }];
-      invalidateCaches();
-      const testYmd = '2026-01-01';
-      const sh1 = getShiftInfo(testYmd);
-      const sh2 = getShiftInfo(addDaysYMD(testYmd, 2));
-      const sh3 = getShiftInfo(addDaysYMD(testYmd, 3));
-      appState.shiftHistory = original;
-      invalidateCaches();
-      if (sh1.type !== 'guard') throw new Error(`Dia 0 hauria de ser guard, és ${sh1.type}`);
-      if (sh2.type !== 'guard') throw new Error(`Dia 2 hauria de ser guard (2 seguits), és ${sh2.type}`);
-      if (sh3.type !== 'post') throw new Error(`Dia 3 hauria de ser post, és ${sh3.type}`);
-      return { ok: true };
+    adaptationEngineReturnsBoundedFactor: () => {
+      const original = appState.wellness[toYMD(new Date())];
+      try {
+        appState.wellness[toYMD(new Date())] = { sleepHours: 3, sleepQuality: 1, soreness: 5, stress: 5, energy: 1 };
+        const d = buildAdaptationDecision(toYMD(new Date()));
+        if (d.factor < 0.75 || d.factor > 1.05) throw new Error(`Factor fora de rang: ${d.factor}`);
+        if (d.level !== 'major') throw new Error(`S'esperava major, rebut ${d.level}`);
+        return { ok: true, readiness: d.readiness, factor: d.factor };
+      } finally { if(original) appState.wellness[toYMD(new Date())]=original; else delete appState.wellness[toYMD(new Date())]; }
     },
-    prehabIsFirst: () => {
-      const ymd = toYMD(new Date());
-      const sh = getShiftInfo(ymd);
-      const blocks = buildWorkoutBlocks(ymd, appState.globalTrack, sh, getProgramContext(ymd));
-      if (blocks.length === 0) return { skipped: true, reason: 'Cap bloc' };
-      if (blocks[0].blockClass !== 'block-prehab') throw new Error(`El primer bloc no és prehab: ${blocks[0].tag}`);
-      return { ok: true };
+    customPatternWorks: () => {
+      // Amb un patró 2-3: dos dies de guàrdia, un post-guàrdia i després descans.
+      const original = appState.shiftHistory.slice();
+      let sh0, sh1, sh2, sh3;
+      try {
+        appState.shiftHistory = [{ effectiveDate: '2026-01-01', pattern: '2-3' }];
+        invalidateCaches();
+        const testYmd = '2026-01-01';
+        sh0 = getShiftInfo(testYmd);
+        sh1 = getShiftInfo(addDaysYMD(testYmd, 1));
+        sh2 = getShiftInfo(addDaysYMD(testYmd, 2));
+        sh3 = getShiftInfo(addDaysYMD(testYmd, 3));
+      } finally {
+        appState.shiftHistory = original;
+        invalidateCaches();
+      }
+      if (sh0.type !== 'guard') throw new Error(`Dia 0 hauria de ser guàrdia, és ${sh0.type}`);
+      if (sh1.type !== 'guard') throw new Error(`Dia 1 hauria de ser guàrdia, és ${sh1.type}`);
+      if (sh2.type !== 'post') throw new Error(`Dia 2 hauria de ser post-guàrdia, és ${sh2.type}`);
+      if (sh3.type !== 'train') throw new Error(`Dia 3 hauria de ser descans/entrenament, és ${sh3.type}`);
+      return { ok: true, pattern: '2-3', sequence: [sh0.type, sh1.type, sh2.type, sh3.type] };
     }
   },
   runAll: () => {
@@ -1591,8 +1608,6 @@ window._test = {
     console.log('Patró actiu:', appState.shiftHistory[appState.shiftHistory.length - 1]?.pattern);
     console.log('Overrides actius:', Object.keys(appState.shiftOverrides).length);
     console.log('Total sessions:', Object.values(appState.logs).filter(l => l && l.completed).length);
-    console.log('Firebase configurat:', !!fbApp);
-    console.log('Usuari Firebase:', fbUser ? (fbUser.email || fbUser.uid) : 'no loguejat');
     const tests = window._test.assertions;
     let passed = 0, failed = 0, skipped = 0;
     for (const [name, fn] of Object.entries(tests)) {
@@ -1630,13 +1645,6 @@ function init() {
   document.getElementById('globalTrackCF').classList.toggle('active', appState.globalTrack === 'crossfit');
   document.getElementById('globalTrackHY').classList.toggle('active', appState.globalTrack === 'hybrid');
   renderAll();
-  // Firebase init (async)
-  if (window._fb) {
-    initFirebase();
-  } else {
-    window.addEventListener('fb-ready', initFirebase, { once: true });
-    setTimeout(() => { if (window._fb && !fbApp) initFirebase(); }, 2000);
-  }
 }
 
 if (document.readyState === 'loading') {
