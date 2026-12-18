@@ -22,7 +22,16 @@
   <!-- Estils -->
   <link rel="stylesheet" href="./styles.css" />
 
-  <!-- JS amb defer -->
+  <!-- Firebase SDK (ES modules) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+    import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+    import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+    window._fb = { initializeApp, getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, getFirestore, doc, getDoc, setDoc };
+    window.dispatchEvent(new Event('fb-ready'));
+  </script>
+
+  <!-- App JS (després de Firebase) -->
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -92,7 +101,7 @@
         <div id="workoutBlocksContainer"></div>
         <div id="sessionVolumeNote" class="small-note" style="margin-top:6px; text-align:center; font-weight:600;"></div>
 
-        <!-- RPE SLIDER (NOU) -->
+        <!-- RPE SLIDER -->
         <div id="rpePanel" style="display:none; margin-top:10px; background:var(--md-sys-color-surface-container); padding:12px; border-radius:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <div class="form-label" style="margin:0;">RPE de la sessió</div>
@@ -201,13 +210,34 @@
         <div class="card-header">
           <div>
             <div class="card-title">☁ Sincronització Firebase Cloud</div>
-            <div class="card-subtitle">Mode local actiu (sense sessió iniciada)</div>
+            <div class="card-subtitle" id="cloudStatusText">Mode local actiu (sense sessió iniciada)</div>
           </div>
         </div>
+
         <div id="cloudLoggedOutBox">
-          <p class="small-note" style="margin-bottom:10px;">Inicia sessió amb Google per sincronitzar. Si no inicies sessió, l'app funciona 100% en local.</p>
+          <p class="small-note" style="margin-bottom:10px;">Inicia sessió amb Google per sincronitzar entrenaments, guàrdies i marques PR entre dispositius. Si no inicies sessió, l'app funciona 100% en local.</p>
           <button type="button" class="btn btn-primary btn-block" onclick="signInWithGoogle()">🔑 Iniciar sessió amb Google</button>
+          <div id="firebaseAuthErrorBox" style="display:none; margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--md-sys-color-error-container); color:var(--md-sys-color-on-error-container); font-size:0.78rem;"></div>
         </div>
+
+        <div id="cloudLoggedInBox" style="display:none;">
+          <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;" id="cloudUserEmail">—</div>
+          <div class="action-row">
+            <button type="button" class="btn btn-tonal btn-sm" onclick="syncNowWithCloud()">🔄 Sincronitzar ara</button>
+            <button type="button" class="btn btn-outlined btn-sm" onclick="signOutGoogle()">Tancar sessió</button>
+          </div>
+        </div>
+
+        <details style="margin-top:12px;">
+          <summary class="small-note" style="cursor:pointer; font-weight:700;">⚙ Configuració avançada (Projecte flama-7f1f2)</summary>
+          <div style="margin-top:8px;">
+            <textarea id="firebaseConfigInput" class="form-control" rows="5" style="font-family:monospace; font-size:0.75rem; height:auto; min-height:100px;"></textarea>
+            <div class="action-row">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="saveCustomFirebaseConfig()">Desar config</button>
+              <button type="button" class="btn btn-outlined btn-sm" onclick="resetDefaultFirebaseConfig()">Restaurar flama-7f1f2</button>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="card">
@@ -219,7 +249,7 @@
           <label class="btn btn-outlined btn-sm" style="cursor:pointer;">⬆ Importar fitxer <input type="file" accept=".json,application/json" style="display:none;" onchange="importJsonFile(event)" /></label>
         </div>
         <div class="form-group" style="margin-top:10px;">
-          <textarea id="jsonPasteInput" class="form-control" rows="3" placeholder="Enganxa aquí el text JSON per restaurar..."></textarea>
+          <textarea id="jsonPasteInput" class="form-control" rows="3" style="height:auto; min-height:70px;" placeholder="Enganxa aquí el text JSON per restaurar..."></textarea>
           <button type="button" class="btn btn-secondary btn-sm" style="margin-top:6px;" onclick="importJsonText()">Restaurar des del text</button>
         </div>
       </div>
