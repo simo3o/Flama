@@ -12,6 +12,20 @@ const BENCHMARK_RANGES = {
   benchmark_murph:  { min: 1200, max: 5400, unit: 'sec' }
 };
 
+/* =========================================================
+   FIREBASE CONFIG
+   ========================================================= */
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCZebdg0v4fRLEr93PmlswXUWQo7ZhZJPw",
+  authDomain: "flama-7f1f2.firebaseapp.com",
+  projectId: "flama-7f1f2",
+  storageBucket: "flama-7f1f2.firebasestorage.app",
+  messagingSenderId: "159018077686",
+  appId: "1:159018077686:web:c953c31b5bcc37c5bc0bd7",
+  measurementId: "G-LR7TY0J8V1"
+};
+const FIREBASE_CONFIG_KEY = 'flama_firebase_config';
+
 const DEFAULT_MOVEMENTS = [
   { id: 'deadlift', name: 'Deadlift (Pes Mort)', category: 'Força', unit: 'kg', value: 200, stdRatio: 2.35, history: [{ date: '2026-01-10', value: 200 }] },
   { id: 'back_squat', name: 'Back Squat', category: 'Força', unit: 'kg', value: 160, stdRatio: 1.95, history: [{ date: '2026-01-10', value: 160 }] },
@@ -225,10 +239,11 @@ let currentPrFilter = 'all';
 let activePrModalId = null;
 let activeBenchmarkId = null;
 
-function saveState() {
+function saveState(skipCloud) {
   appState.updatedAt = Date.now();
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
   invalidateCaches();
+  if (!skipCloud && fbUser) scheduleCloudSync();
 }
 function showToast(msg) {
   const el = document.getElementById('toastMsg');
@@ -237,6 +252,171 @@ function showToast(msg) {
   el.style.display = 'block';
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+
+/* =========================================================
+   FIREBASE
+   ========================================================= */
+let fbApp = null;
+let fbAuth = null;
+let fbDb = null;
+let fbUser = null;
+let fbUserDocRef = null;
+let _cloudSyncTimer = null;
+
+function loadCustomFirebaseConfig() {
+  try {
+    const raw = localStorage.getItem(FIREBASE_CONFIG_KEY);
+    if (!raw) return null;
+    const cfg = JSON.parse(raw);
+    if (cfg && cfg.apiKey && cfg.projectId) return cfg;
+  } catch (e) {}
+  return null;
+}
+
+function saveCustomFirebaseConfig() {
+  const ta = document.getElementById('firebaseConfigInput');
+  if (!ta) return;
+  try {
+    const cfg = JSON.parse(ta.value);
+    if (!cfg.apiKey || !cfg.projectId) { showToast('Config invàlida: cal apiKey i projectId'); return; }
+    localStorage.setItem(FIREBASE_CONFIG_KEY, JSON.stringify(cfg));
+    showToast('Config desada. Recarrega la pàgina per aplicar-la.');
+  } catch (e) {
+    showToast('JSON invàlid');
+  }
+}
+
+function resetDefaultFirebaseConfig() {
+  const ta = document.getElementById('firebaseConfigInput');
+  if (ta) ta.value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+  localStorage.removeItem(FIREBASE_CONFIG_KEY);
+  showToast('Config restaurada. Recarrega la pàgina.');
+}
+
+function initFirebase() {
+  if (!window._fb) { console.warn('[FB] SDK no carregat'); return; }
+  try {
+    const cfg = loadCustomFirebaseConfig() || DEFAULT_FIREBASE_CONFIG;
+    fbApp = window._fb.initializeApp(cfg);
+    fbAuth = window._fb.getAuth(fbApp);
+    fbDb = window._fb.getFirestore(fbApp);
+    window._fb.onAuthStateChanged(fbAuth, (user) => {
+      fbUser = user;
+      updateCloudUI();
+      if (user) {
+        fbUserDocRef = window._fb.doc(fbDb, 'users', user.uid);
+        pullFromCloud();
+      } else {
+        fbUserDocRef = null;
+      }
+    });
+  } catch (e) {
+    console.error('[FB] Error inicialitzant:', e);
+  }
+}
+
+function updateCloudUI() {
+  const loggedOut = document.getElementById('cloudLoggedOutBox');
+  const loggedIn = document.getElementById('cloudLoggedInBox');
+  const emailEl = document.getElementById('cloudUserEmail');
+  const statusEl = document.getElementById('cloudStatusText');
+  if (statusEl) {
+    if (fbUser) statusEl.textContent = 'Connectat · ' + (fbUser.email || fbUser.uid);
+    else statusEl.textContent = 'Mode local actiu (sense sessió iniciada)';
+  }
+  if (loggedOut && loggedIn) {
+    if (fbUser) {
+      loggedOut.style.display = 'none';
+      loggedIn.style.display = 'block';
+      if (emailEl) emailEl.textContent = fbUser.email || fbUser.uid;
+    } else {
+      loggedOut.style.display = 'block';
+      loggedIn.style.display = 'none';
+    }
+  }
+}
+
+function signInWithGoogle() {
+  if (!fbAuth) { showToast('Firebase no inicialitzat — comprova la consola'); return; }
+  const provider = new window._fb.GoogleAuthProvider();
+  window._fb.signInWithPopup(fbAuth, provider).then((result) => {
+    showToast('Sessió iniciada: ' + (result.user.email || result.user.uid));
+    const errEl = document.getElementById('firebaseAuthErrorBox');
+    if (errEl) errEl.style.display = 'none';
+  }).catch((e) => {
+    console.error('[FB] Error signInWithPopup:', e);
+    const errEl = document.getElementById('firebaseAuthErrorBox');
+    if (errEl) {
+      errEl.style.display = 'block';
+      errEl.textContent = `Error: ${e.code || e.message}. Comprova que el domini estigui autoritzat a Firebase Auth → Settings → Authorized domains.`;
+    }
+    showToast('Error iniciant sessió');
+  });
+}
+
+function signOutGoogle() {
+  if (!fbAuth) return;
+  window._fb.signOut(fbAuth).then(() => {
+    fbUser = null;
+    fbUserDocRef = null;
+    updateCloudUI();
+    showToast('Sessió tancada');
+  }).catch((e) => {
+    console.error('[FB] Error signOut:', e);
+    showToast('Error tancant sessió');
+  });
+}
+
+function pushToCloud() {
+  if (!fbUser || !fbUserDocRef) return Promise.resolve();
+  return window._fb.setDoc(fbUserDocRef, { ...appState, updatedAt: Date.now() })
+    .then(() => {
+      const statusEl = document.getElementById('cloudStatusText');
+      if (statusEl) statusEl.textContent = `Sincronitzat · ${new Date().toLocaleTimeString('ca-ES')}`;
+    })
+    .catch((e) => {
+      console.error('[FB] Error pushToCloud:', e);
+      const statusEl = document.getElementById('cloudStatusText');
+      if (statusEl) statusEl.textContent = 'Error sincronitzant';
+    });
+}
+
+function pullFromCloud() {
+  if (!fbUserDocRef) return Promise.resolve();
+  return window._fb.getDoc(fbUserDocRef)
+    .then((snap) => {
+      if (snap.exists()) {
+        const cloudState = snap.data();
+        const localTs = Number(appState.updatedAt) || 0;
+        const cloudTs = Number(cloudState.updatedAt) || 0;
+        if (cloudTs > localTs) {
+          appState = sanitizeState(cloudState);
+          invalidateCaches();
+          renderAll();
+          showToast('Dades carregades del núvol');
+        }
+      } else {
+        pushToCloud();
+      }
+    })
+    .catch((e) => {
+      console.error('[FB] Error pullFromCloud:', e);
+    });
+}
+
+function syncNowWithCloud() {
+  if (!fbUser) { showToast('Inicia sessió primer'); return; }
+  showToast('Sincronitzant...');
+  pushToCloud().then(() => pullFromCloud()).then(() => {
+    showToast('Sincronitzat');
+  });
+}
+
+function scheduleCloudSync() {
+  if (!fbUser || !fbUserDocRef) return;
+  clearTimeout(_cloudSyncTimer);
+  _cloudSyncTimer = setTimeout(() => { pushToCloud(); }, 5000);
 }
 
 /* =========================================================
@@ -832,6 +1012,10 @@ function renderToday() {
     else { btnComplete.className = 'btn btn-success btn-block'; btnComplete.textContent = '✓ Marcar sessió completada'; }
   }
 }
+
+/* =========================================================
+   RPE SLIDER
+   ========================================================= */
 function getRpeInfo(val) {
   const v = Number(val);
   if (v <= 3) return { label: 'Molt fàcil', color: '#2E7D32', zone: 'recuperació' };
@@ -841,13 +1025,11 @@ function getRpeInfo(val) {
   if (v <= 9) return { label: 'Molt dur', color: '#D84315', zone: 'màxim' };
   return { label: 'Màxim', color: '#B71C1C', zone: 'fallada' };
 }
-
 function updateRpeDisplay(val) {
   const valueEl = document.getElementById('rpeValue');
   const labelEl = document.getElementById('rpeLabel');
   const sliderEl = document.getElementById('rpeSlider');
   if (!valueEl || !labelEl || !sliderEl) return;
-
   if (val === null || val === undefined || val === '') {
     valueEl.textContent = '—';
     valueEl.style.color = 'var(--md-sys-color-on-surface-variant)';
@@ -856,7 +1038,6 @@ function updateRpeDisplay(val) {
     sliderEl.style.accentColor = 'var(--md-sys-color-primary)';
     return;
   }
-
   const info = getRpeInfo(val);
   valueEl.textContent = String(val);
   valueEl.style.color = info.color;
@@ -864,23 +1045,15 @@ function updateRpeDisplay(val) {
   labelEl.style.color = info.color;
   sliderEl.style.accentColor = info.color;
 }
-
-function onRpeSliderChange(val) {
-  // Només actualitza la UI mentre s'arrossega (no desa)
-  updateRpeDisplay(val);
-}
-
+function onRpeSliderChange(val) { updateRpeDisplay(val); }
 function onRpeSliderCommit(val) {
-  // Desa quan l'usuari deixa anar el slider
   const num = Number(val);
   appState.rpe[selectedDate] = num;
   saveState();
   updateRpeDisplay(num);
   showToast(`RPE ${num} registrat`);
 }
-
 function setRpe(val) {
-  // Es manté per retrocompatibilitat (si algun lloc la crida)
   const num = Number(val);
   appState.rpe[selectedDate] = num;
   saveState();
@@ -1139,6 +1312,8 @@ function renderShiftModal() {
       <button type="button" class="btn btn-danger btn-sm" onclick="deleteShiftRule('${r.effectiveDate}')">✕</button>
     </div>
   `).join('');
+  const cfgInput = document.getElementById('firebaseConfigInput');
+  if (cfgInput && !cfgInput.value) cfgInput.value = JSON.stringify(loadCustomFirebaseConfig() || DEFAULT_FIREBASE_CONFIG, null, 2);
 }
 function saveProgramStartFromShiftModal() { const val = document.getElementById('shiftProgramStartInput').value; if (!isValidYMD(val)) { showToast('Data invàlida'); return; } appState.profile.programStart = val; saveState(); showToast('Inici desat'); }
 function saveShiftRule() {
@@ -1316,7 +1491,6 @@ function downloadJsonBackup() { const blob = new Blob([JSON.stringify(appState, 
 function copyJsonBackup() { navigator.clipboard.writeText(JSON.stringify(appState)).then(() => showToast('JSON copiat')); }
 function importJsonFile(ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (e) => { try { appState = sanitizeState(JSON.parse(e.target.result)); saveState(); renderAll(); showToast('Backup importat'); } catch (err) { showToast('Error important'); } }; r.readAsText(f); }
 function importJsonText() { const txt = document.getElementById('jsonPasteInput').value; try { appState = sanitizeState(JSON.parse(txt)); saveState(); renderAll(); showToast('Backup importat'); } catch (err) { showToast('JSON invàlid'); } }
-function signInWithGoogle() { showToast('Firebase no configurat'); }
 
 /* =========================================================
    RENDER ALL & INIT
@@ -1400,6 +1574,14 @@ window._test = {
       if (sh2.type !== 'guard') throw new Error(`Dia 2 hauria de ser guard (2 seguits), és ${sh2.type}`);
       if (sh3.type !== 'post') throw new Error(`Dia 3 hauria de ser post, és ${sh3.type}`);
       return { ok: true };
+    },
+    prehabIsFirst: () => {
+      const ymd = toYMD(new Date());
+      const sh = getShiftInfo(ymd);
+      const blocks = buildWorkoutBlocks(ymd, appState.globalTrack, sh, getProgramContext(ymd));
+      if (blocks.length === 0) return { skipped: true, reason: 'Cap bloc' };
+      if (blocks[0].blockClass !== 'block-prehab') throw new Error(`El primer bloc no és prehab: ${blocks[0].tag}`);
+      return { ok: true };
     }
   },
   runAll: () => {
@@ -1409,6 +1591,8 @@ window._test = {
     console.log('Patró actiu:', appState.shiftHistory[appState.shiftHistory.length - 1]?.pattern);
     console.log('Overrides actius:', Object.keys(appState.shiftOverrides).length);
     console.log('Total sessions:', Object.values(appState.logs).filter(l => l && l.completed).length);
+    console.log('Firebase configurat:', !!fbApp);
+    console.log('Usuari Firebase:', fbUser ? (fbUser.email || fbUser.uid) : 'no loguejat');
     const tests = window._test.assertions;
     let passed = 0, failed = 0, skipped = 0;
     for (const [name, fn] of Object.entries(tests)) {
@@ -1446,6 +1630,13 @@ function init() {
   document.getElementById('globalTrackCF').classList.toggle('active', appState.globalTrack === 'crossfit');
   document.getElementById('globalTrackHY').classList.toggle('active', appState.globalTrack === 'hybrid');
   renderAll();
+  // Firebase init (async)
+  if (window._fb) {
+    initFirebase();
+  } else {
+    window.addEventListener('fb-ready', initFirebase, { once: true });
+    setTimeout(() => { if (window._fb && !fbApp) initFirebase(); }, 2000);
+  }
 }
 
 if (document.readyState === 'loading') {
